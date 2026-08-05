@@ -19,14 +19,10 @@ from builtins import str, bytes
 
 import baiducloud_python_sdk_core
 from baiducloud_python_sdk_core import bce_client_configuration
-from baiducloud_python_sdk_core import protocol
-from baiducloud_python_sdk_core.auth.api_key_credentials import ApiKeyCredentials
 from baiducloud_python_sdk_core.exception import BceClientError
-from baiducloud_python_sdk_core.auth import bce_v1_signer, api_key_signer
+from baiducloud_python_sdk_core.auth import bce_v1_signer
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import bce_http_client
-from baiducloud_python_sdk_core.auth.access_token_credentials import AccessTokenCredentials
-from baiducloud_python_sdk_core.auth import access_token_signer
 
 class BceBaseClient(object):
     """
@@ -69,29 +65,9 @@ class BceBaseClient(object):
                 self.service_id,
                 baiducloud_python_sdk_core.DEFAULT_SERVICE_DOMAIN)
 
-    def _choose_signer(self, config, params):
-        credentials = config.credentials
-        sign_fn = credentials.sign_function()
-        if isinstance(credentials, AccessTokenCredentials):
-            params = dict(params or {})
-            params['access_token'] = credentials.get_access_token()
-            self._ensure_https(config)
-        elif isinstance(credentials, ApiKeyCredentials):
-            self._ensure_https(config)
-        return sign_fn, params
-
-    def _ensure_https(self, config):
-        endpoint = config.endpoint
-        if isinstance(endpoint, bytes):
-            endpoint = endpoint.decode('utf-8')
-        if not endpoint.startswith('http'):
-            config.protocol = protocol.HTTPS
-
-    def _send_request(self, http_method, path, headers=None, params=None, body=None, model=None, config=None):
-        effective_config = config if config is not None else self.config
-        sign_fn, params = self._choose_signer(effective_config, params)
+    def _send_request(self, http_method, path, headers=None, params=None, body=None, model=None):
         return bce_http_client.send_request(
-            effective_config, sign_fn, [handler.parse_error, handler.parse_json],
+            self.config, bce_v1_signer.sign, [handler.parse_error, handler.parse_json],
             http_method, path, body, headers, params, model=model)
 
     def _get_config(self, apiDict, apiName):
