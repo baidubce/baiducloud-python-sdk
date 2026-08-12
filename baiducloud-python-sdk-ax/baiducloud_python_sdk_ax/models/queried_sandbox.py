@@ -30,34 +30,34 @@ class QueriedSandbox(AbstractModel):
         :param sandbox_id: 沙箱实例 ID。
         :type sandbox_id: str (optional)
 
-        :param state: 沙箱当前状态，可取 running、paused、killing、killed。
+        :param state: 当前沙箱状态。
         :type state: str (optional)
 
-        :param metadata: 沙箱 metadata。
+        :param metadata: 沙箱 metadata 标签。
         :type metadata: Dict[str, str] (optional)
 
         :param cpu_count: CPU 核数。
         :type cpu_count: int (optional)
 
-        :param memory_mb: 内存大小，单位为 MiB。
+        :param memory_mb: 内存大小，单位 MiB。
         :type memory_mb: int (optional)
 
-        :param started_at: 沙箱启动时间，RFC3339 格式。
-        :type started_at: str (optional)
+        :param started_at: 启动时间。
+        :type started_at: date (optional)
 
-        :param end_at: 沙箱结束时间，RFC3339 格式。
-        :type end_at: str (optional)
+        :param end_at: 结束时间。
+        :type end_at: date (optional)
 
-        :param envd_version: 沙箱运行时 envd 版本。
+        :param envd_version: envd 版本。
         :type envd_version: str (optional)
 
-        :param envd_access_token: 访问沙箱 envd 的临时 token。
+        :param envd_access_token: envd 访问令牌。
         :type envd_access_token: str (optional)
 
-        :param template_id: 创建沙箱使用的模板 ID。
+        :param template_id: 沙箱模板 ID。
         :type template_id: str (optional)
 
-        :param image_path: 沙箱实际使用的镜像地址。
+        :param image_path: 当前沙箱镜像地址。
         :type image_path: str (optional)
         """
         super().__init__()

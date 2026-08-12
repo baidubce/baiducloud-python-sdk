@@ -4,19 +4,25 @@ Example for ax query_sandboxes method.
 
 from baiducloud_python_sdk_core import exception
 from baiducloud_python_sdk_core.auth.bce_credentials import BceCredentials
+from baiducloud_python_sdk_core.auth.api_key_credentials import ApiKeyCredentials
 from baiducloud_python_sdk_core.bce_client_configuration import BceClientConfiguration
 from baiducloud_python_sdk_ax.api.ax_client import AxClient
 from baiducloud_python_sdk_ax import models as ax_models
 
 if __name__ == '__main__':
     try:
-        # 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
-        access_key_id = ""
-        secret_access_key = ""
         endpoint = ""
-        bce_client_config = BceClientConfiguration(
-            credentials=BceCredentials(access_key_id, secret_access_key), endpoint=endpoint
-        )
+
+        # ==== AK/SK 鉴权 ====
+        # access_key_id = "Your Ak"
+        # secret_access_key = "Your Sk"
+        # bce_client_config = BceClientConfiguration(credentials=BceCredentials(access_key_id, secret_access_key),
+        # endpoint=endpoint)
+
+        # ==== API Key 鉴权 ====
+        api_key = "Your ApiKey"
+        bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
+
         client = AxClient(bce_client_config)
         request = ax_models.QuerySandboxesRequest(
             limit=0, next_token="", sandbox_ids=[], image_paths=[], metadata=None, state=[]

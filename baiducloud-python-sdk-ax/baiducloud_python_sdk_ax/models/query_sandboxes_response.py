@@ -15,10 +15,10 @@ class QuerySandboxesResponse(BceResponse):
         """
         Initialize QuerySandboxesResponse response.
 
-        :param sandboxes: 满足过滤条件的沙箱实例列表。
+        :param sandboxes: 满足条件的沙箱实例列表。
         :type sandboxes: List[QueriedSandbox] (optional)
 
-        :param next_token: 下一页游标。为空表示没有更多数据。
+        :param next_token: 下一页游标，为空表示没有更多数据。
         :type next_token: str (optional)
         """
         super().__init__()
