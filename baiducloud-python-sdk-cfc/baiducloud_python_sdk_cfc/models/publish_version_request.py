@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for PublishVersionRequest information.
 """
@@ -25,7 +26,7 @@ class PublishVersionRequest(AbstractModel):
         :param code_sha256: code_sha256 parameter
         :type code_sha256: str (optional)
         """
-        super().__init__()
+        super(PublishVersionRequest, self).__init__()
         self.function_name = function_name
         self.description = description
         self.code_sha256 = code_sha256
@@ -39,7 +40,7 @@ class PublishVersionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(PublishVersionRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

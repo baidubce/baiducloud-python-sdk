@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for UpdateFunctionCodeRequest information.
 """
@@ -34,7 +35,7 @@ class UpdateFunctionCodeRequest(AbstractModel):
         :param dry_run: dry_run parameter
         :type dry_run: bool (optional)
         """
-        super().__init__()
+        super(UpdateFunctionCodeRequest, self).__init__()
         self.function_name = function_name
         self.zip_file = zip_file
         self.bos_bucket = bos_bucket
@@ -51,7 +52,7 @@ class UpdateFunctionCodeRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateFunctionCodeRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

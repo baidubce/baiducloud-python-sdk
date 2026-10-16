@@ -1,20 +1,20 @@
 """
-Request entity for RetrieveExecutionHistoryRequest information.
+Request entity for GetExecutionHistoryRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class RetrieveExecutionHistoryRequest(AbstractModel):
+class GetExecutionHistoryRequest(AbstractModel):
     """
-    Request entity for RetrieveExecutionHistoryRequest operation.
+    Request entity for GetExecutionHistoryRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
     def __init__(self, flow_name, execution_name, limit):
         """
-        Initialize RetrieveExecutionHistoryRequest request entity.
+        Initialize GetExecutionHistoryRequest request entity.
 
         :param flow_name: flow_name parameter
         :type flow_name: str (required)
@@ -25,7 +25,7 @@ class RetrieveExecutionHistoryRequest(AbstractModel):
         :param limit: limit parameter
         :type limit: int (required)
         """
-        super().__init__()
+        super(GetExecutionHistoryRequest, self).__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
         self.limit = limit
@@ -39,7 +39,7 @@ class RetrieveExecutionHistoryRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(GetExecutionHistoryRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -55,7 +55,7 @@ class RetrieveExecutionHistoryRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: RetrieveExecutionHistoryRequest
+        :rtype: GetExecutionHistoryRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

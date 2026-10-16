@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for CreateAliasRequest information.
 """
@@ -28,7 +29,7 @@ class CreateAliasRequest(AbstractModel):
         :param description: 别名描述
         :type description: str (optional)
         """
-        super().__init__()
+        super(CreateAliasRequest, self).__init__()
         self.function_name = function_name
         self.function_version = function_version
         self.name = name
@@ -43,7 +44,7 @@ class CreateAliasRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(CreateAliasRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

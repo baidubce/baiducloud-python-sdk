@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for CreateFunctionRequest information.
 """
@@ -69,7 +70,7 @@ class CreateFunctionRequest(AbstractModel):
         :param dead_letter_topic: 函数死信队列配置
         :type dead_letter_topic: str (optional)
         """
-        super().__init__()
+        super(CreateFunctionRequest, self).__init__()
         self.code = code
         self.description = description
         self.environment = environment
@@ -92,7 +93,7 @@ class CreateFunctionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(CreateFunctionRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

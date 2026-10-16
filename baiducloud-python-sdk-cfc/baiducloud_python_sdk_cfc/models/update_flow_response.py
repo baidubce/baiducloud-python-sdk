@@ -1,29 +1,42 @@
+# -*- coding: utf-8 -*-
 """
-Request entity for CreateWorkflowCreateFlowResponse information.
+Request entity for UpdateFlowResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class CreateWorkflowCreateFlowResponse(BceResponse):
+class UpdateFlowResponse(BceResponse):
     """
-    CreateWorkflowCreateFlowResponse
+    UpdateFlowResponse
     """
 
-    def __init__(self, name=None, type=None, definition=None, description=None, created_at=None, updated_at=None):
+    def __init__(
+        self,
+        name=None,
+        workspace_id=None,
+        type=None,
+        definition=None,
+        description=None,
+        created_at=None,
+        updated_at=None,
+    ):
         """
-        Initialize CreateWorkflowCreateFlowResponse response.
+        Initialize UpdateFlowResponse response.
 
-        :param name: 工作流的名称，只能由数字、字母、-或\\_组成，必须以字母或\\_开头，长度小于64个字符
+        :param name: 工作流的名称
         :type name: str (optional)
 
-        :param type: 类型，当前为固定值 \"FDL\"
+        :param workspace_id: 工作空间id
+        :type workspace_id: str (optional)
+
+        :param type: 类型，当前为固定值\"FDL\"
         :type type: str (optional)
 
-        :param definition: 满足工作流语法规范的 yaml 定义
+        :param definition: 工作流YAML定义
         :type definition: str (optional)
 
-        :param description: 工作流描述，0-128字符
+        :param description: 工作流描述信息
         :type description: str (optional)
 
         :param created_at: created_at field
@@ -32,8 +45,9 @@ class CreateWorkflowCreateFlowResponse(BceResponse):
         :param updated_at: updated_at field
         :type updated_at: str (optional)
         """
-        super().__init__()
+        super(UpdateFlowResponse, self).__init__()
         self.name = name
+        self.workspace_id = workspace_id
         self.type = type
         self.definition = definition
         self.description = description
@@ -50,7 +64,7 @@ class CreateWorkflowCreateFlowResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateFlowResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -58,6 +72,8 @@ class CreateWorkflowCreateFlowResponse(BceResponse):
             result['metadata'] = dict(self.metadata)
         if self.name is not None:
             result['name'] = self.name
+        if self.workspace_id is not None:
+            result['workspaceId'] = self.workspace_id
         if self.type is not None:
             result['type'] = self.type
         if self.definition is not None:
@@ -80,7 +96,7 @@ class CreateWorkflowCreateFlowResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: CreateWorkflowCreateFlowResponse
+        :rtype: UpdateFlowResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -88,6 +104,8 @@ class CreateWorkflowCreateFlowResponse(BceResponse):
         m = m or dict()
         if m.get('name') is not None:
             self.name = m.get('name')
+        if m.get('workspaceId') is not None:
+            self.workspace_id = m.get('workspaceId')
         if m.get('type') is not None:
             self.type = m.get('type')
         if m.get('definition') is not None:

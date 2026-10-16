@@ -1,34 +1,35 @@
+# -*- coding: utf-8 -*-
 """
-Request entity for CreateWorkflowCreateFlowRequest information.
+Request entity for UpdateFlowRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class CreateWorkflowCreateFlowRequest(AbstractModel):
+class UpdateFlowRequest(AbstractModel):
     """
-    Request entity for CreateWorkflowCreateFlowRequest operation.
+    Request entity for UpdateFlowRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
     def __init__(self, name, type, definition, description=None):
         """
-        Initialize CreateWorkflowCreateFlowRequest request entity.
+        Initialize UpdateFlowRequest request entity.
 
-        :param name: 工作流的名字，最大长度: 128，最小长度: 1
+        :param name: 要更新的工作流的名字，最大长度: 128，最小长度: 1
         :type name: str (required)
 
-        :param type: 类型，当前为固定值 \"FDL\"
+        :param type: 类型，当前为固定值\"FDL\"
         :type type: str (required)
 
-        :param definition: 自定义的 yaml，最大长度10000
+        :param definition: 满足工作流语法规范的YAML定义，最大长度10000
         :type definition: str (required)
 
-        :param description: 一个简短的说明 0-128字符
+        :param description: 工作流描述信息，最大长度128
         :type description: str (optional)
         """
-        super().__init__()
+        super(UpdateFlowRequest, self).__init__()
         self.name = name
         self.type = type
         self.definition = definition
@@ -43,7 +44,7 @@ class CreateWorkflowCreateFlowRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateFlowRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -67,7 +68,7 @@ class CreateWorkflowCreateFlowRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: CreateWorkflowCreateFlowRequest
+        :rtype: UpdateFlowRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

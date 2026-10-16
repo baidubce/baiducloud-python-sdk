@@ -28,7 +28,7 @@ class ListAliasesRequest(AbstractModel):
         :param max_items: max_items parameter
         :type max_items: int (optional)
         """
-        super().__init__()
+        super(ListAliasesRequest, self).__init__()
         self.function_name = function_name
         self.function_version = function_version
         self.marker = marker
@@ -43,7 +43,7 @@ class ListAliasesRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListAliasesRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

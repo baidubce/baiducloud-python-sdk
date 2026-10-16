@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for StopExecutionRequest information.
 """
@@ -22,7 +23,7 @@ class StopExecutionRequest(AbstractModel):
         :param execution_name: 执行工作流的名称
         :type execution_name: str (required)
         """
-        super().__init__()
+        super(StopExecutionRequest, self).__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
 
@@ -35,7 +36,7 @@ class StopExecutionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(StopExecutionRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -25,7 +25,7 @@ class ListFunctionsRequest(AbstractModel):
         :param max_items: max_items parameter
         :type max_items: int (optional)
         """
-        super().__init__()
+        super(ListFunctionsRequest, self).__init__()
         self.function_version = function_version
         self.marker = marker
         self.max_items = max_items
@@ -39,7 +39,7 @@ class ListFunctionsRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListFunctionsRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

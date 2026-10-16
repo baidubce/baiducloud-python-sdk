@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for StartExecutionRequest information.
 """
@@ -25,7 +26,7 @@ class StartExecutionRequest(AbstractModel):
         :param input: 输入数据
         :type input: str (required)
         """
-        super().__init__()
+        super(StartExecutionRequest, self).__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
         self.input = input
@@ -39,7 +40,7 @@ class StartExecutionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(StartExecutionRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

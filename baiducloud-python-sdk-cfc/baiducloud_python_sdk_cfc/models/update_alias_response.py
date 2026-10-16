@@ -1,13 +1,14 @@
+# -*- coding: utf-8 -*-
 """
-Request entity for GetAliasInformationResponse information.
+Request entity for UpdateAliasResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class GetAliasInformationResponse(BceResponse):
+class UpdateAliasResponse(BceResponse):
     """
-    GetAliasInformationResponse
+    UpdateAliasResponse
     """
 
     def __init__(
@@ -23,7 +24,7 @@ class GetAliasInformationResponse(BceResponse):
         created_at=None,
     ):
         """
-        Initialize GetAliasInformationResponse response.
+        Initialize UpdateAliasResponse response.
 
         :param alias_brn: 别名的唯一性资源标志符
         :type alias_brn: str (optional)
@@ -52,7 +53,7 @@ class GetAliasInformationResponse(BceResponse):
         :param created_at: 别名创建时间，ISO-8601 格式
         :type created_at: str (optional)
         """
-        super().__init__()
+        super(UpdateAliasResponse, self).__init__()
         self.alias_brn = alias_brn
         self.alias_arn = alias_arn
         self.function_name = function_name
@@ -73,7 +74,7 @@ class GetAliasInformationResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateAliasResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -109,7 +110,7 @@ class GetAliasInformationResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetAliasInformationResponse
+        :rtype: UpdateAliasResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

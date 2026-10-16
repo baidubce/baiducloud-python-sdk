@@ -1,20 +1,21 @@
+# -*- coding: utf-8 -*-
 """
-Request entity for UpdateAliasInformationRequest information.
+Request entity for UpdateAliasRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class UpdateAliasInformationRequest(AbstractModel):
+class UpdateAliasRequest(AbstractModel):
     """
-    Request entity for UpdateAliasInformationRequest operation.
+    Request entity for UpdateAliasRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
     def __init__(self, function_name, alias_name, function_version, description=None):
         """
-        Initialize UpdateAliasInformationRequest request entity.
+        Initialize UpdateAliasRequest request entity.
 
         :param function_name: function_name parameter
         :type function_name: str (required)
@@ -28,7 +29,7 @@ class UpdateAliasInformationRequest(AbstractModel):
         :param description: 别名描述
         :type description: str (optional)
         """
-        super().__init__()
+        super(UpdateAliasRequest, self).__init__()
         self.function_name = function_name
         self.alias_name = alias_name
         self.function_version = function_version
@@ -43,7 +44,7 @@ class UpdateAliasInformationRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateAliasRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -63,7 +64,7 @@ class UpdateAliasInformationRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: UpdateAliasInformationRequest
+        :rtype: UpdateAliasRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

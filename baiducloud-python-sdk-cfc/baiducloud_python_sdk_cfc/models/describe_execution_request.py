@@ -22,7 +22,7 @@ class DescribeExecutionRequest(AbstractModel):
         :param execution_name: execution_name parameter
         :type execution_name: str (required)
         """
-        super().__init__()
+        super(DescribeExecutionRequest, self).__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
 
@@ -35,7 +35,7 @@ class DescribeExecutionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(DescribeExecutionRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

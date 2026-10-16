@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 StopExecutionResponse information
 """
@@ -48,7 +49,7 @@ class StopExecutionResponse(BceResponse):
         :param flow_definition: 执行的工作流的定义
         :type flow_definition: str (optional)
         """
-        super().__init__()
+        super(StopExecutionResponse, self).__init__()
         self.input = input
         self.output = output
         self.started_time = started_time
@@ -69,7 +70,7 @@ class StopExecutionResponse(BceResponse):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(StopExecutionResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

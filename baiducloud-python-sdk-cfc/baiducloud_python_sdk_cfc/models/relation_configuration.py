@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 RelationConfiguration information
 """
@@ -25,6 +26,25 @@ class RelationConfiguration(AbstractModel):
         enabled=None,
         input=None,
         schedule_expression=None,
+        endpoint_prefix=None,
+        prefix=None,
+        suffix=None,
+        api_id=None,
+        api_name=None,
+        auth_config=None,
+        description=None,
+        function_brn=None,
+        group_id=None,
+        group_name=None,
+        protocol=None,
+        stage_tag=None,
+        access_path=None,
+        instance_id=None,
+        mcp_service_name=None,
+        upstream_path=None,
+        log_stream_name=None,
+        logrecord=None,
+        trigger_interval=None,
     ):
         """
         Initialize RelationConfiguration instance.
@@ -36,7 +56,7 @@ class RelationConfiguration(AbstractModel):
         :type status: str (optional)
 
         :param event_type: 触发器事件类型。BOS 场景可以传入多个事件类型；CDN 场景传入一个事件类型
-        :type event_type: List[str] (optional)
+        :type event_type: str or List[str] (optional)
 
         :param name: BOS 触发器名称
         :type name: str (optional)
@@ -67,8 +87,17 @@ class RelationConfiguration(AbstractModel):
 
         :param schedule_expression: Crontab 触发器的计划表达式
         :type schedule_expression: str (optional)
+
+        :param endpoint_prefix: HTTP trigger endpoint prefix returned by the service
+        :type endpoint_prefix: str (optional)
+
+        :param prefix: BOS object key prefix filter
+        :type prefix: str (optional)
+
+        :param suffix: BOS object key suffix filter
+        :type suffix: str (optional)
         """
-        super().__init__()
+        super(RelationConfiguration, self).__init__()
         self.resource = resource
         self.status = status
         self.event_type = event_type
@@ -82,6 +111,25 @@ class RelationConfiguration(AbstractModel):
         self.enabled = enabled
         self.input = input
         self.schedule_expression = schedule_expression
+        self.endpoint_prefix = endpoint_prefix
+        self.prefix = prefix
+        self.suffix = suffix
+        self.api_id = api_id
+        self.api_name = api_name
+        self.auth_config = auth_config
+        self.description = description
+        self.function_brn = function_brn
+        self.group_id = group_id
+        self.group_name = group_name
+        self.protocol = protocol
+        self.stage_tag = stage_tag
+        self.access_path = access_path
+        self.instance_id = instance_id
+        self.mcp_service_name = mcp_service_name
+        self.upstream_path = upstream_path
+        self.log_stream_name = log_stream_name
+        self.logrecord = logrecord
+        self.trigger_interval = trigger_interval
 
     def to_dict(self):
         """
@@ -92,7 +140,7 @@ class RelationConfiguration(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(RelationConfiguration, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -122,6 +170,23 @@ class RelationConfiguration(AbstractModel):
             result['Input'] = self.input
         if self.schedule_expression is not None:
             result['ScheduleExpression'] = self.schedule_expression
+        if self.endpoint_prefix is not None:
+            result['EndpointPrefix'] = self.endpoint_prefix
+        if self.prefix is not None:
+            result['Prefix'] = self.prefix
+        if self.suffix is not None:
+            result['Suffix'] = self.suffix
+        for attr, key in (
+                ('api_id', 'ApiID'), ('api_name', 'ApiName'), ('auth_config', 'AuthConfig'),
+                ('description', 'Description'), ('function_brn', 'FunctionBrn'),
+                ('group_id', 'GroupId'), ('group_name', 'GroupName'), ('protocol', 'Protocol'),
+                ('stage_tag', 'StageTag'), ('access_path', 'AccessPath'), ('instance_id', 'InstanceId'),
+                ('mcp_service_name', 'McpServiceName'), ('upstream_path', 'UpstreamPath'),
+                ('log_stream_name', 'LogStreamName'), ('logrecord', 'Logrecord'),
+                ('trigger_interval', 'TriggerInterval')):
+            value = getattr(self, attr)
+            if value is not None:
+                result[key] = value
         return result
 
     def from_dict(self, m):
@@ -166,4 +231,22 @@ class RelationConfiguration(AbstractModel):
             self.input = m.get('Input')
         if m.get('ScheduleExpression') is not None:
             self.schedule_expression = m.get('ScheduleExpression')
+        if m.get('EndpointPrefix') is not None:
+            self.endpoint_prefix = m.get('EndpointPrefix')
+        if m.get('Prefix') is not None:
+            self.prefix = m.get('Prefix')
+        if m.get('Suffix') is not None:
+            self.suffix = m.get('Suffix')
+        for attr, key in (
+                ('api_id', 'ApiID'), ('api_name', 'ApiName'), ('auth_config', 'AuthConfig'),
+                ('description', 'Description'), ('function_brn', 'FunctionBrn'),
+                ('group_id', 'GroupId'), ('group_name', 'GroupName'), ('protocol', 'Protocol'),
+                ('stage_tag', 'StageTag'), ('access_path', 'AccessPath'), ('instance_id', 'InstanceId'),
+                ('mcp_service_name', 'McpServiceName'), ('upstream_path', 'UpstreamPath'),
+                ('log_stream_name', 'LogStreamName'), ('logrecord', 'Logrecord'),
+                ('trigger_interval', 'TriggerInterval')):
+            if m.get(key) is not None:
+                setattr(self, attr, m.get(key))
+        if m.get('GroupID') is not None and m.get('GroupId') is None:
+            self.group_id = m.get('GroupID')
         return self

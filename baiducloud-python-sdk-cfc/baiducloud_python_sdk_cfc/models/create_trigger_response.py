@@ -1,8 +1,10 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for CreateTriggerResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_cfc.models.relation import Relation
 
 
 class CreateTriggerResponse(BceResponse):
@@ -15,9 +17,9 @@ class CreateTriggerResponse(BceResponse):
         Initialize CreateTriggerResponse response.
 
         :param relation: 触发器关系信息
-        :type relation: Dict[str, str] (optional)
+        :type relation: Relation (optional)
         """
-        super().__init__()
+        super(CreateTriggerResponse, self).__init__()
         self.relation = relation
 
     def to_dict(self):
@@ -30,14 +32,14 @@ class CreateTriggerResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(CreateTriggerResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.relation is not None:
-            result['Relation'] = self.relation
+            result['Relation'] = self.relation.to_dict()
         return result
 
     def from_dict(self, m):
@@ -57,5 +59,5 @@ class CreateTriggerResponse(BceResponse):
         """
         m = m or dict()
         if m.get('Relation') is not None:
-            self.relation = m.get('Relation')
+            self.relation = Relation().from_dict(m.get('Relation'))
         return self

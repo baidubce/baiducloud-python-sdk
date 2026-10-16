@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for CreateAliasResponse information.
 """
@@ -52,7 +53,7 @@ class CreateAliasResponse(BceResponse):
         :param created_at: 别名创建时间，ISO-8601 格式
         :type created_at: str (optional)
         """
-        super().__init__()
+        super(CreateAliasResponse, self).__init__()
         self.alias_brn = alias_brn
         self.alias_arn = alias_arn
         self.function_name = function_name
@@ -73,7 +74,7 @@ class CreateAliasResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(CreateAliasResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

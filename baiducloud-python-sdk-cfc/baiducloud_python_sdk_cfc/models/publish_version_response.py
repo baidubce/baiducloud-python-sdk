@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for PublishVersionResponse information.
 """
@@ -100,7 +101,7 @@ class PublishVersionResponse(BceResponse):
         :param log_bos_dir: 日志存储路径
         :type log_bos_dir: str (optional)
         """
-        super().__init__()
+        super(PublishVersionResponse, self).__init__()
         self.uid = uid
         self.description = description
         self.function_brn = function_brn
@@ -133,7 +134,7 @@ class PublishVersionResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(PublishVersionResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

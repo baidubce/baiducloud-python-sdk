@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 FunctionConfiguration information
 """
@@ -35,6 +36,7 @@ class FunctionConfiguration(AbstractModel):
         role=None,
         log_type=None,
         log_bos_dir=None,
+        dead_letter_topic=None,
     ):
         """
         Initialize FunctionConfiguration instance.
@@ -101,8 +103,11 @@ class FunctionConfiguration(AbstractModel):
 
         :param log_bos_dir: 日志存储的 Bucket 路径。
         :type log_bos_dir: str (optional)
+
+        :param dead_letter_topic: 函数死信队列配置。
+        :type dead_letter_topic: str (optional)
         """
-        super().__init__()
+        super(FunctionConfiguration, self).__init__()
         self.uid = uid
         self.description = description
         self.function_brn = function_brn
@@ -124,6 +129,7 @@ class FunctionConfiguration(AbstractModel):
         self.role = role
         self.log_type = log_type
         self.log_bos_dir = log_bos_dir
+        self.dead_letter_topic = dead_letter_topic
 
     def to_dict(self):
         """
@@ -134,7 +140,7 @@ class FunctionConfiguration(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(FunctionConfiguration, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -180,6 +186,8 @@ class FunctionConfiguration(AbstractModel):
             result['LogType'] = self.log_type
         if self.log_bos_dir is not None:
             result['LogBosDir'] = self.log_bos_dir
+        if self.dead_letter_topic is not None:
+            result['DeadLetterTopic'] = self.dead_letter_topic
         return result
 
     def from_dict(self, m):
@@ -240,4 +248,6 @@ class FunctionConfiguration(AbstractModel):
             self.log_type = m.get('LogType')
         if m.get('LogBosDir') is not None:
             self.log_bos_dir = m.get('LogBosDir')
+        if m.get('DeadLetterTopic') is not None:
+            self.dead_letter_topic = m.get('DeadLetterTopic')
         return self

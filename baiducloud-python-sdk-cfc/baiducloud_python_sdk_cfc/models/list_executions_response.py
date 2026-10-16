@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for ListExecutionsResponse information.
 """
@@ -56,7 +57,7 @@ class ListExecutionsResponse(BceResponse):
         :param total: total field
         :type total: object (optional)
         """
-        super().__init__()
+        super(ListExecutionsResponse, self).__init__()
         self.executions = executions
         self.executions_output = executions_output
         self.executions_input = executions_input
@@ -78,7 +79,7 @@ class ListExecutionsResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListExecutionsResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

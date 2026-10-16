@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for UpdateFunctionConfigRequest information.
 """
@@ -64,7 +65,7 @@ class UpdateFunctionConfigRequest(AbstractModel):
         :param dead_letter_topic: 函数死信队列配置
         :type dead_letter_topic: str (optional)
         """
-        super().__init__()
+        super(UpdateFunctionConfigRequest, self).__init__()
         self.function_name = function_name
         self.timeout = timeout
         self.description = description
@@ -86,7 +87,7 @@ class UpdateFunctionConfigRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(UpdateFunctionConfigRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

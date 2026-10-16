@@ -22,7 +22,7 @@ class SetReservedConcurrencyRequest(AbstractModel):
         :param reserved_concurrent_executions: reserved_concurrent_executions parameter
         :type reserved_concurrent_executions: int (required)
         """
-        super().__init__()
+        super(SetReservedConcurrencyRequest, self).__init__()
         self.function_name = function_name
         self.reserved_concurrent_executions = reserved_concurrent_executions
 
@@ -35,7 +35,7 @@ class SetReservedConcurrencyRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(SetReservedConcurrencyRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for ListFunctionsResponse information.
 """
@@ -11,15 +12,19 @@ class ListFunctionsResponse(BceResponse):
     ListFunctionsResponse
     """
 
-    def __init__(self, functions=None):
+    def __init__(self, functions=None, next_marker=None):
         """
         Initialize ListFunctionsResponse response.
 
         :param functions: FunctionConfiguration数组
         :type functions: List[FunctionConfiguration] (optional)
+
+        :param next_marker: Marker for the next page
+        :type next_marker: str (optional)
         """
-        super().__init__()
+        super(ListFunctionsResponse, self).__init__()
         self.functions = functions
+        self.next_marker = next_marker
 
     def to_dict(self):
         """
@@ -31,7 +36,7 @@ class ListFunctionsResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListFunctionsResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -39,6 +44,8 @@ class ListFunctionsResponse(BceResponse):
             result['metadata'] = dict(self.metadata)
         if self.functions is not None:
             result['Functions'] = [i.to_dict() for i in self.functions]
+        if self.next_marker is not None:
+            result['NextMarker'] = self.next_marker
         return result
 
     def from_dict(self, m):
@@ -59,4 +66,6 @@ class ListFunctionsResponse(BceResponse):
         m = m or dict()
         if m.get('Functions') is not None:
             self.functions = [FunctionConfiguration().from_dict(i) for i in m.get('Functions')]
+        if m.get('NextMarker') is not None:
+            self.next_marker = m.get('NextMarker')
         return self

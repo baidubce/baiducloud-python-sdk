@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Relation information
 """
@@ -31,7 +32,7 @@ class Relation(AbstractModel):
         :param data: data attribute
         :type data: RelationConfiguration (optional)
         """
-        super().__init__()
+        super(Relation, self).__init__()
         self.relation_id = relation_id
         self.sid = sid
         self.source = source
@@ -47,7 +48,7 @@ class Relation(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(Relation, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

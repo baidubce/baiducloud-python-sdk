@@ -11,15 +11,19 @@ class ListVersionsByFunctionResponse(BceResponse):
     ListVersionsByFunctionResponse
     """
 
-    def __init__(self, versions=None):
+    def __init__(self, versions=None, next_marker=None):
         """
         Initialize ListVersionsByFunctionResponse response.
 
-        :param versions: versions field
-        :type versions: FunctionConfiguration (optional)
+        :param versions: Function versions
+        :type versions: List[FunctionConfiguration] (optional)
+
+        :param next_marker: Marker for the next page
+        :type next_marker: str (optional)
         """
-        super().__init__()
+        super(ListVersionsByFunctionResponse, self).__init__()
         self.versions = versions
+        self.next_marker = next_marker
 
     def to_dict(self):
         """
@@ -31,14 +35,16 @@ class ListVersionsByFunctionResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListVersionsByFunctionResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.versions is not None:
-            result['Versions'] = self.versions.to_dict()
+            result['Versions'] = [i.to_dict() for i in self.versions]
+        if self.next_marker is not None:
+            result['NextMarker'] = self.next_marker
         return result
 
     def from_dict(self, m):
@@ -58,5 +64,7 @@ class ListVersionsByFunctionResponse(BceResponse):
         """
         m = m or dict()
         if m.get('Versions') is not None:
-            self.versions = FunctionConfiguration().from_dict(m.get('Versions'))
+            self.versions = [FunctionConfiguration().from_dict(i) for i in m.get('Versions')]
+        if m.get('NextMarker') is not None:
+            self.next_marker = m.get('NextMarker')
         return self

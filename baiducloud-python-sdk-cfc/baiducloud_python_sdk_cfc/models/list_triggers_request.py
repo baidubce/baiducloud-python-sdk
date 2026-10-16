@@ -19,7 +19,7 @@ class ListTriggersRequest(AbstractModel):
         :param function_brn: function_brn parameter
         :type function_brn: str (required)
         """
-        super().__init__()
+        super(ListTriggersRequest, self).__init__()
         self.function_brn = function_brn
 
     def to_dict(self):
@@ -31,7 +31,7 @@ class ListTriggersRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListTriggersRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

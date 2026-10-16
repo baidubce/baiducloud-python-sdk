@@ -15,10 +15,10 @@ class ListTriggersResponse(BceResponse):
         """
         Initialize ListTriggersResponse response.
 
-        :param relation: relation field
-        :type relation: Relation (optional)
+        :param relation: Trigger relations
+        :type relation: List[Relation] (optional)
         """
-        super().__init__()
+        super(ListTriggersResponse, self).__init__()
         self.relation = relation
 
     def to_dict(self):
@@ -31,14 +31,14 @@ class ListTriggersResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListTriggersResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.relation is not None:
-            result['Relation'] = self.relation.to_dict()
+            result['Relation'] = [i.to_dict() for i in self.relation]
         return result
 
     def from_dict(self, m):
@@ -58,5 +58,5 @@ class ListTriggersResponse(BceResponse):
         """
         m = m or dict()
         if m.get('Relation') is not None:
-            self.relation = Relation().from_dict(m.get('Relation'))
+            self.relation = [Relation().from_dict(i) for i in m.get('Relation')]
         return self

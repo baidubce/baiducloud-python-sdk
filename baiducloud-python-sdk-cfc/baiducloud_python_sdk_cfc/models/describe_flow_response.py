@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for DescribeFlowResponse information.
 """
@@ -44,7 +45,7 @@ class DescribeFlowResponse(BceResponse):
         :param description: 工作流描述
         :type description: str (optional)
         """
-        super().__init__()
+        super(DescribeFlowResponse, self).__init__()
         self.name = name
         self.workspace_id = workspace_id
         self.type = type
@@ -63,7 +64,7 @@ class DescribeFlowResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(DescribeFlowResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

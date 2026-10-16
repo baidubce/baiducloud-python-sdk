@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 VpcConfig information
 """
@@ -23,7 +24,7 @@ class VpcConfig(AbstractModel):
         :param security_group_ids: 绑定的安全组列表
         :type security_group_ids: List[str] (optional)
         """
-        super().__init__()
+        super(VpcConfig, self).__init__()
         self.vpc_id = vpc_id
         self.subnet_ids = subnet_ids
         self.security_group_ids = security_group_ids
@@ -37,7 +38,7 @@ class VpcConfig(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(VpcConfig, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

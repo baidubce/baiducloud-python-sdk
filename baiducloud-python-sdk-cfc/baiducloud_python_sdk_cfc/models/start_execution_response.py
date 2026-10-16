@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for StartExecutionResponse information.
 """
@@ -48,7 +49,7 @@ class StartExecutionResponse(BceResponse):
         :param flow_definition: 执行的工作流的定义
         :type flow_definition: str (optional)
         """
-        super().__init__()
+        super(StartExecutionResponse, self).__init__()
         self.input = input
         self.output = output
         self.started_time = started_time
@@ -68,7 +69,7 @@ class StartExecutionResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(StartExecutionResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

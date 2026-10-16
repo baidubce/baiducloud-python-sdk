@@ -4,6 +4,7 @@ Example for cfc client.
 
 import copy
 import logging
+import six
 
 from baiducloud_python_sdk_core import utils, bce_base_client
 from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
@@ -11,25 +12,30 @@ from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
 from baiducloud_python_sdk_core.util import request_body_utils
+from baiducloud_python_sdk_cfc.models.invocations_response import InvocationsResponse
+from baiducloud_python_sdk_cfc.models.function_configuration_response import FunctionConfigurationResponse
+from baiducloud_python_sdk_cfc.models.get_function_response import GetFunctionResponse
+from baiducloud_python_sdk_cfc.models.event_source_mapping import EventSourceMapping
+from baiducloud_python_sdk_cfc.models.list_event_source_mappings_response import ListEventSourceMappingsResponse
 from baiducloud_python_sdk_cfc.models.create_alias_response import CreateAliasResponse
 from baiducloud_python_sdk_cfc.models.create_trigger_response import CreateTriggerResponse
-from baiducloud_python_sdk_cfc.models.create_workflow_create_flow_response import CreateWorkflowCreateFlowResponse
+from baiducloud_python_sdk_cfc.models.create_flow_response import CreateFlowResponse
 from baiducloud_python_sdk_cfc.models.describe_execution_response import DescribeExecutionResponse
 from baiducloud_python_sdk_cfc.models.describe_flow_response import DescribeFlowResponse
-from baiducloud_python_sdk_cfc.models.get_alias_information_response import GetAliasInformationResponse
+from baiducloud_python_sdk_cfc.models.get_alias_response import GetAliasResponse
 from baiducloud_python_sdk_cfc.models.list_aliases_response import ListAliasesResponse
 from baiducloud_python_sdk_cfc.models.list_executions_response import ListExecutionsResponse
 from baiducloud_python_sdk_cfc.models.list_functions_response import ListFunctionsResponse
 from baiducloud_python_sdk_cfc.models.list_triggers_response import ListTriggersResponse
 from baiducloud_python_sdk_cfc.models.list_versions_by_function_response import ListVersionsByFunctionResponse
 from baiducloud_python_sdk_cfc.models.publish_version_response import PublishVersionResponse
-from baiducloud_python_sdk_cfc.models.retrieve_execution_history_response import RetrieveExecutionHistoryResponse
+from baiducloud_python_sdk_cfc.models.get_execution_history_response import GetExecutionHistoryResponse
 from baiducloud_python_sdk_cfc.models.start_execution_response import StartExecutionResponse
 from baiducloud_python_sdk_cfc.models.stop_execution_response import StopExecutionResponse
-from baiducloud_python_sdk_cfc.models.update_alias_information_response import UpdateAliasInformationResponse
+from baiducloud_python_sdk_cfc.models.update_alias_response import UpdateAliasResponse
 from baiducloud_python_sdk_cfc.models.update_trigger_response import UpdateTriggerResponse
-from baiducloud_python_sdk_cfc.models.update_workflow_response import UpdateWorkflowResponse
-from baiducloud_python_sdk_cfc.models.workflow_list_listflow_response import WorkflowListListflowResponse
+from baiducloud_python_sdk_cfc.models.update_flow_response import UpdateFlowResponse
+from baiducloud_python_sdk_cfc.models.list_flow_response import ListFlowResponse
 
 _logger = logging.getLogger(__name__)
 
@@ -121,8 +127,8 @@ class CfcClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing the created function configuration
+        :rtype: FunctionConfigurationResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -130,7 +136,13 @@ class CfcClient(BceBaseClient):
         path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, CfcClient.CONSTANT_FUNCTIONS)
         headers = None
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.POST, path=path, body=request.to_json_string(), config=merged_config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=FunctionConfigurationResponse,
+        )
 
     def create_trigger(self, request, config=None):
         """
@@ -158,17 +170,63 @@ class CfcClient(BceBaseClient):
             model=CreateTriggerResponse,
         )
 
-    def create_workflow_create_flow(self, request, config=None):
+
+    def create_event_source_mapping(self, request, config=None):
+        """Create an event source mapping."""
+        path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, b'event-source-mappings')
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST, path=path, body=request.to_json_string(),
+            config=merged_config, model=EventSourceMapping)
+
+    def get_event_source_mapping(self, request, config=None):
+        """Get an event source mapping by UUID."""
+        path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, b'event-source-mappings', request.uuid)
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, config=merged_config, model=EventSourceMapping)
+
+    def list_event_source_mappings(self, request, config=None):
+        """List event source mappings, optionally filtered by function."""
+        path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, b'event-source-mappings')
+        params = {}
+        if request is not None:
+            if request.function_name is not None:
+                params['FunctionName'] = request.function_name
+            if request.marker is not None:
+                params['Marker'] = request.marker
+            if request.max_items is not None:
+                params['MaxItems'] = request.max_items
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config,
+            model=ListEventSourceMappingsResponse)
+
+    def update_event_source_mapping(self, request, config=None):
+        """Update an event source mapping by UUID."""
+        path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, b'event-source-mappings', request.uuid)
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT, path=path, body=request.to_json_string(),
+            config=merged_config, model=EventSourceMapping)
+
+    def delete_event_source_mapping(self, request, config=None):
+        """Delete an event source mapping by UUID."""
+        path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, b'event-source-mappings', request.uuid)
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.DELETE, path=path, config=merged_config)
+
+    def create_flow(self, request, config=None):
         """
-        create_workflow_create_flow
+        create_flow
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing CreateWorkflowCreateFlowResponse data
-        :rtype: CreateWorkflowCreateFlowResponse
+        :return: API response containing CreateFlowResponse data
+        :rtype: CreateFlowResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -181,20 +239,20 @@ class CfcClient(BceBaseClient):
             path=path,
             body=request.to_json_string(),
             config=merged_config,
-            model=CreateWorkflowCreateFlowResponse,
+            model=CreateFlowResponse,
         )
 
-    def delete_alias_information(self, request, config=None):
+    def delete_alias(self, request, config=None):
         """
-        delete_alias_information
+        delete_alias
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing the updated function configuration
+        :rtype: FunctionConfigurationResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -362,17 +420,17 @@ class CfcClient(BceBaseClient):
             http_methods.GET, path=path, params=params, config=merged_config, model=DescribeFlowResponse
         )
 
-    def function_call_interface(self, request, config=None):
+    def invocations(self, request, config=None):
         """
-        function_call_interface
+        invocations
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: Streaming invocation response. The caller must close it after reading.
+        :rtype: InvocationsResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -393,19 +451,32 @@ class CfcClient(BceBaseClient):
         if request.qualifier is not None:
             params['Qualifier'] = request.qualifier
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.POST, path=path, params=params, config=merged_config)
+        payload = request.payload
+        if isinstance(payload, six.text_type):
+            payload = payload.encode('utf-8')
+        elif payload is not None and not isinstance(payload, six.binary_type):
+            payload, _, _ = request_body_utils.fill_payload_as_json(payload)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=payload,
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=InvocationsResponse,
+        )
 
-    def get_alias_information(self, request, config=None):
+    def get_alias(self, request, config=None):
         """
-        get_alias_information
+        get_alias
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing GetAliasInformationResponse data
-        :rtype: GetAliasInformationResponse
+        :return: API response containing GetAliasResponse data
+        :rtype: GetAliasResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -420,7 +491,7 @@ class CfcClient(BceBaseClient):
         )
         headers = None
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetAliasInformationResponse)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetAliasResponse)
 
     def get_function(self, request, config=None):
         """
@@ -431,8 +502,8 @@ class CfcClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing code location and function configuration
+        :rtype: GetFunctionResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -443,7 +514,9 @@ class CfcClient(BceBaseClient):
         if request.qualifier is not None:
             params['Qualifier'] = request.qualifier
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.GET, path=path, params=params, config=merged_config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=GetFunctionResponse
+        )
 
     def get_function_configuration(self, request, config=None):
         """
@@ -454,8 +527,8 @@ class CfcClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing function configuration
+        :rtype: FunctionConfigurationResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -472,7 +545,9 @@ class CfcClient(BceBaseClient):
         if request.qualifier is not None:
             params['Qualifier'] = request.qualifier
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.GET, path=path, params=params, config=merged_config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=FunctionConfigurationResponse
+        )
 
     def list_aliases(self, request, config=None):
         """
@@ -653,17 +728,17 @@ class CfcClient(BceBaseClient):
             model=PublishVersionResponse,
         )
 
-    def retrieve_execution_history(self, request, config=None):
+    def get_execution_history(self, request, config=None):
         """
-        retrieve_execution_history
+        get_execution_history
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing RetrieveExecutionHistoryResponse data
-        :rtype: RetrieveExecutionHistoryResponse
+        :return: API response containing GetExecutionHistoryResponse data
+        :rtype: GetExecutionHistoryResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -679,7 +754,7 @@ class CfcClient(BceBaseClient):
             params['limit'] = request.limit
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.GET, path=path, params=params, config=merged_config, model=RetrieveExecutionHistoryResponse
+            http_methods.GET, path=path, params=params, config=merged_config, model=GetExecutionHistoryResponse
         )
 
     def set_reserved_concurrency(self, request, config=None):
@@ -760,17 +835,17 @@ class CfcClient(BceBaseClient):
             model=StopExecutionResponse,
         )
 
-    def update_alias_information(self, request, config=None):
+    def update_alias(self, request, config=None):
         """
-        update_alias_information
+        update_alias
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing UpdateAliasInformationResponse data
-        :rtype: UpdateAliasInformationResponse
+        :return: API response containing UpdateAliasResponse data
+        :rtype: UpdateAliasResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -790,7 +865,7 @@ class CfcClient(BceBaseClient):
             path=path,
             body=request.to_json_string(),
             config=merged_config,
-            model=UpdateAliasInformationResponse,
+            model=UpdateAliasResponse,
         )
 
     def update_function_code(self, request, config=None):
@@ -802,8 +877,8 @@ class CfcClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing the updated function configuration
+        :rtype: FunctionConfigurationResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -813,7 +888,13 @@ class CfcClient(BceBaseClient):
         )
         headers = None
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.PUT, path=path, body=request.to_json_string(), config=merged_config)
+        return self._send_request(
+            http_methods.PUT,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=FunctionConfigurationResponse,
+        )
 
     def update_function_config(self, request, config=None):
         """
@@ -824,8 +905,8 @@ class CfcClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing the updated function configuration
+        :rtype: FunctionConfigurationResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -839,7 +920,13 @@ class CfcClient(BceBaseClient):
         )
         headers = None
         merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.PUT, path=path, body=request.to_json_string(), config=merged_config)
+        return self._send_request(
+            http_methods.PUT,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=FunctionConfigurationResponse,
+        )
 
     def update_trigger(self, request, config=None):
         """
@@ -867,17 +954,17 @@ class CfcClient(BceBaseClient):
             model=UpdateTriggerResponse,
         )
 
-    def update_workflow(self, request, config=None):
+    def update_flow(self, request, config=None):
         """
-        update_workflow
+        update_flow
 
         :param request: Request entity containing all parameters
         :type request: CfcClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing UpdateWorkflowResponse data
-        :rtype: UpdateWorkflowResponse
+        :return: API response containing UpdateFlowResponse data
+        :rtype: UpdateFlowResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -890,24 +977,24 @@ class CfcClient(BceBaseClient):
             path=path,
             body=request.to_json_string(),
             config=merged_config,
-            model=UpdateWorkflowResponse,
+            model=UpdateFlowResponse,
         )
 
-    def workflow_list_listflow(self, config=None):
+    def list_flow(self, config=None):
         """
-        workflow_list_listflow
+        list_flow
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response containing WorkflowListListflowResponse data
-        :rtype: WorkflowListListflowResponse
+        :return: API response containing ListFlowResponse data
+        :rtype: ListFlowResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', CfcClient.CONSTANT_V1, CfcClient.CONSTANT_FLOWS)
         headers = None
-        return self._send_request(http_methods.GET, path=path, config=config, model=WorkflowListListflowResponse)
+        return self._send_request(http_methods.GET, path=path, config=config, model=ListFlowResponse)
 
     def _merge_config(self, config=None):
         """

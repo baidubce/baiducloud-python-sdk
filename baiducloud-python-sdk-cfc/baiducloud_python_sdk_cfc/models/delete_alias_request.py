@@ -1,30 +1,30 @@
 """
-Request entity for GetAliasInformationRequest information.
+Request entity for DeleteAliasRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class GetAliasInformationRequest(AbstractModel):
+class DeleteAliasRequest(AbstractModel):
     """
-    Request entity for GetAliasInformationRequest operation.
+    Request entity for DeleteAliasRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, alias_name, function_name):
+    def __init__(self, function_name, alias_name):
         """
-        Initialize GetAliasInformationRequest request entity.
-
-        :param alias_name: alias_name parameter
-        :type alias_name: str (required)
+        Initialize DeleteAliasRequest request entity.
 
         :param function_name: function_name parameter
         :type function_name: str (required)
+
+        :param alias_name: alias_name parameter
+        :type alias_name: str (required)
         """
-        super().__init__()
-        self.alias_name = alias_name
+        super(DeleteAliasRequest, self).__init__()
         self.function_name = function_name
+        self.alias_name = alias_name
 
     def to_dict(self):
         """
@@ -35,7 +35,7 @@ class GetAliasInformationRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(DeleteAliasRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -51,14 +51,14 @@ class GetAliasInformationRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetAliasInformationRequest
+        :rtype: DeleteAliasRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('AliasName') is not None:
-            self.alias_name = m.get('AliasName')
         if m.get('FunctionName') is not None:
             self.function_name = m.get('FunctionName')
+        if m.get('AliasName') is not None:
+            self.alias_name = m.get('AliasName')
         return self

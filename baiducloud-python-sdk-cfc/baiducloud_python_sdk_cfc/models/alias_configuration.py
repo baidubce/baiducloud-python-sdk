@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 AliasConfiguration information
 """
@@ -52,7 +53,7 @@ class AliasConfiguration(AbstractModel):
         :param created_at: created_at attribute
         :type created_at: str (optional)
         """
-        super().__init__()
+        super(AliasConfiguration, self).__init__()
         self.alias_brn = alias_brn
         self.alias_arn = alias_arn
         self.function_name = function_name
@@ -72,7 +73,7 @@ class AliasConfiguration(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(AliasConfiguration, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

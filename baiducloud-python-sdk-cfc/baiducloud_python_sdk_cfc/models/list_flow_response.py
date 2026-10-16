@@ -1,13 +1,14 @@
+# -*- coding: utf-8 -*-
 """
-Request entity for WorkflowListListflowResponse information.
+Request entity for ListFlowResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class WorkflowListListflowResponse(BceResponse):
+class ListFlowResponse(BceResponse):
     """
-    WorkflowListListflowResponse
+    ListFlowResponse
     """
 
     def __init__(
@@ -21,7 +22,7 @@ class WorkflowListListflowResponse(BceResponse):
         flows_type=None,
     ):
         """
-        Initialize WorkflowListListflowResponse response.
+        Initialize ListFlowResponse response.
 
         :param flows: 工作流列表；每项包含以下字段
         :type flows: List[Dict[str, str]] (optional)
@@ -44,7 +45,7 @@ class WorkflowListListflowResponse(BceResponse):
         :param flows_type: 工作流类型，当前为 FDL
         :type flows_type: str (optional)
         """
-        super().__init__()
+        super(ListFlowResponse, self).__init__()
         self.flows = flows
         self.flows_created_time = flows_created_time
         self.flows_definition = flows_definition
@@ -63,7 +64,7 @@ class WorkflowListListflowResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(ListFlowResponse, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -95,7 +96,7 @@ class WorkflowListListflowResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: WorkflowListListflowResponse
+        :rtype: ListFlowResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

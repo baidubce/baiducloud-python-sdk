@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Code information
 """
@@ -10,7 +11,8 @@ class Code(AbstractModel):
     Code
     """
 
-    def __init__(self, zip_file=None, publish=None, bos_bucket=None, bos_object=None):
+    def __init__(self, zip_file=None, publish=None, bos_bucket=None, bos_object=None,
+                 location=None, repository_type=None):
         """
         Initialize Code instance.
 
@@ -26,11 +28,13 @@ class Code(AbstractModel):
         :param bos_object: 若要从bos上传代码，代码在bos中的object
         :type bos_object: str (optional)
         """
-        super().__init__()
+        super(Code, self).__init__()
         self.zip_file = zip_file
         self.publish = publish
         self.bos_bucket = bos_bucket
         self.bos_object = bos_object
+        self.location = location
+        self.repository_type = repository_type
 
     def to_dict(self):
         """
@@ -41,7 +45,7 @@ class Code(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(Code, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -53,6 +57,10 @@ class Code(AbstractModel):
             result['BosBucket'] = self.bos_bucket
         if self.bos_object is not None:
             result['BosObject'] = self.bos_object
+        if self.location is not None:
+            result['Location'] = self.location
+        if self.repository_type is not None:
+            result['RepositoryType'] = self.repository_type
         return result
 
     def from_dict(self, m):
@@ -79,4 +87,8 @@ class Code(AbstractModel):
             self.bos_bucket = m.get('BosBucket')
         if m.get('BosObject') is not None:
             self.bos_object = m.get('BosObject')
+        if m.get('Location') is not None:
+            self.location = m.get('Location')
+        if m.get('RepositoryType') is not None:
+            self.repository_type = m.get('RepositoryType')
         return self

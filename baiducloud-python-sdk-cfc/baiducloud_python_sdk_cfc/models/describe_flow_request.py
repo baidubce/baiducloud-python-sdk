@@ -19,7 +19,7 @@ class DescribeFlowRequest(AbstractModel):
         :param flow_name: flow_name parameter
         :type flow_name: str (required)
         """
-        super().__init__()
+        super(DescribeFlowRequest, self).__init__()
         self.flow_name = flow_name
 
     def to_dict(self):
@@ -31,7 +31,7 @@ class DescribeFlowRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(DescribeFlowRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()

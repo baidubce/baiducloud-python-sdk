@@ -1,8 +1,10 @@
+# -*- coding: utf-8 -*-
 """
 Request entity for CreateTriggerRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
+from baiducloud_python_sdk_cfc.models.relation_configuration import RelationConfiguration
 
 
 class CreateTriggerRequest(AbstractModel):
@@ -23,9 +25,9 @@ class CreateTriggerRequest(AbstractModel):
         :type source: str (required)
 
         :param data: 触发器参数配置
-        :type data: Dict[str, str] (optional)
+        :type data: RelationConfiguration or dict (optional)
         """
-        super().__init__()
+        super(CreateTriggerRequest, self).__init__()
         self.target = target
         self.source = source
         self.data = data
@@ -39,7 +41,7 @@ class CreateTriggerRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super().to_dict()
+        _map = super(CreateTriggerRequest, self).to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -48,7 +50,7 @@ class CreateTriggerRequest(AbstractModel):
         if self.source is not None:
             result['Source'] = self.source
         if self.data is not None:
-            result['Data'] = self.data
+            result['Data'] = self.data.to_dict() if hasattr(self.data, 'to_dict') else self.data
         return result
 
     def from_dict(self, m):
@@ -72,5 +74,5 @@ class CreateTriggerRequest(AbstractModel):
         if m.get('Source') is not None:
             self.source = m.get('Source')
         if m.get('Data') is not None:
-            self.data = m.get('Data')
+            self.data = RelationConfiguration().from_dict(m.get('Data'))
         return self

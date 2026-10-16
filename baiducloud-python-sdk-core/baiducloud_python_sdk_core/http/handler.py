@@ -132,10 +132,12 @@ def parse_error(http_response, response):
     body = http_response.read()
     if body:
         d = json.loads(compat.convert_to_string(body))
+        request_id = response.metadata.get('x-bce-request-id')
         bse = BceServerError(
                 _get_dict_value_ignore_case(d, 'message'),
                 code=_get_dict_value_ignore_case(d, 'code'),
-                request_id=_get_dict_value_ignore_case(d, 'requestId'))
+                request_id=_get_dict_value_ignore_case(d, 'requestId') if any(
+                    k.lower() == 'requestid' for k in d) else request_id)
     else:
         request_id = response.metadata.get('x-bce-request-id')
         bse = BceServerError(http_response.reason, request_id=request_id)
