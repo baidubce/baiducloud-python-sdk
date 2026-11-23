@@ -48,6 +48,7 @@ from baiducloud_python_sdk_dbsc.models.get_mysql_slow_log_time_distribution_resp
 )
 from baiducloud_python_sdk_dbsc.models.get_mysql_slow_log_trend_response import GetMysqlSlowLogTrendResponse
 from baiducloud_python_sdk_dbsc.models.get_mysql_space_summary_response import GetMysqlSpaceSummaryResponse
+from baiducloud_python_sdk_dbsc.models.get_mysql_table_columns_response import GetMysqlTableColumnsResponse
 from baiducloud_python_sdk_dbsc.models.get_mysql_table_indexes_response import GetMysqlTableIndexesResponse
 from baiducloud_python_sdk_dbsc.models.get_mysql_table_space_response import GetMysqlTableSpaceResponse
 from baiducloud_python_sdk_dbsc.models.get_pegadb_slow_log_template_response import GetPegadbSlowLogTemplateResponse
@@ -109,8 +110,6 @@ class DbscClient(BceBaseClient):
 
     CONSTANT_ACTION = b'action'
 
-    CONSTANT_API = b'api'
-
     CONSTANT_REDIS = b'redis'
 
     CONSTANT_SLOWLOG = b'slowlog'
@@ -146,6 +145,8 @@ class DbscClient(BceBaseClient):
     CONSTANT_TEMPLATE = b'template'
 
     CONSTANT_DATABASE = b'database'
+
+    CONSTANT_COLUMN = b'column'
 
     CONSTANT_POSTGRESQL = b'postgresql'
 
@@ -342,7 +343,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SCHEMA,
@@ -380,7 +380,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SPACE,
@@ -427,7 +426,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SPACE,
@@ -481,7 +479,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SPACE,
@@ -526,7 +523,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SPACE,
@@ -721,7 +717,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MONGODB,
             DbscClient.CONSTANT_SPACE,
@@ -791,7 +786,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MYSQL,
             DbscClient.CONSTANT_SPACE,
@@ -1087,7 +1081,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MYSQL,
             DbscClient.CONSTANT_SPACE,
@@ -1103,6 +1096,42 @@ class DbscClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET, path=path, params=params, config=merged_config, model=GetMysqlSpaceSummaryResponse
+        )
+
+    def get_mysql_table_columns(self, request, config=None):
+        """
+        get_mysql_table_columns
+
+        :param request: Request entity containing all parameters
+        :type request: DbscClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetMysqlTableColumnsResponse data
+        :rtype: GetMysqlTableColumnsResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            DbscClient.VERSION_V1,
+            DbscClient.CONSTANT_DIAGNOSIS,
+            DbscClient.CONSTANT_MYSQL,
+            DbscClient.CONSTANT_SCHEMA,
+            DbscClient.CONSTANT_TABLE,
+            DbscClient.CONSTANT_COLUMN,
+        )
+        headers = None
+        params = {}
+        params['product'] = 'string'
+        params['appId'] = 'string'
+        params['database'] = 'string'
+        params['table'] = 'string'
+        if request.app_id is not None:
+            params['appId'] = request.app_id
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=GetMysqlTableColumnsResponse
         )
 
     def get_mysql_table_indexes(self, request, config=None):
@@ -1122,7 +1151,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MYSQL,
             DbscClient.CONSTANT_SCHEMA,
@@ -1159,7 +1187,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_MYSQL,
             DbscClient.CONSTANT_SPACE,
@@ -1206,7 +1233,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_PEGA,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1255,7 +1281,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_PEGA,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1301,7 +1326,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_PEGA,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1344,7 +1368,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_POSTGRESQL,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1408,7 +1431,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_POSTGRESQL,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1458,7 +1480,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_POSTGRESQL,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1539,7 +1560,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_REDIS,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1588,7 +1608,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_REDIS,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1634,7 +1653,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_REDIS,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1854,7 +1872,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_PEGA,
             DbscClient.CONSTANT_SLOWLOG,
@@ -1903,7 +1920,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_POSTGRESQL,
             DbscClient.CONSTANT_SLOWLOG,
@@ -2004,7 +2020,6 @@ class DbscClient(BceBaseClient):
         """
         path = utils.append_uri(
             DbscClient.VERSION_V1,
-            DbscClient.CONSTANT_API,
             DbscClient.CONSTANT_DIAGNOSIS,
             DbscClient.CONSTANT_REDIS,
             DbscClient.CONSTANT_SLOWLOG,

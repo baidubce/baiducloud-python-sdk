@@ -97,6 +97,9 @@ class DbscClientTest(unittest.TestCase):
     def test_get_mysql_space_summary(self):
         self.client.get_mysql_space_summary(dbsc_models.GetMysqlSpaceSummaryRequest())
 
+    def test_get_mysql_table_columns(self):
+        self.client.get_mysql_table_columns(dbsc_models.GetMysqlTableColumnsRequest())
+
     def test_get_mysql_table_indexes(self):
         self.client.get_mysql_table_indexes(dbsc_models.GetMysqlTableIndexesRequest())
 
@@ -193,6 +196,7 @@ if __name__ == '__main__':
     suite.addTest(DbscClientTest("test_get_mysql_slow_log_time_distribution"))
     suite.addTest(DbscClientTest("test_get_mysql_slow_log_trend"))
     suite.addTest(DbscClientTest("test_get_mysql_space_summary"))
+    suite.addTest(DbscClientTest("test_get_mysql_table_columns"))
     suite.addTest(DbscClientTest("test_get_mysql_table_indexes"))
     suite.addTest(DbscClientTest("test_get_mysql_table_space"))
     suite.addTest(DbscClientTest("test_get_pegadb_slow_log_template"))
