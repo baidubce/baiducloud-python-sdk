@@ -45,13 +45,13 @@ class ResourceGroup(AbstractModel):
         :type user_id: str (optional)
 
         :param create_time: 创建时间（毫秒时间戳）
-        :type create_time: int (optional)
+        :type create_time: str (optional)
 
         :param update_time: 更新时间（毫秒时间戳）
-        :type update_time: int (optional)
+        :type update_time: str (optional)
 
         :param delete_time: 删除时间（毫秒时间戳）
-        :type delete_time: int (optional)
+        :type delete_time: str (optional)
 
         :param bind_time: 绑定时间，格式：yyyy-MM-dd'T'HH:mm:ss'Z'
         :type bind_time: str (optional)

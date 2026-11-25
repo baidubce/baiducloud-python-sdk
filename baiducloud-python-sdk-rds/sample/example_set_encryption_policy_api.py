@@ -20,7 +20,12 @@ if __name__ == '__main__':
         )
 
         client = RdsClient(bce_client_config)
-        request = rds_models.SetEncryptionPolicyApiRequest(instance_id="", backup_policy=[])
+
+        encrypt_strategy = rds_models.EncryptPolicyRequest(
+            encrypt_enable=False, key_management_type="", key_management_service_name="", secret_key_id=""
+        )
+        backup_policy = rds_models.UpdateEncryptPolicyRequest(encrypt_strategy=encrypt_strategy)
+        request = rds_models.SetEncryptionPolicyApiRequest(instance_id="", backup_policy=backup_policy)
         res = client.set_encryption_policy_api(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

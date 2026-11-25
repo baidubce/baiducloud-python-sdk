@@ -20,7 +20,9 @@ if __name__ == '__main__':
         )
 
         client = RdsClient(bce_client_config)
-        request = rds_models.GetParameterTemplateListRequest(page_no=0, page_size=0, db_type="", db_version="")
+        request = rds_models.GetParameterTemplateListRequest(
+            page_no=0, page_size=0, type="", db_type="", db_version=""
+        )
         res = client.get_parameter_template_list(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

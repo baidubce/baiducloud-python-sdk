@@ -12,15 +12,19 @@ class QueryParameterListRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, instance_id):
+    def __init__(self, instance_id, keyword=None):
         """
         Initialize QueryParameterListRequest request entity.
 
         :param instance_id: instance_id parameter
         :type instance_id: str (required)
+
+        :param keyword: keyword parameter
+        :type keyword: str (optional)
         """
         super().__init__()
         self.instance_id = instance_id
+        self.keyword = keyword
 
     def to_dict(self):
         """
@@ -55,4 +59,6 @@ class QueryParameterListRequest(AbstractModel):
         m = m or dict()
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
+        if m.get('keyword') is not None:
+            self.keyword = m.get('keyword')
         return self

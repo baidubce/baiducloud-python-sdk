@@ -16,8 +16,8 @@ class UpdateEncryptPolicyRequest(AbstractModel):
         """
         Initialize UpdateEncryptPolicyRequest instance.
 
-        :param encrypt_strategy: 加密策略配置
-        :type encrypt_strategy: List[EncryptPolicyRequest] (optional)
+        :param encrypt_strategy: encrypt_strategy attribute
+        :type encrypt_strategy: EncryptPolicyRequest (optional)
         """
         super().__init__()
         self.encrypt_strategy = encrypt_strategy
@@ -36,7 +36,7 @@ class UpdateEncryptPolicyRequest(AbstractModel):
             return _map
         result = dict()
         if self.encrypt_strategy is not None:
-            result['encryptStrategy'] = [i.to_dict() for i in self.encrypt_strategy]
+            result['encryptStrategy'] = self.encrypt_strategy.to_dict()
         return result
 
     def from_dict(self, m):
@@ -56,5 +56,5 @@ class UpdateEncryptPolicyRequest(AbstractModel):
         """
         m = m or dict()
         if m.get('encryptStrategy') is not None:
-            self.encrypt_strategy = [EncryptPolicyRequest().from_dict(i) for i in m.get('encryptStrategy')]
+            self.encrypt_strategy = EncryptPolicyRequest().from_dict(m.get('encryptStrategy'))
         return self

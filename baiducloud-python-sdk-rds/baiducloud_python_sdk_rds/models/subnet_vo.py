@@ -52,7 +52,7 @@ class SubnetVo(AbstractModel):
         :param name: 子网名称
         :type name: str (optional)
 
-        :param cidr: IPV4地址及子网掩码 例如：192.168.0.0/20
+        :param cidr: Ipv4地址
         :type cidr: str (optional)
 
         :param status: 子网状态， 0表示可用、1表示创建中、大于等于2时表示不可用
@@ -67,7 +67,7 @@ class SubnetVo(AbstractModel):
         :param default_vpc: 是否默认子网。 true：有、false：没有；默认false
         :type default_vpc: bool (optional)
 
-        :param ipv6_cidr: IPV6地址及子网掩码 例如：240c:4081:8005:2e03::/64
+        :param ipv6_cidr: Ipv6地址
         :type ipv6_cidr: str (optional)
 
         :param auxiliary_cidr: Ipv4地址（vpc辅网络）
@@ -79,28 +79,28 @@ class SubnetVo(AbstractModel):
         :param subnet_id: 子网ID
         :type subnet_id: str (optional)
 
-        :param az: zone+子网序列 ,例如:zoneA
+        :param az: 逻辑区域名称，zone+大写字母，例如zoneE
         :type az: str (optional)
 
         :param vpc_short_id: vpc短ID
         :type vpc_short_id: str (optional)
 
-        :param subnet_uuid: 子网序列ID
+        :param subnet_uuid: 子网唯一序列号
         :type subnet_uuid: str (optional)
 
-        :param account_id: 账户ID
+        :param account_id: 账号
         :type account_id: str (optional)
 
-        :param subnet_type: 设备类型 BCC(1), BBC（2）, BCC\\_NAT（3）,BBC\\_NAT（4）
+        :param subnet_type: 设备类型 BCC(1), BBC（2）, BCC\\_NAT（3）, BBC\\_NAT（4）
         :type subnet_type: int (optional)
 
         :param type: type attribute
         :type type: int (optional)
 
-        :param created_time: 创建时间
+        :param created_time: 创建时间 年-月-日 时:分:秒
         :type created_time: str (optional)
 
-        :param updated_time: 更新时间
+        :param updated_time: 更新时间 年-月-日 时:分:秒
         :type updated_time: str (optional)
 
         :param used_ips: 使用连接数
@@ -109,7 +109,7 @@ class SubnetVo(AbstractModel):
         :param total_ips: 总数连接数
         :type total_ips: int (optional)
 
-        :param tags: 分组标签
+        :param tags: 分组标签（示例为 null，未体现结构）
         :type tags: List[Tag] (optional)
 
         :param zone_name: 区域名称

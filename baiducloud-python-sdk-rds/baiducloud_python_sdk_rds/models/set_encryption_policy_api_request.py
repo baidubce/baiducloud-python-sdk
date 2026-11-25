@@ -20,8 +20,8 @@ class SetEncryptionPolicyApiRequest(AbstractModel):
         :param instance_id: instance_id parameter
         :type instance_id: str (required)
 
-        :param backup_policy: 加密策略请求体
-        :type backup_policy: List[UpdateEncryptPolicyRequest] (required)
+        :param backup_policy: backup_policy parameter
+        :type backup_policy: UpdateEncryptPolicyRequest (required)
         """
         super().__init__()
         self.instance_id = instance_id
@@ -41,7 +41,7 @@ class SetEncryptionPolicyApiRequest(AbstractModel):
             return _map
         result = dict()
         if self.backup_policy is not None:
-            result['backupPolicy'] = [i.to_dict() for i in self.backup_policy]
+            result['backupPolicy'] = self.backup_policy.to_dict()
         return result
 
     def from_dict(self, m):
@@ -63,5 +63,5 @@ class SetEncryptionPolicyApiRequest(AbstractModel):
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
         if m.get('backupPolicy') is not None:
-            self.backup_policy = [UpdateEncryptPolicyRequest().from_dict(i) for i in m.get('backupPolicy')]
+            self.backup_policy = UpdateEncryptPolicyRequest().from_dict(m.get('backupPolicy'))
         return self
