@@ -17,7 +17,7 @@ class SubnetMap(AbstractModel):
         :param zone_name: 可用区
         :type zone_name: str (optional)
 
-        :param subnet_id: 子网ID
+        :param subnet_id: 子网 ID
         :type subnet_id: str (optional)
         """
         super().__init__()

@@ -12,7 +12,7 @@ class GetParameterTemplateListRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, page_no, page_size, db_type=None, db_version=None):
+    def __init__(self, page_no, page_size, type=None, db_type=None, db_version=None):
         """
         Initialize GetParameterTemplateListRequest request entity.
 
@@ -21,6 +21,9 @@ class GetParameterTemplateListRequest(AbstractModel):
 
         :param page_size: page_size parameter
         :type page_size: int (required)
+
+        :param type: type parameter
+        :type type: str (optional)
 
         :param db_type: db_type parameter
         :type db_type: str (optional)
@@ -31,6 +34,7 @@ class GetParameterTemplateListRequest(AbstractModel):
         super().__init__()
         self.page_no = page_no
         self.page_size = page_size
+        self.type = type
         self.db_type = db_type
         self.db_version = db_version
 
@@ -69,6 +73,8 @@ class GetParameterTemplateListRequest(AbstractModel):
             self.page_no = m.get('pageNo')
         if m.get('pageSize') is not None:
             self.page_size = m.get('pageSize')
+        if m.get('type') is not None:
+            self.type = m.get('type')
         if m.get('dbType') is not None:
             self.db_type = m.get('dbType')
         if m.get('dbVersion') is not None:

@@ -20,7 +20,10 @@ if __name__ == '__main__':
         )
 
         client = RdsClient(bce_client_config)
-        request = rds_models.AddAccountApiAtTableGranularityRequest(instance_id="")
+        privilege = rds_models.TableLevelPrivilegeRequest(type="", globals=[], databases=[], tables=[], proxys=[])
+        request = rds_models.AddAccountApiAtTableGranularityRequest(
+            instance_id="", user="", host="", password="", type="", super_user_flag="", remark="", privilege=privilege
+        )
         res = client.add_account_api_at_table_granularity(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

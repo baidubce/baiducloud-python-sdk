@@ -27,37 +27,37 @@ class SimpleVpcVo(AbstractModel):
         """
         Initialize SimpleVpcVo instance.
 
-        :param vpc_id: vpcID。
+        :param vpc_id: vpcID
         :type vpc_id: str (optional)
 
-        :param short_id: vpc短ID。
+        :param short_id: vpc短ID
         :type short_id: str (optional)
 
-        :param name: vpc名称。
+        :param name: vpc名称
         :type name: str (optional)
 
-        :param cidr: Ipv4地址（vpc主网络）。
+        :param cidr: Ipv4地址
         :type cidr: str (optional)
 
-        :param status: 子网状态 0表示可用、1表示创建中、大于等于2时表示不可用。
+        :param status: VPC状态，0表示可用
         :type status: int (optional)
 
-        :param create_time: 创建时间。格式：yyyy-MM-dd'T'HH:mm:ss'Z'。
+        :param create_time: 创建时间。格式：yyyy-MM-dd'T'HH:mm:ss'Z'
         :type create_time: date (optional)
 
-        :param description: 子网描述。
+        :param description: VPC描述
         :type description: str (optional)
 
-        :param default_vpc: 是否默认子网。 true：有、false：没有；默认false。
+        :param default_vpc: 是否默认VPC。true：是、false：否；默认false
         :type default_vpc: bool (optional)
 
-        :param ipv6_cidr: IPv6地址。
+        :param ipv6_cidr: Ipv6地址
         :type ipv6_cidr: str (optional)
 
-        :param auxiliary_cidr: Ipv4地址（vpc辅网络）。
+        :param auxiliary_cidr: Ipv4地址（vpc辅网络）
         :type auxiliary_cidr: List[str] (optional)
 
-        :param relay: 是否开启replay。true：开启、false：未开启；默认false。
+        :param relay: 是否开启relay。true：开启、false：未开启；默认false
         :type relay: bool (optional)
         """
         super().__init__()

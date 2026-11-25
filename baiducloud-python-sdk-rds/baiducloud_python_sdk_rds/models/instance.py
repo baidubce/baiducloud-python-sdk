@@ -155,6 +155,8 @@ class Instance(AbstractModel):
         resource_group_name=None,
         is_charge_proxy=None,
         single=None,
+        instance_id_short=None,
+        status=None,
     ):
         """
         Initialize Instance instance.
@@ -231,7 +233,7 @@ class Instance(AbstractModel):
         :param instance_status: instance_status attribute
         :type instance_status: str (optional)
 
-        :param lock_mode: lock_mode attribute
+        :param lock_mode: 锁定模式
         :type lock_mode: str (optional)
 
         :param eip_status: eip_status attribute
@@ -276,7 +278,7 @@ class Instance(AbstractModel):
         :param topology: topology attribute
         :type topology: Topology (optional)
 
-        :param azone: 实例的逻辑可用区名字 ,多个逗号分隔。如：zoneD,zoneE
+        :param azone: 可用区
         :type azone: str (optional)
 
         :param vpc_id: 实例所属VPC的ID
@@ -288,7 +290,7 @@ class Instance(AbstractModel):
         :param physical_zone: 实例所在物理可用区信息，格式为 {zone: 值}
         :type physical_zone: Dict[str, str] (optional)
 
-        :param region: 该实例的地域首字母。如bj
+        :param region: 地域
         :type region: str (optional)
 
         :param source_region: 该实例的主实例的区域。如bj
@@ -480,7 +482,7 @@ class Instance(AbstractModel):
         :param category: 所属系列。Singleton：单机基础版，null：双机高可用版
         :type category: str (optional)
 
-        :param name: 实例名称，只给iam的实例列表接口使用，其他接口不要用
+        :param name: 实例名称
         :type name: str (optional)
 
         :param resource_group: resource_group attribute
@@ -497,6 +499,12 @@ class Instance(AbstractModel):
 
         :param single: 是否单机实例（内部字段）
         :type single: bool (optional)
+
+        :param instance_id_short: 实例Id
+        :type instance_id_short: str (optional)
+
+        :param status: 实例状态
+        :type status: str (optional)
         """
         super().__init__()
         self.instance_id = instance_id
@@ -612,6 +620,8 @@ class Instance(AbstractModel):
         self.resource_group_name = resource_group_name
         self.is_charge_proxy = is_charge_proxy
         self.single = single
+        self.instance_id_short = instance_id_short
+        self.status = status
 
     def to_dict(self):
         """
@@ -852,6 +862,10 @@ class Instance(AbstractModel):
             result['isChargeProxy'] = self.is_charge_proxy
         if self.single is not None:
             result['single'] = self.single
+        if self.instance_id_short is not None:
+            result['instanceIdShort'] = self.instance_id_short
+        if self.status is not None:
+            result['status'] = self.status
         return result
 
     def from_dict(self, m):
@@ -1096,4 +1110,8 @@ class Instance(AbstractModel):
             self.is_charge_proxy = m.get('isChargeProxy')
         if m.get('single') is not None:
             self.single = m.get('single')
+        if m.get('instanceIdShort') is not None:
+            self.instance_id_short = m.get('instanceIdShort')
+        if m.get('status') is not None:
+            self.status = m.get('status')
         return self

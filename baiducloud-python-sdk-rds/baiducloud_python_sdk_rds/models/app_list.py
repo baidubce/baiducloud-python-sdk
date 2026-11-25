@@ -26,34 +26,34 @@ class AppList(AbstractModel):
         """
         Initialize AppList instance.
 
-        :param app_id: 只读实例ID。
+        :param app_id: 只读实例ID
         :type app_id: str (optional)
 
-        :param app_name: 只读实例名称。
+        :param app_name: 只读实例名称
         :type app_name: str (optional)
 
-        :param weight: 只读实例权重。
+        :param weight: 权重
         :type weight: int (optional)
 
-        :param ro_group_id: 只读组ID。
+        :param ro_group_id: 只读组ID
         :type ro_group_id: str (optional)
 
-        :param source_app_id: 资源ID。
+        :param source_app_id: 指定实例ID
         :type source_app_id: str (optional)
 
-        :param status: status attribute
+        :param status: 只读实例状态
         :type status: str (optional)
 
-        :param create_time: 创建时间。
+        :param create_time: 创建时间
         :type create_time: str (optional)
 
-        :param update_time: 更新时间。
+        :param update_time: 更新时间
         :type update_time: str (optional)
 
-        :param app_status: app_status attribute
+        :param app_status: 只读实例状态
         :type app_status: str (optional)
 
-        :param app_id_short: 只读实例短ID。
+        :param app_id_short: 只读实例短ID
         :type app_id_short: str (optional)
         """
         super().__init__()

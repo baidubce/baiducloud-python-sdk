@@ -14,16 +14,16 @@ class InstanceDict(AbstractModel):
         """
         Initialize InstanceDict instance.
 
-        :param port: 端口。
+        :param port: 端口范围：1024 - 65535
         :type port: int (optional)
 
-        :param vnet_ip: 内网IP。
+        :param vnet_ip: 内网IP
         :type vnet_ip: str (optional)
 
-        :param inet_ip: 外网IP。
+        :param inet_ip: 外网IP
         :type inet_ip: str (optional)
 
-        :param address: 域名。
+        :param address: address由小写字母、数字或者-组成， 以小写字母开头，长度在3-30之间；不包含后缀
         :type address: str (optional)
         """
         super().__init__()
