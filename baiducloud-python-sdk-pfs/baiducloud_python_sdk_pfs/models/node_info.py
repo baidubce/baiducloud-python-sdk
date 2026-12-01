@@ -54,7 +54,7 @@ class NodeInfo(AbstractModel):
         :param mt_id: 挂载服务id
         :type mt_id: str (optional)
 
-        :param mt_path: 节点的挂载路径
+        :param mt_path: 节点的挂载路径；当前不返回信息，为空值
         :type mt_path: str (optional)
 
         :param node_type: BBC/BCC/AIHC/HPAS
