@@ -39,9 +39,8 @@ class MountTargetBindConfig(AbstractModel):
         result = dict()
         if self.mount_target_id is not None:
             result['mountTargetId'] = self.mount_target_id
-        # The server declares mountPath as required and generates "/pfs/<instanceId>" when it is empty,
-        # so an unset value is sent as an empty string.
-        result['mountPath'] = self.mount_path if self.mount_path is not None else ''
+        if self.mount_path is not None:
+            result['mountPath'] = self.mount_path
         return result
 
     def from_dict(self, m):
