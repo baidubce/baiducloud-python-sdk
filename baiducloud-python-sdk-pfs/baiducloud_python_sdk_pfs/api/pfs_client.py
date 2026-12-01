@@ -724,7 +724,7 @@ class PfsClient(BceBaseClient):
         """
         path = b'/'
         headers = {}
-        headers[b'Version'] = b'v2'
+        headers[b'Version'] = b'v1'
         params = {}
         params['action'] = 'InstanceAvailableVersions'
         merged_config = self._create_request_with_host(request, config)
