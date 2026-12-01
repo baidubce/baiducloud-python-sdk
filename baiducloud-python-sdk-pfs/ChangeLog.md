@@ -1,3 +1,6 @@
+2026-12-01 Version: 0.0.19
+- PFS SDK 更新
+
 2026-12-01 Version: 0.0.18
 - PFS SDK 更新
 

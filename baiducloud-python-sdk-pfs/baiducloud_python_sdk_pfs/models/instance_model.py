@@ -28,6 +28,7 @@ class InstanceModel(AbstractModel):
         vpc_id=None,
         resource_group_id=None,
         resource_group_name=None,
+        version_number=None,
     ):
         """
         Initialize InstanceModel instance.
@@ -73,6 +74,9 @@ class InstanceModel(AbstractModel):
 
         :param resource_group_name: 资源所属资源分组名称；可能为空或不返回，调用方需兼容
         :type resource_group_name: str (optional)
+
+        :param version_number: 实例所用的后端 instance 版本号
+        :type version_number: str (optional)
         """
         super().__init__()
         self.capacity = capacity
@@ -89,6 +93,7 @@ class InstanceModel(AbstractModel):
         self.vpc_id = vpc_id
         self.resource_group_id = resource_group_id
         self.resource_group_name = resource_group_name
+        self.version_number = version_number
 
     def to_dict(self):
         """
@@ -131,6 +136,8 @@ class InstanceModel(AbstractModel):
             result['resourceGroupId'] = self.resource_group_id
         if self.resource_group_name is not None:
             result['resourceGroupName'] = self.resource_group_name
+        if self.version_number is not None:
+            result['versionNumber'] = self.version_number
         return result
 
     def from_dict(self, m):
@@ -177,4 +184,6 @@ class InstanceModel(AbstractModel):
             self.resource_group_id = m.get('resourceGroupId')
         if m.get('resourceGroupName') is not None:
             self.resource_group_name = m.get('resourceGroupName')
+        if m.get('versionNumber') is not None:
+            self.version_number = m.get('versionNumber')
         return self
