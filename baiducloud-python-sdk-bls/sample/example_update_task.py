@@ -10,23 +10,38 @@ from baiducloud_python_sdk_bls import models as bls_models
 
 if __name__ == '__main__':
     try:
-        # 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
-        access_key_id = ""
-        secret_access_key = ""
         endpoint = ""
+
+        # ==== AK/SK 鉴权 ====
+        access_key_id = "Your Ak"
+        secret_access_key = "Your Sk"
         bce_client_config = BceClientConfiguration(
             credentials=BceCredentials(access_key_id, secret_access_key), endpoint=endpoint
         )
+
         client = BlsClient(bce_client_config)
 
         process_config = bls_models.ProcessConfig(
+            sample_log="",
             regex="",
             separator="",
-            custom_separator="",
             quote="",
             kv_key_index=0,
             kv_value_index=0,
-            sample_log="",
+            renames=[],
+            collect=[],
+            drop=[],
+            bls_field="",
+            mode="",
+            match="",
+            replacement="",
+            result="",
+            key="",
+            iv="",
+            pad_style="",
+            input_format="",
+            output_format="",
+            custom_separator="",
             keys="",
             data_type="",
             discard_on_failure=False,
