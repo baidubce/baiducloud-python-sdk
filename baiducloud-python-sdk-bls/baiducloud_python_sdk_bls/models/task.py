@@ -32,6 +32,7 @@ class Task(AbstractModel):
         exec_end_time=None,
         created_time=None,
         updated_time=None,
+        task_id=None,
     ):
         """
         Initialize Task instance.
@@ -95,6 +96,9 @@ class Task(AbstractModel):
 
         :param updated_time: 下载任务更新时间
         :type updated_time: str (optional)
+
+        :param task_id: 任务 ID
+        :type task_id: str (optional)
         """
         super().__init__()
         self.uuid = uuid
@@ -117,6 +121,7 @@ class Task(AbstractModel):
         self.exec_end_time = exec_end_time
         self.created_time = created_time
         self.updated_time = updated_time
+        self.task_id = task_id
 
     def to_dict(self):
         """
@@ -171,6 +176,8 @@ class Task(AbstractModel):
             result['createdTime'] = self.created_time
         if self.updated_time is not None:
             result['updatedTime'] = self.updated_time
+        if self.task_id is not None:
+            result['taskId'] = self.task_id
         return result
 
     def from_dict(self, m):
@@ -229,4 +236,6 @@ class Task(AbstractModel):
             self.created_time = m.get('createdTime')
         if m.get('updatedTime') is not None:
             self.updated_time = m.get('updatedTime')
+        if m.get('taskId') is not None:
+            self.task_id = m.get('taskId')
         return self
