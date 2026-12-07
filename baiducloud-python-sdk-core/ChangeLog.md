@@ -1,3 +1,6 @@
+2026-12-07 Version: 0.0.7
+- 修复 util 包缺少 __init__.py 导致 find_packages 打包时丢弃该目录，进而 SDK 导入 request_body_utils 报 ModuleNotFoundError 的问题
+
 2026-07-30 Version: 0.0.6
 - 新增 API Key、AccessToken 鉴权方式支持
 
