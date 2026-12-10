@@ -25,10 +25,13 @@ if __name__ == '__main__':
             task_name_pattern="",
             log_store_name_pattern="",
             log_store_name="",
+            project="",
             task_status="",
             only_task_status=False,
             order_by="",
             order_dir="",
+            offset=0,
+            size=0,
             tag_key="",
             tag_value="",
         )

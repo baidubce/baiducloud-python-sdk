@@ -27,6 +27,9 @@ if __name__ == '__main__':
             instance_ip_pattern="",
             status_pattern="",
             group_id="",
+            offset=0,
+            size=0,
+            locale="",
         )
         res = client.list_task_host(request)
         print(res.to_json_string())
