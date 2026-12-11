@@ -13,10 +13,15 @@ from baiducloud_python_sdk_core.http import http_methods
 from baiducloud_python_sdk_core.util import request_body_utils
 from baiducloud_python_sdk_nds.models.create_analysis_path_response import CreateAnalysisPathResponse
 from baiducloud_python_sdk_nds.models.create_diagnose_response import CreateDiagnoseResponse
+from baiducloud_python_sdk_nds.models.create_mirror_session_response import CreateMirrorSessionResponse
+from baiducloud_python_sdk_nds.models.create_rule_response import CreateRuleResponse
+from baiducloud_python_sdk_nds.models.create_rule_group_response import CreateRuleGroupResponse
 from baiducloud_python_sdk_nds.models.get_analysis_report_response import GetAnalysisReportResponse
 from baiducloud_python_sdk_nds.models.get_diagnosis_detail_response import GetDiagnosisDetailResponse
 from baiducloud_python_sdk_nds.models.list_diagnosis_response import ListDiagnosisResponse
 from baiducloud_python_sdk_nds.models.list_history_diagnosis_response import ListHistoryDiagnosisResponse
+from baiducloud_python_sdk_nds.models.list_mirror_sessions_response import ListMirrorSessionsResponse
+from baiducloud_python_sdk_nds.models.list_rule_groups_response import ListRuleGroupsResponse
 from baiducloud_python_sdk_nds.models.start_analysis_response import StartAnalysisResponse
 
 _logger = logging.getLogger(__name__)
@@ -33,9 +38,19 @@ class NdsClient(BceBaseClient):
 
     CONSTANT_REPORT = b'report'
 
+    CONSTANT_TRAFFIC = b'traffic'
+
+    CONSTANT_MIRROR = b'mirror'
+
+    CONSTANT_RULE_GROUP = b'ruleGroup'
+
     CONSTANT_V1 = b'v1'
 
     CONSTANT_DIAGNOSIS = b'diagnosis'
+
+    CONSTANT_RULE = b'rule'
+
+    CONSTANT_SESSION = b'session'
 
     CONSTANT_RESOURCE_INSTANCE = b'resourceInstance'
 
@@ -112,6 +127,106 @@ class NdsClient(BceBaseClient):
             model=CreateDiagnoseResponse,
         )
 
+    def create_mirror_session(self, request, config=None):
+        """
+        create_mirror_session
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateMirrorSessionResponse data
+        :rtype: CreateMirrorSessionResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1, NdsClient.CONSTANT_TRAFFIC, NdsClient.CONSTANT_MIRROR, NdsClient.CONSTANT_SESSION
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            model=CreateMirrorSessionResponse,
+        )
+
+    def create_rule(self, request, config=None):
+        """
+        create_rule
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateRuleResponse data
+        :rtype: CreateRuleResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            request.traffic_mirror_rule_group_id,
+            NdsClient.CONSTANT_RULE,
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            model=CreateRuleResponse,
+        )
+
+    def create_rule_group(self, request, config=None):
+        """
+        create_rule_group
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateRuleGroupResponse data
+        :rtype: CreateRuleGroupResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1, NdsClient.CONSTANT_TRAFFIC, NdsClient.CONSTANT_MIRROR, NdsClient.CONSTANT_RULE_GROUP
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            model=CreateRuleGroupResponse,
+        )
+
     def delete_analysis_path(self, request, config=None):
         """
         delete_analysis_path
@@ -152,6 +267,93 @@ class NdsClient(BceBaseClient):
         """
         path = utils.append_uri(
             NdsClient.VERSION_V1, NdsClient.CONSTANT_ANALYSIS_PATH, NdsClient.CONSTANT_REPORT, request.report_id
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.DELETE, path=path, params=params, config=merged_config)
+
+    def delete_rule(self, request, config=None):
+        """
+        delete_rule
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_RULE,
+            request.traffic_mirror_rule_id,
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.DELETE, path=path, params=params, config=merged_config)
+
+    def delete_rule_group(self, request, config=None):
+        """
+        delete_rule_group
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_RULE_GROUP,
+            request.traffic_mirror_rule_group_id,
+        )
+        headers = None
+        params = {}
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.DELETE, path=path, params=params, config=merged_config)
+
+    def delete_traffic_image_session(self, request, config=None):
+        """
+        delete_traffic_image_session
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_SESSION,
+            request.traffic_mirror_session_id,
         )
         headers = None
         params = {}
@@ -269,6 +471,66 @@ class NdsClient(BceBaseClient):
             http_methods.GET, path=path, params=params, config=merged_config, model=ListHistoryDiagnosisResponse
         )
 
+    def list_mirror_sessions(self, request, config=None):
+        """
+        list_mirror_sessions
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing ListMirrorSessionsResponse data
+        :rtype: ListMirrorSessionsResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1, NdsClient.CONSTANT_TRAFFIC, NdsClient.CONSTANT_MIRROR, NdsClient.CONSTANT_SESSION
+        )
+        headers = None
+        params = {}
+        if request.source_type is not None:
+            params['sourceType'] = request.source_type
+        if request.marker is not None:
+            params['marker'] = request.marker
+        if request.max_keys is not None:
+            params['maxKeys'] = request.max_keys
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=ListMirrorSessionsResponse
+        )
+
+    def list_rule_groups(self, request, config=None):
+        """
+        list_rule_groups
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing ListRuleGroupsResponse data
+        :rtype: ListRuleGroupsResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1, NdsClient.CONSTANT_TRAFFIC, NdsClient.CONSTANT_MIRROR, NdsClient.CONSTANT_RULE_GROUP
+        )
+        headers = None
+        params = {}
+        if request.marker is not None:
+            params['marker'] = request.marker
+        if request.max_keys is not None:
+            params['maxKeys'] = request.max_keys
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=ListRuleGroupsResponse
+        )
+
     def start_analysis(self, request, config=None):
         """
         start_analysis
@@ -294,6 +556,162 @@ class NdsClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.POST, path=path, params=params, config=merged_config, model=StartAnalysisResponse
+        )
+
+    def start_mirror_session(self, request, config=None):
+        """
+        start_mirror_session
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_SESSION,
+            request.traffic_mirror_session_id,
+        )
+        headers = None
+        params = {}
+        params[request.action] = None
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.PUT, path=path, params=params, config=merged_config)
+
+    def stop_mirror_session(self, request, config=None):
+        """
+        stop_mirror_session
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_SESSION,
+            request.traffic_mirror_session_id,
+        )
+        headers = None
+        params = {}
+        params[request.action] = None
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.PUT, path=path, params=params, config=merged_config)
+
+    def update_rule(self, request, config=None):
+        """
+        update_rule
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_RULE,
+            request.traffic_mirror_rule_id,
+        )
+        headers = None
+        params = {}
+        params[request.action] = None
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT, path=path, body=request.to_json_string(), params=params, config=merged_config
+        )
+
+    def update_rule_group(self, request, config=None):
+        """
+        update_rule_group
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_RULE_GROUP,
+            request.traffic_mirror_rule_group_id,
+        )
+        headers = None
+        params = {}
+        params[request.action] = None
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT, path=path, body=request.to_json_string(), params=params, config=merged_config
+        )
+
+    def update_traffic_image_session(self, request, config=None):
+        """
+        update_traffic_image_session
+
+        :param request: Request entity containing all parameters
+        :type request: NdsClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            NdsClient.VERSION_V1,
+            NdsClient.CONSTANT_TRAFFIC,
+            NdsClient.CONSTANT_MIRROR,
+            NdsClient.CONSTANT_SESSION,
+            request.traffic_mirror_session_id,
+        )
+        headers = None
+        params = {}
+        params[request.action] = None
+        if request.client_token is not None:
+            params['clientToken'] = request.client_token
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT, path=path, body=request.to_json_string(), params=params, config=merged_config
         )
 
     def _merge_config(self, config=None):
