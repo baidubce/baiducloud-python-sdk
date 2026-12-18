@@ -41,8 +41,9 @@ class CreateInstanceBySpecRequest(AbstractModel):
         deletion_protection=None,
         auto_renew_time_unit=None,
         auto_renew_time=None,
+        elasticity_assurance_match_criteria=None,
         hosteye_type=None,
-        enable_numa=None,
+        enable_ht=None,
         data_partition_type=None,
         root_partition_type=None,
         cds_auto_renew=None,
@@ -79,7 +80,6 @@ class CreateInstanceBySpecRequest(AbstractModel):
         internet_charge_type=None,
         eip_name=None,
         is_open_host_eye=None,
-        enable_ht=None,
         is_open_ipv6=None,
     ):
         """
@@ -139,13 +139,16 @@ class CreateInstanceBySpecRequest(AbstractModel):
         :param auto_renew_time: 若开启自动续费，则需传值，不开启为空。自动续费的时间 按月是1-9 按年是 1-5
         :type auto_renew_time: int (optional)
 
+        :param elasticity_assurance_match_criteria: 弹性保障模式，可选值：None、Open，默认是None，不使用弹性保障；Open为开放私有池模式
+        :type elasticity_assurance_match_criteria: str (optional)
+
         :param hosteye_type: hosteye_type parameter
         :type hosteye_type: str (optional)
 
-        :param enable_numa: 控制是否启用NUMA优化功能
-        :type enable_numa: bool (optional)
+        :param enable_ht: 是否开启Ht,ebc使用，默认值true, true:开启，false:关闭
+        :type enable_ht: bool (optional)
 
-        :param data_partition_type: 数据盘文件格式,可选值：xfs，ext4
+        :param data_partition_type: 数据盘文件格式，ebc使用，可选值：xfs，ext4
         :type data_partition_type: str (optional)
 
         :param root_partition_type: 系统盘文件格式,可选值：xfs，ext4
@@ -262,9 +265,6 @@ class CreateInstanceBySpecRequest(AbstractModel):
         :param is_open_host_eye: 是否开启主机安全，true:开启，false：关闭；不传默认开启
         :type is_open_host_eye: bool (optional)
 
-        :param enable_ht: 是否开启Ht,ebc使用，默认值true, true:开启，false:关闭
-        :type enable_ht: bool (optional)
-
         :param billing: billing parameter
         :type billing: Billing (required)
 
@@ -290,8 +290,9 @@ class CreateInstanceBySpecRequest(AbstractModel):
         self.deletion_protection = deletion_protection
         self.auto_renew_time_unit = auto_renew_time_unit
         self.auto_renew_time = auto_renew_time
+        self.elasticity_assurance_match_criteria = elasticity_assurance_match_criteria
         self.hosteye_type = hosteye_type
-        self.enable_numa = enable_numa
+        self.enable_ht = enable_ht
         self.data_partition_type = data_partition_type
         self.root_partition_type = root_partition_type
         self.cds_auto_renew = cds_auto_renew
@@ -331,7 +332,6 @@ class CreateInstanceBySpecRequest(AbstractModel):
         self.internet_charge_type = internet_charge_type
         self.eip_name = eip_name
         self.is_open_host_eye = is_open_host_eye
-        self.enable_ht = enable_ht
         self.billing = billing
         self.is_open_ipv6 = is_open_ipv6
 
@@ -384,10 +384,12 @@ class CreateInstanceBySpecRequest(AbstractModel):
             result['autoRenewTimeUnit'] = self.auto_renew_time_unit
         if self.auto_renew_time is not None:
             result['autoRenewTime'] = self.auto_renew_time
+        if self.elasticity_assurance_match_criteria is not None:
+            result['elasticityAssuranceMatchCriteria'] = self.elasticity_assurance_match_criteria
         if self.hosteye_type is not None:
             result['hosteyeType'] = self.hosteye_type
-        if self.enable_numa is not None:
-            result['enableNuma'] = self.enable_numa
+        if self.enable_ht is not None:
+            result['enableHt'] = self.enable_ht
         if self.data_partition_type is not None:
             result['dataPartitionType'] = self.data_partition_type
         if self.root_partition_type is not None:
@@ -466,8 +468,6 @@ class CreateInstanceBySpecRequest(AbstractModel):
             result['eipName'] = self.eip_name
         if self.is_open_host_eye is not None:
             result['isOpenHostEye'] = self.is_open_host_eye
-        if self.enable_ht is not None:
-            result['enableHt'] = self.enable_ht
         if self.billing is not None:
             result['billing'] = self.billing.to_dict()
         if self.is_open_ipv6 is not None:
@@ -526,10 +526,12 @@ class CreateInstanceBySpecRequest(AbstractModel):
             self.auto_renew_time_unit = m.get('autoRenewTimeUnit')
         if m.get('autoRenewTime') is not None:
             self.auto_renew_time = m.get('autoRenewTime')
+        if m.get('elasticityAssuranceMatchCriteria') is not None:
+            self.elasticity_assurance_match_criteria = m.get('elasticityAssuranceMatchCriteria')
         if m.get('hosteyeType') is not None:
             self.hosteye_type = m.get('hosteyeType')
-        if m.get('enableNuma') is not None:
-            self.enable_numa = m.get('enableNuma')
+        if m.get('enableHt') is not None:
+            self.enable_ht = m.get('enableHt')
         if m.get('dataPartitionType') is not None:
             self.data_partition_type = m.get('dataPartitionType')
         if m.get('rootPartitionType') is not None:
@@ -608,8 +610,6 @@ class CreateInstanceBySpecRequest(AbstractModel):
             self.eip_name = m.get('eipName')
         if m.get('isOpenHostEye') is not None:
             self.is_open_host_eye = m.get('isOpenHostEye')
-        if m.get('enableHt') is not None:
-            self.enable_ht = m.get('enableHt')
         if m.get('billing') is not None:
             self.billing = Billing().from_dict(m.get('billing'))
         if m.get('isOpenIpv6') is not None:

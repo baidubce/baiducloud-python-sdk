@@ -46,8 +46,9 @@ if __name__ == '__main__':
             deletion_protection="",
             auto_renew_time_unit="",
             auto_renew_time=0,
+            elasticity_assurance_match_criteria="",
             hosteye_type="",
-            enable_numa=False,
+            enable_ht=False,
             data_partition_type="",
             root_partition_type="",
             cds_auto_renew=False,
@@ -84,7 +85,6 @@ if __name__ == '__main__':
             internet_charge_type="",
             eip_name="",
             is_open_host_eye=False,
-            enable_ht=False,
             is_open_ipv6=False,
         )
         res = client.create_instance_by_spec(request)
