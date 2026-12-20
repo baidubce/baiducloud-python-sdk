@@ -53,8 +53,17 @@ class RabbitmqClientTest(unittest.TestCase):
     def test_get_nodes_by_cluster(self):
         self.client.get_nodes_by_cluster(rabbitmq_models.GetNodesByClusterRequest())
 
+    def test_get_operations_detail(self):
+        self.client.get_operations_detail(rabbitmq_models.GetOperationsDetailRequest())
+
     def test_query_cluster_list(self):
         self.client.query_cluster_list(rabbitmq_models.QueryClusterListRequest())
+
+    def test_query_task_detail(self):
+        self.client.query_task_detail(rabbitmq_models.QueryTaskDetailRequest())
+
+    def test_query_task_list(self):
+        self.client.query_task_list(rabbitmq_models.QueryTaskListRequest())
 
     def test_start_cluster(self):
         self.client.start_cluster(rabbitmq_models.StartClusterRequest())
@@ -85,7 +94,10 @@ if __name__ == '__main__':
     suite.addTest(RabbitmqClientTest("test_get_access_endpoints_by_cluster_id"))
     suite.addTest(RabbitmqClientTest("test_get_cluster_detail"))
     suite.addTest(RabbitmqClientTest("test_get_nodes_by_cluster"))
+    suite.addTest(RabbitmqClientTest("test_get_operations_detail"))
     suite.addTest(RabbitmqClientTest("test_query_cluster_list"))
+    suite.addTest(RabbitmqClientTest("test_query_task_detail"))
+    suite.addTest(RabbitmqClientTest("test_query_task_list"))
     suite.addTest(RabbitmqClientTest("test_start_cluster"))
     suite.addTest(RabbitmqClientTest("test_stop_cluster"))
     suite.addTest(RabbitmqClientTest("test_switch_eip"))

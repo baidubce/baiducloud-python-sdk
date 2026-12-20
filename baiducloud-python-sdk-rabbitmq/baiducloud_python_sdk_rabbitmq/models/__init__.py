@@ -8,7 +8,10 @@ from .delete_cluster_response import DeleteClusterResponse
 from .get_access_endpoints_by_cluster_id_response import GetAccessEndpointsByClusterIdResponse
 from .get_cluster_detail_response import GetClusterDetailResponse
 from .get_nodes_by_cluster_response import GetNodesByClusterResponse
+from .get_operations_detail_response import GetOperationsDetailResponse
 from .query_cluster_list_response import QueryClusterListResponse
+from .query_task_detail_response import QueryTaskDetailResponse
+from .query_task_list_response import QueryTaskListResponse
 from .start_cluster_response import StartClusterResponse
 from .stop_cluster_response import StopClusterResponse
 from .switch_eip_request import SwitchEipRequest
@@ -25,6 +28,9 @@ from .get_access_endpoints_by_cluster_id_request import GetAccessEndpointsByClus
 from .query_cluster_list_request import QueryClusterListRequest
 from .get_cluster_detail_request import GetClusterDetailRequest
 from .delete_cluster_request import DeleteClusterRequest
+from .query_task_detail_request import QueryTaskDetailRequest
 from .start_cluster_request import StartClusterRequest
+from .query_task_list_request import QueryTaskListRequest
+from .get_operations_detail_request import GetOperationsDetailRequest
 from .stop_cluster_request import StopClusterRequest
 from .get_nodes_by_cluster_request import GetNodesByClusterRequest
