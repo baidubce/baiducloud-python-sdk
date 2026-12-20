@@ -41,9 +41,6 @@ class RabbitmqClientTest(unittest.TestCase):
     def test_create_cluster(self):
         self.client.create_cluster(rabbitmq_models.CreateClusterRequest())
 
-    def test_create_cluster_get_price(self):
-        self.client.create_cluster_get_price(rabbitmq_models.CreateClusterGetPriceRequest())
-
     def test_delete_cluster(self):
         self.client.delete_cluster(rabbitmq_models.DeleteClusterRequest())
 
@@ -84,7 +81,6 @@ class RabbitmqClientTest(unittest.TestCase):
 if __name__ == '__main__':
     suite = unittest.TestSuite()
     suite.addTest(RabbitmqClientTest("test_create_cluster"))
-    suite.addTest(RabbitmqClientTest("test_create_cluster_get_price"))
     suite.addTest(RabbitmqClientTest("test_delete_cluster"))
     suite.addTest(RabbitmqClientTest("test_get_access_endpoints_by_cluster_id"))
     suite.addTest(RabbitmqClientTest("test_get_cluster_detail"))

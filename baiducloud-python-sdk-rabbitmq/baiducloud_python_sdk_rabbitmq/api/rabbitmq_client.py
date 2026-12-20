@@ -11,7 +11,6 @@ from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
 from baiducloud_python_sdk_rabbitmq.models.create_cluster_response import CreateClusterResponse
-from baiducloud_python_sdk_rabbitmq.models.create_cluster_get_price_response import CreateClusterGetPriceResponse
 from baiducloud_python_sdk_rabbitmq.models.delete_cluster_response import DeleteClusterResponse
 from baiducloud_python_sdk_rabbitmq.models.get_access_endpoints_by_cluster_id_response import (
     GetAccessEndpointsByClusterIdResponse,
@@ -40,8 +39,6 @@ class RabbitmqClient(BceBaseClient):
     CONSTANT_CLUSTERS = b'clusters'
 
     CONSTANT_EXPAND_BROKER_DISK_CAPACITY = b'expand-broker-disk-capacity'
-
-    CONSTANT_PRICES = b'prices'
 
     CONSTANT_ACCESS_ENDPOINTS = b'access-endpoints'
 
@@ -94,34 +91,6 @@ class RabbitmqClient(BceBaseClient):
             body=request.to_json_string(),
             config=merged_config,
             model=CreateClusterResponse,
-        )
-
-    def create_cluster_get_price(self, request, config=None):
-        """
-        create_cluster_get_price
-
-        :param request: Request entity containing all parameters
-        :type request: RabbitmqClientRequest
-        :param config: Optional request configuration override
-        :type config: baiducloud_python_sdk_core.BceClientConfiguration
-
-        :return: API response containing CreateClusterGetPriceResponse data
-        :rtype: CreateClusterGetPriceResponse
-
-        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
-        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
-        """
-        path = utils.append_uri(
-            RabbitmqClient.VERSION_V1, RabbitmqClient.CONSTANT_CLUSTERS, RabbitmqClient.CONSTANT_PRICES
-        )
-        headers = None
-        merged_config = self._create_request_with_host(request, config)
-        return self._send_request(
-            http_methods.POST,
-            path=path,
-            body=request.to_json_string(),
-            config=merged_config,
-            model=CreateClusterGetPriceResponse,
         )
 
     def delete_cluster(self, request, config=None):
