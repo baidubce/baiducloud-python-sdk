@@ -17,10 +17,7 @@ from baiducloud_python_sdk_rabbitmq.models.get_access_endpoints_by_cluster_id_re
 )
 from baiducloud_python_sdk_rabbitmq.models.get_cluster_detail_response import GetClusterDetailResponse
 from baiducloud_python_sdk_rabbitmq.models.get_nodes_by_cluster_response import GetNodesByClusterResponse
-from baiducloud_python_sdk_rabbitmq.models.get_operations_detail_response import GetOperationsDetailResponse
 from baiducloud_python_sdk_rabbitmq.models.query_cluster_list_response import QueryClusterListResponse
-from baiducloud_python_sdk_rabbitmq.models.query_task_detail_response import QueryTaskDetailResponse
-from baiducloud_python_sdk_rabbitmq.models.query_task_list_response import QueryTaskListResponse
 from baiducloud_python_sdk_rabbitmq.models.start_cluster_response import StartClusterResponse
 from baiducloud_python_sdk_rabbitmq.models.stop_cluster_response import StopClusterResponse
 from baiducloud_python_sdk_rabbitmq.models.switch_eip_response import SwitchEipResponse
@@ -47,8 +44,6 @@ class RabbitmqClient(BceBaseClient):
 
     CONSTANT_SECURITY_GROUPS = b'security-groups'
 
-    CONSTANT_ACTIONS = b'actions'
-
     CONSTANT_START = b'start'
 
     CONSTANT_INCREASE_BROKER_COUNT = b'increase-broker-count'
@@ -58,8 +53,6 @@ class RabbitmqClient(BceBaseClient):
     CONSTANT_SWITCH = b'switch'
 
     CONSTANT_UPDATE_BROKER_NODE_TYPE = b'update-broker-node-type'
-
-    CONSTANT_OPERATIONS = b'operations'
 
     CONSTANT_STOP = b'stop'
 
@@ -201,34 +194,6 @@ class RabbitmqClient(BceBaseClient):
             http_methods.GET, path=path, params=params, config=merged_config, model=GetNodesByClusterResponse
         )
 
-    def get_operations_detail(self, request, config=None):
-        """
-        get_operations_detail
-
-        :param request: Request entity containing all parameters
-        :type request: RabbitmqClientRequest
-        :param config: Optional request configuration override
-        :type config: baiducloud_python_sdk_core.BceClientConfiguration
-
-        :return: API response containing GetOperationsDetailResponse data
-        :rtype: GetOperationsDetailResponse
-
-        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
-        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
-        """
-        path = utils.append_uri(
-            RabbitmqClient.VERSION_V2,
-            RabbitmqClient.CONSTANT_CLUSTERS,
-            request.cluster_id,
-            RabbitmqClient.CONSTANT_ACTIONS,
-            request.action_id,
-            RabbitmqClient.CONSTANT_OPERATIONS,
-            request.operation_id,
-        )
-        headers = None
-        merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetOperationsDetailResponse)
-
     def query_cluster_list(self, request, config=None):
         """
         query_cluster_list
@@ -268,66 +233,6 @@ class RabbitmqClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET, path=path, params=params, config=merged_config, model=QueryClusterListResponse
-        )
-
-    def query_task_detail(self, request, config=None):
-        """
-        query_task_detail
-
-        :param request: Request entity containing all parameters
-        :type request: RabbitmqClientRequest
-        :param config: Optional request configuration override
-        :type config: baiducloud_python_sdk_core.BceClientConfiguration
-
-        :return: API response containing QueryTaskDetailResponse data
-        :rtype: QueryTaskDetailResponse
-
-        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
-        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
-        """
-        path = utils.append_uri(
-            RabbitmqClient.VERSION_V2,
-            RabbitmqClient.CONSTANT_CLUSTERS,
-            request.cluster_id,
-            RabbitmqClient.CONSTANT_ACTIONS,
-            request.action_id,
-        )
-        headers = None
-        merged_config = self._create_request_with_host(request, config)
-        return self._send_request(http_methods.GET, path=path, config=merged_config, model=QueryTaskDetailResponse)
-
-    def query_task_list(self, request, config=None):
-        """
-        query_task_list
-
-        :param request: Request entity containing all parameters
-        :type request: RabbitmqClientRequest
-        :param config: Optional request configuration override
-        :type config: baiducloud_python_sdk_core.BceClientConfiguration
-
-        :return: API response containing QueryTaskListResponse data
-        :rtype: QueryTaskListResponse
-
-        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
-        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
-        """
-        path = utils.append_uri(
-            RabbitmqClient.VERSION_V2,
-            RabbitmqClient.CONSTANT_CLUSTERS,
-            request.cluster_id,
-            RabbitmqClient.CONSTANT_ACTIONS,
-        )
-        headers = None
-        params = {}
-        if request.marker is not None:
-            params['marker'] = request.marker
-        if request.max_keys is not None:
-            params['maxKeys'] = request.max_keys
-        if request.name is not None:
-            params['name'] = request.name
-        merged_config = self._create_request_with_host(request, config)
-        return self._send_request(
-            http_methods.GET, path=path, params=params, config=merged_config, model=QueryTaskListResponse
         )
 
     def start_cluster(self, request, config=None):
