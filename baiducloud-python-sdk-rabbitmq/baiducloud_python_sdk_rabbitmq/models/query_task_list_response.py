@@ -10,7 +10,7 @@ class QueryTaskListResponse(BceResponse):
     QueryTaskListResponse
     """
 
-    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, jobs=None):
+    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, actions=None):
         """
         Initialize QueryTaskListResponse response.
 
@@ -26,15 +26,15 @@ class QueryTaskListResponse(BceResponse):
         :param max_keys: 本次请求的每页数量上限。
         :type max_keys: int (optional)
 
-        :param jobs: 当前页的任务列表。没有匹配的记录时返回空数组。
-        :type jobs: List[object] (optional)
+        :param actions: 当前页的任务列表。没有匹配的记录时返回空数组。
+        :type actions: List[object] (optional)
         """
         super().__init__()
         self.marker = marker
         self.is_truncated = is_truncated
         self.next_marker = next_marker
         self.max_keys = max_keys
-        self.jobs = jobs
+        self.actions = actions
 
     def to_dict(self):
         """
@@ -60,8 +60,8 @@ class QueryTaskListResponse(BceResponse):
             result['nextMarker'] = self.next_marker
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
-        if self.jobs is not None:
-            result['jobs'] = self.jobs
+        if self.actions is not None:
+            result['actions'] = self.actions
         return result
 
     def from_dict(self, m):
@@ -88,6 +88,6 @@ class QueryTaskListResponse(BceResponse):
             self.next_marker = m.get('nextMarker')
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
-        if m.get('jobs') is not None:
-            self.jobs = m.get('jobs')
+        if m.get('actions') is not None:
+            self.actions = m.get('actions')
         return self

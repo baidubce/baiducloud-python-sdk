@@ -10,15 +10,15 @@ class QueryTaskDetailResponse(BceResponse):
     QueryTaskDetailResponse
     """
 
-    def __init__(self, job=None):
+    def __init__(self, action=None):
         """
         Initialize QueryTaskDetailResponse response.
 
-        :param job: 指定任务的详情。
-        :type job: object (optional)
+        :param action: 指定任务的详情。
+        :type action: object (optional)
         """
         super().__init__()
-        self.job = job
+        self.action = action
 
     def to_dict(self):
         """
@@ -36,8 +36,8 @@ class QueryTaskDetailResponse(BceResponse):
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
-        if self.job is not None:
-            result['job'] = self.job
+        if self.action is not None:
+            result['action'] = self.action
         return result
 
     def from_dict(self, m):
@@ -56,6 +56,6 @@ class QueryTaskDetailResponse(BceResponse):
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('job') is not None:
-            self.job = m.get('job')
+        if m.get('action') is not None:
+            self.action = m.get('action')
         return self

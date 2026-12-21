@@ -47,7 +47,7 @@ class RabbitmqClient(BceBaseClient):
 
     CONSTANT_SECURITY_GROUPS = b'security-groups'
 
-    CONSTANT_JOBS = b'jobs'
+    CONSTANT_ACTIONS = b'actions'
 
     CONSTANT_START = b'start'
 
@@ -220,7 +220,7 @@ class RabbitmqClient(BceBaseClient):
             RabbitmqClient.VERSION_V2,
             RabbitmqClient.CONSTANT_CLUSTERS,
             request.cluster_id,
-            RabbitmqClient.CONSTANT_JOBS,
+            RabbitmqClient.CONSTANT_ACTIONS,
             request.action_id,
             RabbitmqClient.CONSTANT_OPERATIONS,
             request.operation_id,
@@ -289,7 +289,7 @@ class RabbitmqClient(BceBaseClient):
             RabbitmqClient.VERSION_V2,
             RabbitmqClient.CONSTANT_CLUSTERS,
             request.cluster_id,
-            RabbitmqClient.CONSTANT_JOBS,
+            RabbitmqClient.CONSTANT_ACTIONS,
             request.action_id,
         )
         headers = None
@@ -315,7 +315,7 @@ class RabbitmqClient(BceBaseClient):
             RabbitmqClient.VERSION_V2,
             RabbitmqClient.CONSTANT_CLUSTERS,
             request.cluster_id,
-            RabbitmqClient.CONSTANT_JOBS,
+            RabbitmqClient.CONSTANT_ACTIONS,
         )
         headers = None
         params = {}
