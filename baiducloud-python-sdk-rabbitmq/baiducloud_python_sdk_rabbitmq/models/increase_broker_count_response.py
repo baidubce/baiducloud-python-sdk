@@ -1,18 +1,18 @@
 """
-Request entity for UpdateBrokerCountResponse information.
+Request entity for IncreaseBrokerCountResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class UpdateBrokerCountResponse(BceResponse):
+class IncreaseBrokerCountResponse(BceResponse):
     """
-    UpdateBrokerCountResponse
+    IncreaseBrokerCountResponse
     """
 
     def __init__(self, cluster_id=None, action_id=None):
         """
-        Initialize UpdateBrokerCountResponse response.
+        Initialize IncreaseBrokerCountResponse response.
 
         :param cluster_id: 本次变更的集群 ID。
         :type cluster_id: str (optional)
@@ -56,7 +56,7 @@ class UpdateBrokerCountResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: UpdateBrokerCountResponse
+        :rtype: IncreaseBrokerCountResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

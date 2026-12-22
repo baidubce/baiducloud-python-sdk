@@ -1,38 +1,30 @@
 """
-Request entity for GetNodesByClusterRequest information.
+Request entity for GetActionRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class GetNodesByClusterRequest(AbstractModel):
+class GetActionRequest(AbstractModel):
     """
-    Request entity for GetNodesByClusterRequest operation.
+    Request entity for GetActionRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, cluster_id, marker=None, max_keys=None, state=None):
+    def __init__(self, cluster_id, action_id):
         """
-        Initialize GetNodesByClusterRequest request entity.
+        Initialize GetActionRequest request entity.
 
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
 
-        :param marker: marker parameter
-        :type marker: str (optional)
-
-        :param max_keys: max_keys parameter
-        :type max_keys: int (optional)
-
-        :param state: state parameter
-        :type state: str (optional)
+        :param action_id: action_id parameter
+        :type action_id: str (required)
         """
         super().__init__()
         self.cluster_id = cluster_id
-        self.marker = marker
-        self.max_keys = max_keys
-        self.state = state
+        self.action_id = action_id
 
     def to_dict(self):
         """
@@ -59,7 +51,7 @@ class GetNodesByClusterRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetNodesByClusterRequest
+        :rtype: GetActionRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -67,10 +59,6 @@ class GetNodesByClusterRequest(AbstractModel):
         m = m or dict()
         if m.get('clusterId') is not None:
             self.cluster_id = m.get('clusterId')
-        if m.get('marker') is not None:
-            self.marker = m.get('marker')
-        if m.get('maxKeys') is not None:
-            self.max_keys = m.get('maxKeys')
-        if m.get('state') is not None:
-            self.state = m.get('state')
+        if m.get('actionId') is not None:
+            self.action_id = m.get('actionId')
         return self

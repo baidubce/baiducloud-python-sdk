@@ -1,5 +1,5 @@
 """
-Example for rabbitmq get_access_endpoints_by_cluster_id method.
+Example for rabbitmq increase_broker_count method.
 """
 
 from baiducloud_python_sdk_core import exception
@@ -31,8 +31,10 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
-        request = rabbitmq_models.GetAccessEndpointsByClusterIdRequest(cluster_id="")
-        res = client.get_access_endpoints_by_cluster_id(request)
+        request = rabbitmq_models.IncreaseBrokerCountRequest(
+            cluster_id="", number_of_broker_nodes=0, coupon_ids=[], is_auto_pay=False
+        )
+        res = client.increase_broker_count(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

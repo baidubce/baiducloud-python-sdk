@@ -1,28 +1,24 @@
 """
-Request entity for SwitchEipResponse information.
+Request entity for GetClusterAccessEndpointsResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class SwitchEipResponse(BceResponse):
+class GetClusterAccessEndpointsResponse(BceResponse):
     """
-    SwitchEipResponse
+    GetClusterAccessEndpointsResponse
     """
 
-    def __init__(self, cluster_id=None, action_id=None):
+    def __init__(self, access_endpoints=None):
         """
-        Initialize SwitchEipResponse response.
+        Initialize GetClusterAccessEndpointsResponse response.
 
-        :param cluster_id: 本次变更的集群 ID。
-        :type cluster_id: str (optional)
-
-        :param action_id: 切换公网任务的 ID。可传给[获取任务详情](../任务管理/获取任务详情.md)查询进度。
-        :type action_id: str (optional)
+        :param access_endpoints: 集群的接入点列表。新建集群尚未生成认证信息时返回空数组。
+        :type access_endpoints: List[object] (optional)
         """
         super().__init__()
-        self.cluster_id = cluster_id
-        self.action_id = action_id
+        self.access_endpoints = access_endpoints
 
     def to_dict(self):
         """
@@ -40,10 +36,8 @@ class SwitchEipResponse(BceResponse):
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
-        if self.cluster_id is not None:
-            result['clusterId'] = self.cluster_id
-        if self.action_id is not None:
-            result['actionId'] = self.action_id
+        if self.access_endpoints is not None:
+            result['accessEndpoints'] = self.access_endpoints
         return result
 
     def from_dict(self, m):
@@ -56,14 +50,12 @@ class SwitchEipResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: SwitchEipResponse
+        :rtype: GetClusterAccessEndpointsResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('clusterId') is not None:
-            self.cluster_id = m.get('clusterId')
-        if m.get('actionId') is not None:
-            self.action_id = m.get('actionId')
+        if m.get('accessEndpoints') is not None:
+            self.access_endpoints = m.get('accessEndpoints')
         return self

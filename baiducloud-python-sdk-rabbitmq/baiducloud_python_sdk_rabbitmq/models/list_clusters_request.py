@@ -1,13 +1,13 @@
 """
-Request entity for QueryClusterListRequest information.
+Request entity for ListClustersRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class QueryClusterListRequest(AbstractModel):
+class ListClustersRequest(AbstractModel):
     """
-    Request entity for QueryClusterListRequest operation.
+    Request entity for ListClustersRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
@@ -25,7 +25,7 @@ class QueryClusterListRequest(AbstractModel):
         tag_value=None,
     ):
         """
-        Initialize QueryClusterListRequest request entity.
+        Initialize ListClustersRequest request entity.
 
         :param marker: marker parameter
         :type marker: str (optional)
@@ -90,7 +90,7 @@ class QueryClusterListRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: QueryClusterListRequest
+        :rtype: ListClustersRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

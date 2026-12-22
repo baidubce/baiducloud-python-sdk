@@ -1,5 +1,5 @@
 """
-Example for rabbitmq get_nodes_by_cluster method.
+Example for rabbitmq get_cluster_access_endpoints method.
 """
 
 from baiducloud_python_sdk_core import exception
@@ -31,8 +31,8 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
-        request = rabbitmq_models.GetNodesByClusterRequest(cluster_id="", marker="", max_keys=0, state="")
-        res = client.get_nodes_by_cluster(request)
+        request = rabbitmq_models.GetClusterAccessEndpointsRequest(cluster_id="")
+        res = client.get_cluster_access_endpoints(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

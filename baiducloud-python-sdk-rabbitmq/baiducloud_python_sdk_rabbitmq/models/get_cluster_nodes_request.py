@@ -1,30 +1,38 @@
 """
-Request entity for SwitchEipRequest information.
+Request entity for GetClusterNodesRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class SwitchEipRequest(AbstractModel):
+class GetClusterNodesRequest(AbstractModel):
     """
-    Request entity for SwitchEipRequest operation.
+    Request entity for GetClusterNodesRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, cluster_id, public_ip_enabled):
+    def __init__(self, cluster_id, marker=None, max_keys=None, state=None):
         """
-        Initialize SwitchEipRequest request entity.
+        Initialize GetClusterNodesRequest request entity.
 
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
 
-        :param public_ip_enabled: `true` 表示开启公网，`false` 表示关闭公网。
-        :type public_ip_enabled: bool (required)
+        :param marker: marker parameter
+        :type marker: str (optional)
+
+        :param max_keys: max_keys parameter
+        :type max_keys: int (optional)
+
+        :param state: state parameter
+        :type state: str (optional)
         """
         super().__init__()
         self.cluster_id = cluster_id
-        self.public_ip_enabled = public_ip_enabled
+        self.marker = marker
+        self.max_keys = max_keys
+        self.state = state
 
     def to_dict(self):
         """
@@ -39,8 +47,6 @@ class SwitchEipRequest(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
-        if self.public_ip_enabled is not None:
-            result['publicIpEnabled'] = self.public_ip_enabled
         return result
 
     def from_dict(self, m):
@@ -53,7 +59,7 @@ class SwitchEipRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: SwitchEipRequest
+        :rtype: GetClusterNodesRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -61,6 +67,10 @@ class SwitchEipRequest(AbstractModel):
         m = m or dict()
         if m.get('clusterId') is not None:
             self.cluster_id = m.get('clusterId')
-        if m.get('publicIpEnabled') is not None:
-            self.public_ip_enabled = m.get('publicIpEnabled')
+        if m.get('marker') is not None:
+            self.marker = m.get('marker')
+        if m.get('maxKeys') is not None:
+            self.max_keys = m.get('maxKeys')
+        if m.get('state') is not None:
+            self.state = m.get('state')
         return self

@@ -44,17 +44,32 @@ class RabbitmqClientTest(unittest.TestCase):
     def test_delete_cluster(self):
         self.client.delete_cluster(rabbitmq_models.DeleteClusterRequest())
 
-    def test_get_access_endpoints_by_cluster_id(self):
-        self.client.get_access_endpoints_by_cluster_id(rabbitmq_models.GetAccessEndpointsByClusterIdRequest())
+    def test_expand_broker_disk_capacity(self):
+        self.client.expand_broker_disk_capacity(rabbitmq_models.ExpandBrokerDiskCapacityRequest())
+
+    def test_get_action(self):
+        self.client.get_action(rabbitmq_models.GetActionRequest())
+
+    def test_get_cluster_access_endpoints(self):
+        self.client.get_cluster_access_endpoints(rabbitmq_models.GetClusterAccessEndpointsRequest())
 
     def test_get_cluster_detail(self):
         self.client.get_cluster_detail(rabbitmq_models.GetClusterDetailRequest())
 
-    def test_get_nodes_by_cluster(self):
-        self.client.get_nodes_by_cluster(rabbitmq_models.GetNodesByClusterRequest())
+    def test_get_cluster_nodes(self):
+        self.client.get_cluster_nodes(rabbitmq_models.GetClusterNodesRequest())
 
-    def test_query_cluster_list(self):
-        self.client.query_cluster_list(rabbitmq_models.QueryClusterListRequest())
+    def test_get_operation(self):
+        self.client.get_operation(rabbitmq_models.GetOperationRequest())
+
+    def test_increase_broker_count(self):
+        self.client.increase_broker_count(rabbitmq_models.IncreaseBrokerCountRequest())
+
+    def test_list_actions(self):
+        self.client.list_actions(rabbitmq_models.ListActionsRequest())
+
+    def test_list_clusters(self):
+        self.client.list_clusters(rabbitmq_models.ListClustersRequest())
 
     def test_start_cluster(self):
         self.client.start_cluster(rabbitmq_models.StartClusterRequest())
@@ -62,11 +77,8 @@ class RabbitmqClientTest(unittest.TestCase):
     def test_stop_cluster(self):
         self.client.stop_cluster(rabbitmq_models.StopClusterRequest())
 
-    def test_switch_eip(self):
-        self.client.switch_eip(rabbitmq_models.SwitchEipRequest())
-
-    def test_update_broker_count(self):
-        self.client.update_broker_count(rabbitmq_models.UpdateBrokerCountRequest())
+    def test_switch_cluster_public_access(self):
+        self.client.switch_cluster_public_access(rabbitmq_models.SwitchClusterPublicAccessRequest())
 
     def test_update_broker_node_type(self):
         self.client.update_broker_node_type(rabbitmq_models.UpdateBrokerNodeTypeRequest())
@@ -74,24 +86,24 @@ class RabbitmqClientTest(unittest.TestCase):
     def test_update_security_groups(self):
         self.client.update_security_groups(rabbitmq_models.UpdateSecurityGroupsRequest())
 
-    def test_updatebroker_disk_capacity(self):
-        self.client.updatebroker_disk_capacity(rabbitmq_models.UpdatebrokerDiskCapacityRequest())
-
 
 if __name__ == '__main__':
     suite = unittest.TestSuite()
     suite.addTest(RabbitmqClientTest("test_create_cluster"))
     suite.addTest(RabbitmqClientTest("test_delete_cluster"))
-    suite.addTest(RabbitmqClientTest("test_get_access_endpoints_by_cluster_id"))
+    suite.addTest(RabbitmqClientTest("test_expand_broker_disk_capacity"))
+    suite.addTest(RabbitmqClientTest("test_get_action"))
+    suite.addTest(RabbitmqClientTest("test_get_cluster_access_endpoints"))
     suite.addTest(RabbitmqClientTest("test_get_cluster_detail"))
-    suite.addTest(RabbitmqClientTest("test_get_nodes_by_cluster"))
-    suite.addTest(RabbitmqClientTest("test_query_cluster_list"))
+    suite.addTest(RabbitmqClientTest("test_get_cluster_nodes"))
+    suite.addTest(RabbitmqClientTest("test_get_operation"))
+    suite.addTest(RabbitmqClientTest("test_increase_broker_count"))
+    suite.addTest(RabbitmqClientTest("test_list_actions"))
+    suite.addTest(RabbitmqClientTest("test_list_clusters"))
     suite.addTest(RabbitmqClientTest("test_start_cluster"))
     suite.addTest(RabbitmqClientTest("test_stop_cluster"))
-    suite.addTest(RabbitmqClientTest("test_switch_eip"))
-    suite.addTest(RabbitmqClientTest("test_update_broker_count"))
+    suite.addTest(RabbitmqClientTest("test_switch_cluster_public_access"))
     suite.addTest(RabbitmqClientTest("test_update_broker_node_type"))
     suite.addTest(RabbitmqClientTest("test_update_security_groups"))
-    suite.addTest(RabbitmqClientTest("test_updatebroker_disk_capacity"))
     runner = unittest.TextTestRunner()
     runner.run(suite)

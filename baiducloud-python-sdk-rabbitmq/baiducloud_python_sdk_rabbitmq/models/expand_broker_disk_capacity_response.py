@@ -1,18 +1,18 @@
 """
-Request entity for UpdatebrokerDiskCapacityResponse information.
+Request entity for ExpandBrokerDiskCapacityResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class UpdatebrokerDiskCapacityResponse(BceResponse):
+class ExpandBrokerDiskCapacityResponse(BceResponse):
     """
-    UpdatebrokerDiskCapacityResponse
+    ExpandBrokerDiskCapacityResponse
     """
 
     def __init__(self, cluster_id=None, action_id=None):
         """
-        Initialize UpdatebrokerDiskCapacityResponse response.
+        Initialize ExpandBrokerDiskCapacityResponse response.
 
         :param cluster_id: 本次变更的集群 ID。
         :type cluster_id: str (optional)
@@ -56,7 +56,7 @@ class UpdatebrokerDiskCapacityResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: UpdatebrokerDiskCapacityResponse
+        :rtype: ExpandBrokerDiskCapacityResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails

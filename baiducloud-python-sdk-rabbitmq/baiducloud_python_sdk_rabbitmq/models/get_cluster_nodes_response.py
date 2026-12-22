@@ -1,40 +1,40 @@
 """
-Request entity for QueryClusterListResponse information.
+Request entity for GetClusterNodesResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class QueryClusterListResponse(BceResponse):
+class GetClusterNodesResponse(BceResponse):
     """
-    QueryClusterListResponse
+    GetClusterNodesResponse
     """
 
-    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, clusters=None):
+    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, nodes=None):
         """
-        Initialize QueryClusterListResponse response.
+        Initialize GetClusterNodesResponse response.
 
-        :param marker: 请求中传入的起始集群 ID。首次查询未传入时省略。
+        :param marker: 本页起始节点 ID。首个请求省略 `marker` 时，此字段不返回。
         :type marker: str (optional)
 
-        :param is_truncated: 是否还有下一页。`true` 表示有下一页，`false` 表示已到末页。
+        :param is_truncated: 是否还有下一页。
         :type is_truncated: bool (optional)
 
-        :param next_marker: 下一页第一条记录的集群 ID。仅在 `isTruncated` 为 `true` 时返回。
+        :param next_marker: 下一页第一条记录的节点 ID，仅在 `isTruncated` 为 `true` 时返回。
         :type next_marker: str (optional)
 
-        :param max_keys: 本次查询的每页数量上限。当前页实际返回数量为 `clusters` 数组长度。
+        :param max_keys: 本次请求的每页数量上限。
         :type max_keys: int (optional)
 
-        :param clusters: 当前页的集群列表，每个元素的字段如下表所示。
-        :type clusters: List[object] (optional)
+        :param nodes: 当前页的节点列表。没有匹配的记录时返回空数组。
+        :type nodes: List[object] (optional)
         """
         super().__init__()
         self.marker = marker
         self.is_truncated = is_truncated
         self.next_marker = next_marker
         self.max_keys = max_keys
-        self.clusters = clusters
+        self.nodes = nodes
 
     def to_dict(self):
         """
@@ -60,8 +60,8 @@ class QueryClusterListResponse(BceResponse):
             result['nextMarker'] = self.next_marker
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
-        if self.clusters is not None:
-            result['clusters'] = self.clusters
+        if self.nodes is not None:
+            result['nodes'] = self.nodes
         return result
 
     def from_dict(self, m):
@@ -74,7 +74,7 @@ class QueryClusterListResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: QueryClusterListResponse
+        :rtype: GetClusterNodesResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -88,6 +88,6 @@ class QueryClusterListResponse(BceResponse):
             self.next_marker = m.get('nextMarker')
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
-        if m.get('clusters') is not None:
-            self.clusters = m.get('clusters')
+        if m.get('nodes') is not None:
+            self.nodes = m.get('nodes')
         return self

@@ -1,5 +1,5 @@
 """
-Example for rabbitmq query_cluster_list method.
+Example for rabbitmq switch_cluster_public_access method.
 """
 
 from baiducloud_python_sdk_core import exception
@@ -31,18 +31,8 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
-        request = rabbitmq_models.QueryClusterListRequest(
-            marker="",
-            max_keys=0,
-            cluster_name="",
-            state="",
-            mode="",
-            rabbitmq_version="",
-            payment="",
-            tag_key="",
-            tag_value="",
-        )
-        res = client.query_cluster_list(request)
+        request = rabbitmq_models.SwitchClusterPublicAccessRequest(cluster_id="", public_ip_enabled=False)
+        res = client.switch_cluster_public_access(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

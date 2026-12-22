@@ -1,5 +1,5 @@
 """
-Example for rabbitmq updatebroker_disk_capacity method.
+Example for rabbitmq list_actions method.
 """
 
 from baiducloud_python_sdk_core import exception
@@ -31,10 +31,8 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
-        request = rabbitmq_models.UpdatebrokerDiskCapacityRequest(
-            cluster_id="", storage_size=0, coupon_ids=[], is_auto_pay=False
-        )
-        res = client.updatebroker_disk_capacity(request)
+        request = rabbitmq_models.ListActionsRequest(cluster_id="", marker="", max_keys=0, name="")
+        res = client.list_actions(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

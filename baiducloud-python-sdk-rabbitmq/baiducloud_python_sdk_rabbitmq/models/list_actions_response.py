@@ -1,40 +1,40 @@
 """
-Request entity for GetNodesByClusterResponse information.
+Request entity for ListActionsResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class GetNodesByClusterResponse(BceResponse):
+class ListActionsResponse(BceResponse):
     """
-    GetNodesByClusterResponse
+    ListActionsResponse
     """
 
-    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, nodes=None):
+    def __init__(self, marker=None, is_truncated=None, next_marker=None, max_keys=None, actions=None):
         """
-        Initialize GetNodesByClusterResponse response.
+        Initialize ListActionsResponse response.
 
-        :param marker: 本页起始节点 ID。首个请求省略 `marker` 时，此字段不返回。
+        :param marker: 本页起始任务 ID。首个请求省略 `marker` 时，此字段不返回。
         :type marker: str (optional)
 
         :param is_truncated: 是否还有下一页。
         :type is_truncated: bool (optional)
 
-        :param next_marker: 下一页第一条记录的节点 ID，仅在 `isTruncated` 为 `true` 时返回。
+        :param next_marker: 下一页第一条记录的任务 ID，仅在 `isTruncated` 为 `true` 时返回。
         :type next_marker: str (optional)
 
         :param max_keys: 本次请求的每页数量上限。
         :type max_keys: int (optional)
 
-        :param nodes: 当前页的节点列表。没有匹配的记录时返回空数组。
-        :type nodes: List[object] (optional)
+        :param actions: 当前页的任务列表。没有匹配的记录时返回空数组。
+        :type actions: List[object] (optional)
         """
         super().__init__()
         self.marker = marker
         self.is_truncated = is_truncated
         self.next_marker = next_marker
         self.max_keys = max_keys
-        self.nodes = nodes
+        self.actions = actions
 
     def to_dict(self):
         """
@@ -60,8 +60,8 @@ class GetNodesByClusterResponse(BceResponse):
             result['nextMarker'] = self.next_marker
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
-        if self.nodes is not None:
-            result['nodes'] = self.nodes
+        if self.actions is not None:
+            result['actions'] = self.actions
         return result
 
     def from_dict(self, m):
@@ -74,7 +74,7 @@ class GetNodesByClusterResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetNodesByClusterResponse
+        :rtype: ListActionsResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -88,6 +88,6 @@ class GetNodesByClusterResponse(BceResponse):
             self.next_marker = m.get('nextMarker')
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
-        if m.get('nodes') is not None:
-            self.nodes = m.get('nodes')
+        if m.get('actions') is not None:
+            self.actions = m.get('actions')
         return self

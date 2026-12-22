@@ -1,26 +1,30 @@
 """
-Request entity for GetAccessEndpointsByClusterIdRequest information.
+Request entity for SwitchClusterPublicAccessRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class GetAccessEndpointsByClusterIdRequest(AbstractModel):
+class SwitchClusterPublicAccessRequest(AbstractModel):
     """
-    Request entity for GetAccessEndpointsByClusterIdRequest operation.
+    Request entity for SwitchClusterPublicAccessRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, cluster_id):
+    def __init__(self, cluster_id, public_ip_enabled):
         """
-        Initialize GetAccessEndpointsByClusterIdRequest request entity.
+        Initialize SwitchClusterPublicAccessRequest request entity.
 
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
+
+        :param public_ip_enabled: `true` 表示开启公网，`false` 表示关闭公网。
+        :type public_ip_enabled: bool (required)
         """
         super().__init__()
         self.cluster_id = cluster_id
+        self.public_ip_enabled = public_ip_enabled
 
     def to_dict(self):
         """
@@ -35,6 +39,8 @@ class GetAccessEndpointsByClusterIdRequest(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
+        if self.public_ip_enabled is not None:
+            result['publicIpEnabled'] = self.public_ip_enabled
         return result
 
     def from_dict(self, m):
@@ -47,7 +53,7 @@ class GetAccessEndpointsByClusterIdRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetAccessEndpointsByClusterIdRequest
+        :rtype: SwitchClusterPublicAccessRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -55,4 +61,6 @@ class GetAccessEndpointsByClusterIdRequest(AbstractModel):
         m = m or dict()
         if m.get('clusterId') is not None:
             self.cluster_id = m.get('clusterId')
+        if m.get('publicIpEnabled') is not None:
+            self.public_ip_enabled = m.get('publicIpEnabled')
         return self

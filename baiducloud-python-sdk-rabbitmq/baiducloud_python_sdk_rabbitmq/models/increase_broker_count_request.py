@@ -1,26 +1,26 @@
 """
-Request entity for UpdatebrokerDiskCapacityRequest information.
+Request entity for IncreaseBrokerCountRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
 
-class UpdatebrokerDiskCapacityRequest(AbstractModel):
+class IncreaseBrokerCountRequest(AbstractModel):
     """
-    Request entity for UpdatebrokerDiskCapacityRequest operation.
+    Request entity for IncreaseBrokerCountRequest operation.
 
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, cluster_id, storage_size, coupon_ids=None, is_auto_pay=None):
+    def __init__(self, cluster_id, number_of_broker_nodes, coupon_ids=None, is_auto_pay=None):
         """
-        Initialize UpdatebrokerDiskCapacityRequest request entity.
+        Initialize IncreaseBrokerCountRequest request entity.
 
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
 
-        :param storage_size: storage_size parameter
-        :type storage_size: int (required)
+        :param number_of_broker_nodes: 扩容后的节点总数。必须为大于当前节点数的奇数，取值范围以当前地域的配置为准。
+        :type number_of_broker_nodes: int (required)
 
         :param coupon_ids: 代金券 ID 列表。若使用代金券，请指定可用于本次变更的代金券。
         :type coupon_ids: List[str] (optional)
@@ -30,7 +30,7 @@ class UpdatebrokerDiskCapacityRequest(AbstractModel):
         """
         super().__init__()
         self.cluster_id = cluster_id
-        self.storage_size = storage_size
+        self.number_of_broker_nodes = number_of_broker_nodes
         self.coupon_ids = coupon_ids
         self.is_auto_pay = is_auto_pay
 
@@ -47,8 +47,8 @@ class UpdatebrokerDiskCapacityRequest(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
-        if self.storage_size is not None:
-            result['storageSize'] = self.storage_size
+        if self.number_of_broker_nodes is not None:
+            result['numberOfBrokerNodes'] = self.number_of_broker_nodes
         if self.coupon_ids is not None:
             result['couponIds'] = self.coupon_ids
         if self.is_auto_pay is not None:
@@ -65,7 +65,7 @@ class UpdatebrokerDiskCapacityRequest(AbstractModel):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: UpdatebrokerDiskCapacityRequest
+        :rtype: IncreaseBrokerCountRequest
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
@@ -73,8 +73,8 @@ class UpdatebrokerDiskCapacityRequest(AbstractModel):
         m = m or dict()
         if m.get('clusterId') is not None:
             self.cluster_id = m.get('clusterId')
-        if m.get('storageSize') is not None:
-            self.storage_size = m.get('storageSize')
+        if m.get('numberOfBrokerNodes') is not None:
+            self.number_of_broker_nodes = m.get('numberOfBrokerNodes')
         if m.get('couponIds') is not None:
             self.coupon_ids = m.get('couponIds')
         if m.get('isAutoPay') is not None:

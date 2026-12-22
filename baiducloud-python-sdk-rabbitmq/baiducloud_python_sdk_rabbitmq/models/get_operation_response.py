@@ -1,24 +1,24 @@
 """
-Request entity for GetAccessEndpointsByClusterIdResponse information.
+Request entity for GetOperationResponse information.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class GetAccessEndpointsByClusterIdResponse(BceResponse):
+class GetOperationResponse(BceResponse):
     """
-    GetAccessEndpointsByClusterIdResponse
+    GetOperationResponse
     """
 
-    def __init__(self, access_endpoints=None):
+    def __init__(self, operation=None):
         """
-        Initialize GetAccessEndpointsByClusterIdResponse response.
+        Initialize GetOperationResponse response.
 
-        :param access_endpoints: 集群的接入点列表。新建集群尚未生成认证信息时返回空数组。
-        :type access_endpoints: List[object] (optional)
+        :param operation: 操作详情。
+        :type operation: object (optional)
         """
         super().__init__()
-        self.access_endpoints = access_endpoints
+        self.operation = operation
 
     def to_dict(self):
         """
@@ -36,8 +36,8 @@ class GetAccessEndpointsByClusterIdResponse(BceResponse):
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
-        if self.access_endpoints is not None:
-            result['accessEndpoints'] = self.access_endpoints
+        if self.operation is not None:
+            result['operation'] = self.operation
         return result
 
     def from_dict(self, m):
@@ -50,12 +50,12 @@ class GetAccessEndpointsByClusterIdResponse(BceResponse):
         :type m: dict
 
         :return: Self reference for method chaining
-        :rtype: GetAccessEndpointsByClusterIdResponse
+        :rtype: GetOperationResponse
 
         :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('accessEndpoints') is not None:
-            self.access_endpoints = m.get('accessEndpoints')
+        if m.get('operation') is not None:
+            self.operation = m.get('operation')
         return self
