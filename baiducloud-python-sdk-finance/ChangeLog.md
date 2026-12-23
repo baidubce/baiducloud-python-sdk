@@ -1,3 +1,6 @@
+2026-12-23 Version: 0.0.4
+- 涉及产品: FINANCE，SDK版本更新
+
 2026-12-23 Version: 0.0.3
 - 涉及产品: FINANCE，SDK版本更新
 
