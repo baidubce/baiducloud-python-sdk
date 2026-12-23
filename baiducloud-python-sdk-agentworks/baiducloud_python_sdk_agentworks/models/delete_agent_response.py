@@ -1,5 +1,5 @@
 """
-Request entity for DeleteAgentResponse information.
+Response model for DeleteAgentResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

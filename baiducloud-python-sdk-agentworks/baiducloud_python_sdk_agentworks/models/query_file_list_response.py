@@ -1,5 +1,5 @@
 """
-Request entity for QueryFileListResponse information.
+Response model for QueryFileListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

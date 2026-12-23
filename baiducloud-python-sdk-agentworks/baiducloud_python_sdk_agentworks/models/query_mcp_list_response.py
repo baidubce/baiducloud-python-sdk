@@ -1,5 +1,5 @@
 """
-Request entity for QueryMcpListResponse information.
+Response model for QueryMcpListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

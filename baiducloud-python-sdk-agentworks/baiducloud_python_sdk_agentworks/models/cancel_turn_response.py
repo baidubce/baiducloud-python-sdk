@@ -1,5 +1,5 @@
 """
-Request entity for CancelTurnResponse information.
+Response model for CancelTurnResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

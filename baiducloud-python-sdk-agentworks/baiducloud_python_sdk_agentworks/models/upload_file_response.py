@@ -1,5 +1,5 @@
 """
-Request entity for UploadFileResponse information.
+Response model for UploadFileResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for SynchronizeMessageSendingResponse information.
+Response model for SynchronizeMessageSendingResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

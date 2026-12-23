@@ -1,5 +1,5 @@
 """
-Request entity for UpdateAgentResponse information.
+Response model for UpdateAgentResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

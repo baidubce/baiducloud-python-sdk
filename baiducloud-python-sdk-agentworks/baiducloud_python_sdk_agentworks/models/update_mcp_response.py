@@ -1,5 +1,5 @@
 """
-Request entity for UpdateMcpResponse information.
+Response model for UpdateMcpResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

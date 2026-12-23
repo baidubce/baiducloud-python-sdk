@@ -1,5 +1,5 @@
 """
-Request entity for DeleteModelServiceResponse information.
+Response model for DeleteModelServiceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

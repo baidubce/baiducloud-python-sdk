@@ -1,5 +1,5 @@
 """
-Request entity for QueryAgentDetailsResponse information.
+Response model for QueryAgentDetailsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

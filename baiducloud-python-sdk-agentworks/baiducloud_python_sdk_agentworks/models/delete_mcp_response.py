@@ -1,5 +1,5 @@
 """
-Request entity for DeleteMcpResponse information.
+Response model for DeleteMcpResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

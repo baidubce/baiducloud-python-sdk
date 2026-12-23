@@ -1,5 +1,5 @@
 """
-Request entity for CheckModelConnectivityResponse information.
+Response model for CheckModelConnectivityResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

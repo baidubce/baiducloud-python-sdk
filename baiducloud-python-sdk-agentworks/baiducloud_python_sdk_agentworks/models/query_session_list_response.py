@@ -1,5 +1,5 @@
 """
-Request entity for QuerySessionListResponse information.
+Response model for QuerySessionListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

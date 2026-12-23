@@ -1,5 +1,5 @@
 """
-Request entity for CreateSessionResponse information.
+Response model for CreateSessionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

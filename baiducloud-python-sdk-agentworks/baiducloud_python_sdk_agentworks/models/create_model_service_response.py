@@ -1,5 +1,5 @@
 """
-Request entity for CreateModelServiceResponse information.
+Response model for CreateModelServiceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
