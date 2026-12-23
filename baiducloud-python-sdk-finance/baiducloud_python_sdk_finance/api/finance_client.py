@@ -189,6 +189,10 @@ class FinanceClient(BceBaseClient):
         )
         headers = None
         params = {}
+        if request.page_no is not None:
+            params['pageNo'] = request.page_no
+        if request.page_size is not None:
+            params['pageSize'] = request.page_size
         if request.month is not None:
             params['month'] = request.month
         if request.start_day is not None:
@@ -207,10 +211,6 @@ class FinanceClient(BceBaseClient):
             params['showControversial'] = request.show_controversial
         if request.display_system_unit is not None:
             params['displaySystemUnit'] = request.display_system_unit
-        if request.page_no is not None:
-            params['pageNo'] = request.page_no
-        if request.page_size is not None:
-            params['pageSize'] = request.page_size
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET,
@@ -277,6 +277,10 @@ class FinanceClient(BceBaseClient):
         )
         headers = None
         params = {}
+        if request.page_no is not None:
+            params['pageNo'] = request.page_no
+        if request.page_size is not None:
+            params['pageSize'] = request.page_size
         if request.month is not None:
             params['month'] = request.month
         if request.start_day is not None:
@@ -291,10 +295,6 @@ class FinanceClient(BceBaseClient):
             params['serviceType'] = request.service_type
         if request.instance_id is not None:
             params['instanceId'] = request.instance_id
-        if request.page_no is not None:
-            params['pageNo'] = request.page_no
-        if request.page_size is not None:
-            params['pageSize'] = request.page_size
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET,

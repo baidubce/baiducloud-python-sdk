@@ -21,6 +21,8 @@ if __name__ == '__main__':
 
         client = FinanceClient(bce_client_config)
         request = finance_models.QueryCostSplitBillRequest(
+            page_no=0,
+            page_size=0,
             month="",
             start_day="",
             end_day="",
@@ -28,8 +30,6 @@ if __name__ == '__main__':
             product_type="",
             service_type="",
             instance_id="",
-            page_no=0,
-            page_size=0,
         )
         res = client.query_cost_split_bill(request)
         print(res.to_json_string())

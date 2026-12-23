@@ -14,6 +14,8 @@ class QueryCostShareBillRequest(AbstractModel):
 
     def __init__(
         self,
+        page_no,
+        page_size,
         month=None,
         start_day=None,
         end_day=None,
@@ -23,8 +25,6 @@ class QueryCostShareBillRequest(AbstractModel):
         show_deduct_price=None,
         show_controversial=None,
         display_system_unit=None,
-        page_no=None,
-        page_size=None,
     ):
         """
         Initialize QueryCostShareBillRequest request entity.
@@ -57,10 +57,10 @@ class QueryCostShareBillRequest(AbstractModel):
         :type display_system_unit: str (optional)
 
         :param page_no: page_no parameter
-        :type page_no: int (optional)
+        :type page_no: int (required)
 
         :param page_size: page_size parameter
-        :type page_size: int (optional)
+        :type page_size: int (required)
         """
         super().__init__()
         self.month = month
