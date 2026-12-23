@@ -1,5 +1,5 @@
 """
-Request entity for GetActionResponse information.
+Response model for GetActionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for ExpandBrokerDiskCapacityResponse information.
+Response model for ExpandBrokerDiskCapacityResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

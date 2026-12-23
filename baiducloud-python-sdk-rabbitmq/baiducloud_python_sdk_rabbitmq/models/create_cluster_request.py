@@ -13,7 +13,15 @@ class CreateClusterRequest(AbstractModel):
     """
 
     def __init__(
-        self, name, provisioned, tags_tag_key, tags_tag_value, description=None, mode=None, type=None, tags=None
+        self,
+        name,
+        provisioned,
+        description=None,
+        mode=None,
+        type=None,
+        tags=None,
+        tags_tag_key=None,
+        tags_tag_value=None,
     ):
         """
         Initialize CreateClusterRequest request entity.
@@ -33,14 +41,14 @@ class CreateClusterRequest(AbstractModel):
         :param provisioned: 集群配置，详见下表。
         :type provisioned: object (required)
 
-        :param tags: 绑定到集群的标签列表。
+        :param tags: 绑定到集群的标签列表。每个标签必须同时包含 `tagKey` 和 `tagValue`。
         :type tags: List[object] (optional)
 
-        :param tags_tag_key: 标签键，不能为空或仅包含空白字符。
-        :type tags_tag_key: str (required)
+        :param tags_tag_key: 标签键。传入标签时必填，不能为空字符串或仅包含空白字符。
+        :type tags_tag_key: str (optional)
 
-        :param tags_tag_value: 标签值，不能为 `null`。
-        :type tags_tag_value: str (required)
+        :param tags_tag_value: 标签值。传入标签时必填，允许空字符串，不能为 `null`。
+        :type tags_tag_value: str (optional)
         """
         super().__init__()
         self.name = name

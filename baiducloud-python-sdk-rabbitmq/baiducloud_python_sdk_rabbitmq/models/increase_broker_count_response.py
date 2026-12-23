@@ -1,5 +1,5 @@
 """
-Request entity for IncreaseBrokerCountResponse information.
+Response model for IncreaseBrokerCountResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -59,7 +59,7 @@ class RabbitmqClient(BceBaseClient):
 
     CONSTANT_UPDATE_BROKER_NODE_TYPE = b'update-broker-node-type'
 
-    CONSTANT_EIPS = b'eips'
+    CONSTANT_PUBLIC_ACCESS = b'public-access'
 
     CONSTANT_SWITCH = b'switch'
 
@@ -463,7 +463,7 @@ class RabbitmqClient(BceBaseClient):
             RabbitmqClient.VERSION_V2,
             RabbitmqClient.CONSTANT_CLUSTERS,
             request.cluster_id,
-            RabbitmqClient.CONSTANT_EIPS,
+            RabbitmqClient.CONSTANT_PUBLIC_ACCESS,
             RabbitmqClient.CONSTANT_SWITCH,
         )
         headers = None

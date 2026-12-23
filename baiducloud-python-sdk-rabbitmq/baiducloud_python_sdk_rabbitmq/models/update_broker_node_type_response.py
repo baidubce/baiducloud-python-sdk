@@ -1,5 +1,5 @@
 """
-Request entity for UpdateBrokerNodeTypeResponse information.
+Response model for UpdateBrokerNodeTypeResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

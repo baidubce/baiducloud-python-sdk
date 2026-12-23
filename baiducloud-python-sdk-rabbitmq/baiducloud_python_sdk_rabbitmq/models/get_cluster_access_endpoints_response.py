@@ -1,5 +1,5 @@
 """
-Request entity for GetClusterAccessEndpointsResponse information.
+Response model for GetClusterAccessEndpointsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

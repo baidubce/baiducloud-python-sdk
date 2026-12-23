@@ -1,5 +1,5 @@
 """
-Request entity for GetClusterDetailResponse information.
+Response model for GetClusterDetailResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

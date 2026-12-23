@@ -1,5 +1,5 @@
 """
-Request entity for SwitchClusterPublicAccessResponse information.
+Response model for SwitchClusterPublicAccessResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

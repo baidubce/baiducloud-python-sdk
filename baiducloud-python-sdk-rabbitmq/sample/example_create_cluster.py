@@ -32,7 +32,7 @@ if __name__ == '__main__':
 
         client = RabbitmqClient(bce_client_config)
         request = rabbitmq_models.CreateClusterRequest(
-            name="", provisioned=None, tags_tag_key="", tags_tag_value="", description="", mode="", type="", tags=[]
+            name="", provisioned=None, description="", mode="", type="", tags=[], tags_tag_key="", tags_tag_value=""
         )
         res = client.create_cluster(request)
         print(res.to_json_string())

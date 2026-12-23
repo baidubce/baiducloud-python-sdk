@@ -31,7 +31,7 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
-        request = rabbitmq_models.SwitchClusterPublicAccessRequest(cluster_id="", public_ip_enabled=False)
+        request = rabbitmq_models.SwitchClusterPublicAccessRequest(cluster_id="", public_access_enabled=False)
         res = client.switch_cluster_public_access(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

@@ -1,5 +1,5 @@
 """
-Request entity for ListClustersResponse information.
+Response model for ListClustersResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
