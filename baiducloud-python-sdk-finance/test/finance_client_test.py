@@ -34,10 +34,30 @@ class FinanceClientTest(unittest.TestCase):
     def test_get_renew_resource_list(self):
         self.client.get_renew_resource_list(finance_models.GetRenewResourceListRequest())
 
+    def test_query_charge_item_bill(self):
+        self.client.query_charge_item_bill(finance_models.QueryChargeItemBillRequest())
+
+    def test_query_cost_share_bill(self):
+        self.client.query_cost_share_bill(finance_models.QueryCostShareBillRequest())
+
+    def test_query_cost_split_bill(self):
+        self.client.query_cost_split_bill(finance_models.QueryCostSplitBillRequest())
+
+    def test_query_monthly_product_bill(self):
+        self.client.query_monthly_product_bill(finance_models.QueryMonthlyProductBillRequest())
+
+    def test_query_resource_month_bill(self):
+        self.client.query_resource_month_bill(finance_models.QueryResourceMonthBillRequest())
+
 
 if __name__ == '__main__':
     suite = unittest.TestSuite()
     suite.addTest(FinanceClientTest("test_create_renew_resource_rule"))
     suite.addTest(FinanceClientTest("test_get_renew_resource_list"))
+    suite.addTest(FinanceClientTest("test_query_charge_item_bill"))
+    suite.addTest(FinanceClientTest("test_query_cost_share_bill"))
+    suite.addTest(FinanceClientTest("test_query_cost_split_bill"))
+    suite.addTest(FinanceClientTest("test_query_monthly_product_bill"))
+    suite.addTest(FinanceClientTest("test_query_resource_month_bill"))
     runner = unittest.TextTestRunner()
     runner.run(suite)

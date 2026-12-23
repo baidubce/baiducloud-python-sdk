@@ -1,5 +1,5 @@
 """
-Request entity for GetRenewResourceListResponse information.
+Response model for GetRenewResourceListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
