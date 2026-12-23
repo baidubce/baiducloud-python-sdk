@@ -19,13 +19,13 @@ class IncreaseBrokerCountRequest(AbstractModel):
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
 
-        :param number_of_broker_nodes: 扩容后的节点总数。必须为大于当前节点数的奇数，取值范围以当前地域的配置为准。
+        :param number_of_broker_nodes: 扩容后的节点总数，须为大于当前节点数的奇数。可选范围以当前地域为准。
         :type number_of_broker_nodes: int (required)
 
-        :param coupon_ids: 代金券 ID 列表。若使用代金券，请指定可用于本次变更的代金券。
+        :param coupon_ids: 本次变更使用的代金券 ID 列表。不使用代金券时可省略。
         :type coupon_ids: List[str] (optional)
 
-        :param is_auto_pay: 是否自动支付。默认为 `false`。如需手动支付，请及时完成订单支付。
+        :param is_auto_pay: 是否自动支付本次预付费变更订单，默认值为 `false`。如有待支付金额且未开启自动支付，请及时完成支付。
         :type is_auto_pay: bool (optional)
         """
         super().__init__()

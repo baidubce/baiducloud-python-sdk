@@ -3,6 +3,7 @@ Response model for GetClusterAccessEndpointsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.access_endpoint import AccessEndpoint
 
 
 class GetClusterAccessEndpointsResponse(BceResponse):
@@ -14,8 +15,8 @@ class GetClusterAccessEndpointsResponse(BceResponse):
         """
         Initialize GetClusterAccessEndpointsResponse response.
 
-        :param access_endpoints: 集群的接入点列表。新建集群尚未生成认证信息时返回空数组。
-        :type access_endpoints: List[object] (optional)
+        :param access_endpoints: 集群的接入点列表。新建集群的接入点尚未就绪时，可能返回空数组，请稍后重试。
+        :type access_endpoints: List[AccessEndpoint] (optional)
         """
         super().__init__()
         self.access_endpoints = access_endpoints
@@ -37,7 +38,7 @@ class GetClusterAccessEndpointsResponse(BceResponse):
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.access_endpoints is not None:
-            result['accessEndpoints'] = self.access_endpoints
+            result['accessEndpoints'] = [i.to_dict() for i in self.access_endpoints]
         return result
 
     def from_dict(self, m):
@@ -57,5 +58,5 @@ class GetClusterAccessEndpointsResponse(BceResponse):
         """
         m = m or dict()
         if m.get('accessEndpoints') is not None:
-            self.access_endpoints = m.get('accessEndpoints')
+            self.access_endpoints = [AccessEndpoint().from_dict(i) for i in m.get('accessEndpoints')]
         return self

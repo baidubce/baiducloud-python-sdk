@@ -19,7 +19,7 @@ class SwitchClusterPublicAccessRequest(AbstractModel):
         :param cluster_id: cluster_id parameter
         :type cluster_id: str (required)
 
-        :param public_access_enabled: `true` 表示开启公网，`false` 表示关闭公网。
+        :param public_access_enabled: 是否开启公网访问。`true` 表示开启，`false` 表示关闭。
         :type public_access_enabled: bool (required)
         """
         super().__init__()

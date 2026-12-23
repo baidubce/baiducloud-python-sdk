@@ -3,6 +3,7 @@ Response model for GetOperationResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.operation_detail import OperationDetail
 
 
 class GetOperationResponse(BceResponse):
@@ -14,8 +15,8 @@ class GetOperationResponse(BceResponse):
         """
         Initialize GetOperationResponse response.
 
-        :param operation: 操作详情。
-        :type operation: object (optional)
+        :param operation: operation field
+        :type operation: OperationDetail (optional)
         """
         super().__init__()
         self.operation = operation
@@ -37,7 +38,7 @@ class GetOperationResponse(BceResponse):
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.operation is not None:
-            result['operation'] = self.operation
+            result['operation'] = self.operation.to_dict()
         return result
 
     def from_dict(self, m):
@@ -57,5 +58,5 @@ class GetOperationResponse(BceResponse):
         """
         m = m or dict()
         if m.get('operation') is not None:
-            self.operation = m.get('operation')
+            self.operation = OperationDetail().from_dict(m.get('operation'))
         return self

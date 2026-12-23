@@ -3,6 +3,7 @@ Response model for GetActionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.action import Action
 
 
 class GetActionResponse(BceResponse):
@@ -14,8 +15,8 @@ class GetActionResponse(BceResponse):
         """
         Initialize GetActionResponse response.
 
-        :param action: 指定任务的详情。
-        :type action: object (optional)
+        :param action: action field
+        :type action: Action (optional)
         """
         super().__init__()
         self.action = action
@@ -37,7 +38,7 @@ class GetActionResponse(BceResponse):
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.action is not None:
-            result['action'] = self.action
+            result['action'] = self.action.to_dict()
         return result
 
     def from_dict(self, m):
@@ -57,5 +58,5 @@ class GetActionResponse(BceResponse):
         """
         m = m or dict()
         if m.get('action') is not None:
-            self.action = m.get('action')
+            self.action = Action().from_dict(m.get('action'))
         return self

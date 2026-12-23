@@ -17,7 +17,7 @@ class StopClusterResponse(BceResponse):
         :param cluster_id: 提交停止请求的集群 ID。
         :type cluster_id: str (optional)
 
-        :param action_id: 停止任务的 ID。可传给[获取任务详情](../任务管理/获取任务详情.md)查询进度。
+        :param action_id: 停止任务的 ID。可用此 ID 调用「获取任务详情」查询进度。
         :type action_id: str (optional)
         """
         super().__init__()

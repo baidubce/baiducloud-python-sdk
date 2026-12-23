@@ -17,7 +17,7 @@ class SwitchClusterPublicAccessResponse(BceResponse):
         :param cluster_id: 本次变更的集群 ID。
         :type cluster_id: str (optional)
 
-        :param action_id: 切换公网任务的 ID。可传给[获取任务详情](../任务管理/获取任务详情.md)查询进度。
+        :param action_id: 开启或关闭公网访问的任务 ID。可用此 ID 调用「获取任务详情」查询进度。
         :type action_id: str (optional)
         """
         super().__init__()

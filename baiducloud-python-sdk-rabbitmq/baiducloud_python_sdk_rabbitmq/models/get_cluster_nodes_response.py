@@ -3,6 +3,7 @@ Response model for GetClusterNodesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.node import Node
 
 
 class GetClusterNodesResponse(BceResponse):
@@ -14,20 +15,20 @@ class GetClusterNodesResponse(BceResponse):
         """
         Initialize GetClusterNodesResponse response.
 
-        :param marker: 本页起始节点 ID。首个请求省略 `marker` 时，此字段不返回。
+        :param marker: 本次请求传入的分页游标。请求中省略 `marker` 时不返回。
         :type marker: str (optional)
 
-        :param is_truncated: 是否还有下一页。
+        :param is_truncated: 是否还有下一页。为 `false` 时结束翻页。
         :type is_truncated: bool (optional)
 
-        :param next_marker: 下一页第一条记录的节点 ID，仅在 `isTruncated` 为 `true` 时返回。
+        :param next_marker: 下一页的分页游标，仅在 `isTruncated` 为 `true` 时返回。
         :type next_marker: str (optional)
 
-        :param max_keys: 本次请求的每页数量上限。
+        :param max_keys: 本次请求指定的每页数量上限，未指定时为 `1000`。
         :type max_keys: int (optional)
 
         :param nodes: 当前页的节点列表。没有匹配的记录时返回空数组。
-        :type nodes: List[object] (optional)
+        :type nodes: List[Node] (optional)
         """
         super().__init__()
         self.marker = marker
@@ -61,7 +62,7 @@ class GetClusterNodesResponse(BceResponse):
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
         if self.nodes is not None:
-            result['nodes'] = self.nodes
+            result['nodes'] = [i.to_dict() for i in self.nodes]
         return result
 
     def from_dict(self, m):
@@ -89,5 +90,5 @@ class GetClusterNodesResponse(BceResponse):
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
         if m.get('nodes') is not None:
-            self.nodes = m.get('nodes')
+            self.nodes = [Node().from_dict(i) for i in m.get('nodes')]
         return self

@@ -3,6 +3,7 @@ Response model for ListActionsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.action import Action
 
 
 class ListActionsResponse(BceResponse):
@@ -14,20 +15,20 @@ class ListActionsResponse(BceResponse):
         """
         Initialize ListActionsResponse response.
 
-        :param marker: 本页起始任务 ID。首个请求省略 `marker` 时，此字段不返回。
+        :param marker: 本次请求传入的分页游标。请求中省略 `marker` 时不返回。
         :type marker: str (optional)
 
-        :param is_truncated: 是否还有下一页。
+        :param is_truncated: 是否还有下一页。为 `false` 时结束翻页。
         :type is_truncated: bool (optional)
 
-        :param next_marker: 下一页第一条记录的任务 ID，仅在 `isTruncated` 为 `true` 时返回。
+        :param next_marker: 下一页的分页游标，仅在 `isTruncated` 为 `true` 时返回。
         :type next_marker: str (optional)
 
-        :param max_keys: 本次请求的每页数量上限。
+        :param max_keys: 本次请求指定的每页数量上限，未指定时为 `1000`。
         :type max_keys: int (optional)
 
         :param actions: 当前页的任务列表。没有匹配的记录时返回空数组。
-        :type actions: List[object] (optional)
+        :type actions: List[Action] (optional)
         """
         super().__init__()
         self.marker = marker
@@ -61,7 +62,7 @@ class ListActionsResponse(BceResponse):
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
         if self.actions is not None:
-            result['actions'] = self.actions
+            result['actions'] = [i.to_dict() for i in self.actions]
         return result
 
     def from_dict(self, m):
@@ -89,5 +90,5 @@ class ListActionsResponse(BceResponse):
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
         if m.get('actions') is not None:
-            self.actions = m.get('actions')
+            self.actions = [Action().from_dict(i) for i in m.get('actions')]
         return self

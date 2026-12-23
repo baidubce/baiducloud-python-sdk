@@ -3,6 +3,7 @@ Response model for ListClustersResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.cluster import Cluster
 
 
 class ListClustersResponse(BceResponse):
@@ -14,20 +15,20 @@ class ListClustersResponse(BceResponse):
         """
         Initialize ListClustersResponse response.
 
-        :param marker: 请求中传入的起始集群 ID。首次查询未传入时省略。
+        :param marker: 本次请求传入的分页游标。请求中省略 `marker` 时不返回。
         :type marker: str (optional)
 
-        :param is_truncated: 是否还有下一页。`true` 表示有下一页，`false` 表示已到末页。
+        :param is_truncated: 是否还有下一页。为 `false` 时结束翻页。
         :type is_truncated: bool (optional)
 
-        :param next_marker: 下一页第一条记录的集群 ID。仅在 `isTruncated` 为 `true` 时返回。
+        :param next_marker: 下一页的分页游标，仅在 `isTruncated` 为 `true` 时返回。
         :type next_marker: str (optional)
 
-        :param max_keys: 本次查询的每页数量上限。当前页实际返回数量为 `clusters` 数组长度。
+        :param max_keys: 本次请求指定的每页数量上限，未指定时为 `1000`。
         :type max_keys: int (optional)
 
-        :param clusters: 当前页的集群列表，每个元素的字段如下表所示。
-        :type clusters: List[object] (optional)
+        :param clusters: 当前页的集群列表。没有匹配的集群时返回空数组。
+        :type clusters: List[Cluster] (optional)
         """
         super().__init__()
         self.marker = marker
@@ -61,7 +62,7 @@ class ListClustersResponse(BceResponse):
         if self.max_keys is not None:
             result['maxKeys'] = self.max_keys
         if self.clusters is not None:
-            result['clusters'] = self.clusters
+            result['clusters'] = [i.to_dict() for i in self.clusters]
         return result
 
     def from_dict(self, m):
@@ -89,5 +90,5 @@ class ListClustersResponse(BceResponse):
         if m.get('maxKeys') is not None:
             self.max_keys = m.get('maxKeys')
         if m.get('clusters') is not None:
-            self.clusters = m.get('clusters')
+            self.clusters = [Cluster().from_dict(i) for i in m.get('clusters')]
         return self

@@ -22,10 +22,10 @@ class UpdateBrokerNodeTypeRequest(AbstractModel):
         :param node_type: node_type parameter
         :type node_type: str (required)
 
-        :param coupon_ids: 代金券 ID 列表。若使用代金券，请指定可用于本次变更的代金券。
+        :param coupon_ids: 本次变更使用的代金券 ID 列表。不使用代金券时可省略。
         :type coupon_ids: List[str] (optional)
 
-        :param is_auto_pay: 是否自动支付。默认为 `false`。如需手动支付，请及时完成订单支付。
+        :param is_auto_pay: 是否自动支付本次预付费变更订单，默认值为 `false`。如有待支付金额且未开启自动支付，请及时完成支付。
         :type is_auto_pay: bool (optional)
         """
         super().__init__()

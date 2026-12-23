@@ -3,6 +3,7 @@ Response model for GetClusterDetailResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+from baiducloud_python_sdk_rabbitmq.models.cluster_detail import ClusterDetail
 
 
 class GetClusterDetailResponse(BceResponse):
@@ -14,8 +15,8 @@ class GetClusterDetailResponse(BceResponse):
         """
         Initialize GetClusterDetailResponse response.
 
-        :param cluster: 集群详情。部分可选字段在没有对应信息时省略。
-        :type cluster: object (optional)
+        :param cluster: cluster field
+        :type cluster: ClusterDetail (optional)
         """
         super().__init__()
         self.cluster = cluster
@@ -37,7 +38,7 @@ class GetClusterDetailResponse(BceResponse):
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.cluster is not None:
-            result['cluster'] = self.cluster
+            result['cluster'] = self.cluster.to_dict()
         return result
 
     def from_dict(self, m):
@@ -57,5 +58,5 @@ class GetClusterDetailResponse(BceResponse):
         """
         m = m or dict()
         if m.get('cluster') is not None:
-            self.cluster = m.get('cluster')
+            self.cluster = ClusterDetail().from_dict(m.get('cluster'))
         return self

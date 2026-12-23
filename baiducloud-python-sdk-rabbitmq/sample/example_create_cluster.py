@@ -31,8 +31,34 @@ if __name__ == '__main__':
         bce_client_config = BceClientConfiguration(credentials=ApiKeyCredentials(api_key), endpoint=endpoint)
 
         client = RabbitmqClient(bce_client_config)
+
+        billing = rabbitmq_models.Billing(
+            payment="",
+            time_length=0,
+            time_unit="",
+            auto_renew_enabled=False,
+            auto_renew_time_length=0,
+            auto_renew_time_unit="",
+            coupon_ids=[],
+            is_auto_pay=False,
+        )
+        provisioned = rabbitmq_models.Provisioned(
+            rabbitmq_version="",
+            vpc_id="",
+            subnet_ids=[],
+            security_group_ids=[],
+            node_type="",
+            number_of_broker_nodes=0,
+            deploy_set_enabled=False,
+            storage_type="",
+            storage_size=0,
+            public_access_enabled=False,
+            encryption_in_transit=[],
+            admin_password="",
+            billing=billing,
+        )
         request = rabbitmq_models.CreateClusterRequest(
-            name="", provisioned=None, description="", mode="", type="", tags=[], tags_tag_key="", tags_tag_value=""
+            name="", provisioned=provisioned, description="", mode="", type="", tags=[]
         )
         res = client.create_cluster(request)
         print(res.to_json_string())

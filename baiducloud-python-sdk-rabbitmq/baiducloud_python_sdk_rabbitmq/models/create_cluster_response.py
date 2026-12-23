@@ -14,7 +14,7 @@ class CreateClusterResponse(BceResponse):
         """
         Initialize CreateClusterResponse response.
 
-        :param cluster_id: 新创建的集群 ID。可调用[获取集群详情](获取集群详情.md)查看部署进度。
+        :param cluster_id: 新创建的集群 ID。可调用「获取集群详情」查看部署进度。
         :type cluster_id: str (optional)
         """
         super().__init__()
