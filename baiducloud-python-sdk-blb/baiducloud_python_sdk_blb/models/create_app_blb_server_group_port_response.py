@@ -1,5 +1,5 @@
 """
-Request entity for CreateAppBlbServerGroupPortResponse information.
+Response model for CreateAppBlbServerGroupPortResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,3 +1,6 @@
+2026-12-24 Version: 0.0.24
+- 涉及产品: BLB，keepSessionCookieName字段类型由integer改为string
+
 2026-10-16 Version: 0.0.23
 - 涉及产品: BLB，监听器健康检查支持HTTP版本和请求方法
 - 涉及产品: BLB，服务器组健康检查支持HTTP版本和请求方法

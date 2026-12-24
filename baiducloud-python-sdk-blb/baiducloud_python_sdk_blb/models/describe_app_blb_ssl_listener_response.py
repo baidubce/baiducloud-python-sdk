@@ -1,5 +1,5 @@
 """
-Request entity for DescribeAppBlbSslListenerResponse information.
+Response model for DescribeAppBlbSslListenerResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

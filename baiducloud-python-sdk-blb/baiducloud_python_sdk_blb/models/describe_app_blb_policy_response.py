@@ -1,5 +1,5 @@
 """
-Request entity for DescribeAppBlbPolicyResponse information.
+Response model for DescribeAppBlbPolicyResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

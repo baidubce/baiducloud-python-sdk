@@ -1,5 +1,5 @@
 """
-Request entity for CreateAppBlbResponse information.
+Response model for CreateAppBlbResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

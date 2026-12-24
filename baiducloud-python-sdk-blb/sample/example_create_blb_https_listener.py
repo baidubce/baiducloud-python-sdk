@@ -31,7 +31,7 @@ if __name__ == '__main__':
             keep_session=False,
             keep_session_type="",
             keep_session_duration=0,
-            keep_session_cookie_name=0,
+            keep_session_cookie_name="",
             x_forward_for=False,
             x_forwarded_proto=False,
             additional_attributes=additional_attributes,

@@ -1,5 +1,5 @@
 """
-Request entity for BlbInquiryResponse information.
+Response model for BlbInquiryResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

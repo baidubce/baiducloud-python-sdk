@@ -76,7 +76,7 @@ class CreateBlbHttpsListenerRequest(AbstractModel):
         :type keep_session_duration: int (optional)
 
         :param keep_session_cookie_name: 会话保持需要覆盖的cookie名称，当且仅当开启会话保持且keepSessionType=\"rewrite\"时有效
-        :type keep_session_cookie_name: int (optional)
+        :type keep_session_cookie_name: str (optional)
 
         :param x_forward_for: x_forward_for parameter
         :type x_forward_for: bool (optional)

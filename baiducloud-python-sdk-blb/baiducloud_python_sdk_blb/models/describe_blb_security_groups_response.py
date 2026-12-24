@@ -1,5 +1,5 @@
 """
-Request entity for DescribeBlbSecurityGroupsResponse information.
+Response model for DescribeBlbSecurityGroupsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
