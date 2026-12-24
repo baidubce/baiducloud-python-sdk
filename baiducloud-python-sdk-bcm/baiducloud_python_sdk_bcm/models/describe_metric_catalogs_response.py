@@ -1,5 +1,5 @@
 """
-Request entity for DescribeMetricCatalogsResponse information.
+Response model for DescribeMetricCatalogsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -39,10 +39,10 @@ class DescribeMetricCatalogsResponse(BceResponse):
         :param code: 响应码
         :type code: str (optional)
 
-        :param message: 错误信息
+        :param message: 错误信息，仅请求失败时返回
         :type message: str (optional)
 
-        :param catalogs: 指标目录列表。目录为树形结构，可通过catalogs字段递归包含子目录
+        :param catalogs: catalogs field
         :type catalogs: List[MetricCatalog] (optional)
 
         :param catalogs_name: 指标目录名称

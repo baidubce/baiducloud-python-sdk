@@ -1,5 +1,5 @@
 """
-Request entity for UpdateNotifyTemplateResponse information.
+Response model for UpdateNotifyTemplateResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

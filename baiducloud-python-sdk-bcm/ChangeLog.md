@@ -1,3 +1,8 @@
+2026-12-24 Version: 0.0.5
+- 涉及产品: BCM，指标目录locale改由query参数传入
+- 涉及产品: BCM，资源目录locale改由query参数传入
+- 涉及产品: BCM，移除指标目录path与filters字段
+
 2026-08-26 Version: 0.0.4
 - 涉及产品: BCM，新增查询指标目录接口
 - 涉及产品: BCM，新增查询云产品资源目录接口

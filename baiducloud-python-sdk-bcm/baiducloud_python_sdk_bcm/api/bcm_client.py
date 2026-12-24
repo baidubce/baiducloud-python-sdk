@@ -10,7 +10,6 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
-from baiducloud_python_sdk_core.util import request_body_utils
 from baiducloud_python_sdk_bcm.models.add_alarm_policy_actions_response import AddAlarmPolicyActionsResponse
 from baiducloud_python_sdk_bcm.models.create_alarm_masking_response import CreateAlarmMaskingResponse
 from baiducloud_python_sdk_bcm.models.create_alarm_policy_response import CreateAlarmPolicyResponse
@@ -988,12 +987,9 @@ class BcmClient(BceBaseClient):
             model=DescribeReceiversResponse,
         )
 
-    def describe_resource_catalogs(self, request, config=None):
+    def describe_resource_catalogs(self, config=None):
         """
         describe_resource_catalogs
-
-        :param request: Request entity containing all parameters
-        :type request: BcmClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
@@ -1008,9 +1004,8 @@ class BcmClient(BceBaseClient):
         params = {}
         params['action'] = 'DescribeResourceCatalogs'
         params['locale'] = 'zh-cn'
-        merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, params=params, config=merged_config, model=DescribeResourceCatalogsResponse
+            http_methods.POST, path=path, params=params, config=config, model=DescribeResourceCatalogsResponse
         )
 
     def describe_system_template_rules(self, request, config=None):

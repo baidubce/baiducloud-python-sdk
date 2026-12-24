@@ -122,7 +122,7 @@ class BcmClientTest(unittest.TestCase):
         self.client.describe_receivers(bcm_models.DescribeReceiversRequest())
 
     def test_describe_resource_catalogs(self):
-        self.client.describe_resource_catalogs(bcm_models.DescribeResourceCatalogsRequest())
+        self.client.describe_resource_catalogs()
 
     def test_describe_system_template_rules(self):
         self.client.describe_system_template_rules(bcm_models.DescribeSystemTemplateRulesRequest())

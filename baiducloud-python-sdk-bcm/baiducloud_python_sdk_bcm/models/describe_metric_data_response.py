@@ -1,5 +1,5 @@
 """
-Request entity for DescribeMetricDataResponse information.
+Response model for DescribeMetricDataResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

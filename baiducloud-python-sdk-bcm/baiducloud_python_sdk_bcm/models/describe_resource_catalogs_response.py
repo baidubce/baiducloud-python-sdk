@@ -1,5 +1,5 @@
 """
-Request entity for DescribeResourceCatalogsResponse information.
+Response model for DescribeResourceCatalogsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -34,7 +34,7 @@ class DescribeResourceCatalogsResponse(BceResponse):
         :param code: 响应码
         :type code: str (optional)
 
-        :param message: 错误信息
+        :param message: 错误信息，仅请求失败时返回
         :type message: str (optional)
 
         :param catalogs: 云产品资源目录列表

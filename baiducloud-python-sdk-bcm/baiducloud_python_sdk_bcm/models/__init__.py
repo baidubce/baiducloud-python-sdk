@@ -122,4 +122,3 @@ from .update_instance_group_request import UpdateInstanceGroupRequest
 from .update_instance_group_response import UpdateInstanceGroupResponse
 from .update_notify_template_request import UpdateNotifyTemplateRequest
 from .update_notify_template_response import UpdateNotifyTemplateResponse
-from .describe_resource_catalogs_request import DescribeResourceCatalogsRequest

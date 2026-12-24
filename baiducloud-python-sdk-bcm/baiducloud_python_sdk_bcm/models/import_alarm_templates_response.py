@@ -1,5 +1,5 @@
 """
-Request entity for ImportAlarmTemplatesResponse information.
+Response model for ImportAlarmTemplatesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for DescribeSystemTemplateRulesResponse information.
+Response model for DescribeSystemTemplateRulesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

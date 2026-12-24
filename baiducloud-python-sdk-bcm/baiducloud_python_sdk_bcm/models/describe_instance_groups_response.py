@@ -1,5 +1,5 @@
 """
-Request entity for DescribeInstanceGroupsResponse information.
+Response model for DescribeInstanceGroupsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

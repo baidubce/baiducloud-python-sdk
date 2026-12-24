@@ -1,5 +1,5 @@
 """
-Request entity for UpdateAlarmMaskingStatesResponse information.
+Response model for UpdateAlarmMaskingStatesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
