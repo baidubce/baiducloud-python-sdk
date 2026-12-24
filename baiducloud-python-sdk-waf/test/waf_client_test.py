@@ -28,12 +28,24 @@ class WafClientTest(unittest.TestCase):
         """
         self.the_client = None
 
+    def test_custom_rule_list(self):
+        self.client.custom_rule_list(waf_models.CustomRuleListRequest())
+
+    def test_domain_list(self):
+        self.client.domain_list(waf_models.DomainListRequest())
+
     def test_instance_list(self):
         self.client.instance_list(waf_models.InstanceListRequest())
+
+    def test_white_rule_list(self):
+        self.client.white_rule_list(waf_models.WhiteRuleListRequest())
 
 
 if __name__ == '__main__':
     suite = unittest.TestSuite()
+    suite.addTest(WafClientTest("test_custom_rule_list"))
+    suite.addTest(WafClientTest("test_domain_list"))
     suite.addTest(WafClientTest("test_instance_list"))
+    suite.addTest(WafClientTest("test_white_rule_list"))
     runner = unittest.TextTestRunner()
     runner.run(suite)

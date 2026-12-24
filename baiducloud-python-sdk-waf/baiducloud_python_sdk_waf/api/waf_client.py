@@ -10,7 +10,10 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
+from baiducloud_python_sdk_waf.models.custom_rule_list_response import CustomRuleListResponse
+from baiducloud_python_sdk_waf.models.domain_list_response import DomainListResponse
 from baiducloud_python_sdk_waf.models.instance_list_response import InstanceListResponse
+from baiducloud_python_sdk_waf.models.white_rule_list_response import WhiteRuleListResponse
 
 _logger = logging.getLogger(__name__)
 
@@ -24,9 +27,15 @@ class WafClient(BceBaseClient):
 
     CONSTANT_WAF = b'waf'
 
-    CONSTANT_INSTANCE = b'instance'
+    CONSTANT_CUSTOM_RULES = b'customRules'
 
     CONSTANT_LIST = b'list'
+
+    CONSTANT_DOMAIN = b'domain'
+
+    CONSTANT_INSTANCE = b'instance'
+
+    CONSTANT_WHITE_RULES = b'whiteRules'
 
     def __init__(self, config=None):
         """
@@ -36,6 +45,58 @@ class WafClient(BceBaseClient):
         :type config: baidubce.BceClientConfiguration
         """
         bce_base_client.BceBaseClient.__init__(self, config)
+
+    def custom_rule_list(self, request, config=None):
+        """
+        custom_rule_list
+
+        :param request: Request entity containing all parameters
+        :type request: WafClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CustomRuleListResponse data
+        :rtype: CustomRuleListResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            WafClient.VERSION_V1, WafClient.CONSTANT_WAF, WafClient.CONSTANT_CUSTOM_RULES, WafClient.CONSTANT_LIST
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CustomRuleListResponse,
+        )
+
+    def domain_list(self, request, config=None):
+        """
+        domain_list
+
+        :param request: Request entity containing all parameters
+        :type request: WafClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing DomainListResponse data
+        :rtype: DomainListResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            WafClient.VERSION_V1, WafClient.CONSTANT_WAF, WafClient.CONSTANT_DOMAIN, WafClient.CONSTANT_LIST
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST, path=path, body=request.to_json_string(), config=merged_config, model=DomainListResponse
+        )
 
     def instance_list(self, request, config=None):
         """
@@ -74,6 +135,34 @@ class WafClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET, path=path, params=params, config=merged_config, model=InstanceListResponse
+        )
+
+    def white_rule_list(self, request, config=None):
+        """
+        white_rule_list
+
+        :param request: Request entity containing all parameters
+        :type request: WafClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing WhiteRuleListResponse data
+        :rtype: WhiteRuleListResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            WafClient.VERSION_V1, WafClient.CONSTANT_WAF, WafClient.CONSTANT_WHITE_RULES, WafClient.CONSTANT_LIST
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=WhiteRuleListResponse,
         )
 
     def _merge_config(self, config=None):
