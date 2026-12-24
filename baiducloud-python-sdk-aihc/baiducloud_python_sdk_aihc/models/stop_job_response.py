@@ -1,5 +1,5 @@
 """
-Request entity for StopJobResponse information.
+Response model for StopJobResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

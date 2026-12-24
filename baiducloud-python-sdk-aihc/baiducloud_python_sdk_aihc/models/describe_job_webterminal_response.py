@@ -1,5 +1,5 @@
 """
-Request entity for DescribeJobWebterminalResponse information.
+Response model for DescribeJobWebterminalResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

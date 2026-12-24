@@ -1,5 +1,5 @@
 """
-Request entity for ModifyJobResponse information.
+Response model for ModifyJobResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

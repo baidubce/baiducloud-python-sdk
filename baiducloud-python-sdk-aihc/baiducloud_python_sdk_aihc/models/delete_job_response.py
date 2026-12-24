@@ -1,5 +1,5 @@
 """
-Request entity for DeleteJobResponse information.
+Response model for DeleteJobResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
