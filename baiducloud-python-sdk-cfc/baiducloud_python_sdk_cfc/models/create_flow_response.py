@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 """
-Request entity for CreateFlowResponse information.
+Response model for CreateFlowResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -15,25 +14,25 @@ class CreateFlowResponse(BceResponse):
         """
         Initialize CreateFlowResponse response.
 
-        :param name: 工作流的名称，只能由数字、字母、-或\\_组成，必须以字母或\\_开头，长度小于64个字符
+        :param name: 工作流名称。
         :type name: str (optional)
 
-        :param type: 类型，当前为固定值 \"FDL\"
+        :param type: 工作流类型，当前为 FDL。
         :type type: str (optional)
 
-        :param definition: 满足工作流语法规范的 yaml 定义
+        :param definition: YAML 格式的工作流定义。
         :type definition: str (optional)
 
-        :param description: 工作流描述，0-128字符
+        :param description: 工作流描述。
         :type description: str (optional)
 
-        :param created_at: created_at field
+        :param created_at: 工作流创建时间。
         :type created_at: str (optional)
 
-        :param updated_at: updated_at field
+        :param updated_at: 工作流最近一次修改时间。
         :type updated_at: str (optional)
         """
-        super(CreateFlowResponse, self).__init__()
+        super().__init__()
         self.name = name
         self.type = type
         self.definition = definition
@@ -51,7 +50,7 @@ class CreateFlowResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(CreateFlowResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -1,30 +1,61 @@
-"""Response entity for invoking a CFC function."""
+"""
+InvocationsResponse information
+"""
 
-from baiducloud_python_sdk_core.bce_response import BceStreamResponse
+from baiducloud_python_sdk_core.bce_response import BceResponse
 
 
-class InvocationsResponse(BceStreamResponse):
-    """Raw function result stream and invocation response headers."""
+# File stream handling - body field will be handled separately
 
-    def __init__(self):
-        BceStreamResponse.__init__(self)
 
-    @property
-    def function_error(self):
-        """Return the function error response header.
+class InvocationsResponse(BceResponse):
+    """
+    InvocationsResponse
+    """
 
-        :return: Function error value, or ``None`` when the header is absent
-        :rtype: str or None
+    def __init__(self, object_content=None):
         """
+        Initialize InvocationsResponse instance.
 
-        return self.metadata.get('x-bce-function-error')
-
-    @property
-    def log_result(self):
-        """Return the base64-encoded function log response header.
-
-        :return: Function log result, or ``None`` when the header is absent
-        :rtype: str or None
+        :param object_content: 响应数据流
+        :type object_content: bytearray (optional)
         """
+        super().__init__()
+        self.object_content = object_content
 
-        return self.metadata.get('x-bce-log-result')
+    def to_dict(self):
+        """
+        Convert the model instance to a dictionary representation.
+
+        Nested model objects are recursively converted to dictionaries.
+
+        Includes metadata from the parent BceResponse class.
+
+        :return: Dictionary representation of the model
+        :rtype: dict
+        """
+        _map = super().to_dict()
+        if _map is not None:
+            return _map
+        result = dict()
+        if self.metadata is not None:
+            result['metadata'] = dict(self.metadata)
+        return result
+
+    def from_dict(self, m):
+        """
+        Populate the model instance from a dictionary.
+
+        Nested dictionaries are recursively converted to model objects.
+
+        :param m: Dictionary containing model data
+        :type m: dict
+
+        :return: Self reference for method chaining
+        :rtype: InvocationsResponse
+
+        :raises TypeError: If input is not a dictionary type
+        :raises ValueError: If nested model conversion fails
+        """
+        m = m or dict()
+        return self

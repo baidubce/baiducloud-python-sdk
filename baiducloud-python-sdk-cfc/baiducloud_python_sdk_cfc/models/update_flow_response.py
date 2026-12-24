@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 """
-Request entity for UpdateFlowResponse information.
+UpdateFlowResponse information
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -14,57 +13,58 @@ class UpdateFlowResponse(BceResponse):
     def __init__(
         self,
         name=None,
-        workspace_id=None,
         type=None,
         definition=None,
         description=None,
         created_at=None,
         updated_at=None,
+        workspace_id=None,
     ):
         """
-        Initialize UpdateFlowResponse response.
+        Initialize UpdateFlowResponse instance.
 
-        :param name: 工作流的名称
+        :param name: 工作流名称。
         :type name: str (optional)
 
-        :param workspace_id: 工作空间id
-        :type workspace_id: str (optional)
-
-        :param type: 类型，当前为固定值\"FDL\"
+        :param type: 工作流类型，当前为 FDL。
         :type type: str (optional)
 
-        :param definition: 工作流YAML定义
+        :param definition: YAML 格式的工作流定义。
         :type definition: str (optional)
 
-        :param description: 工作流描述信息
+        :param description: 工作流描述。
         :type description: str (optional)
 
-        :param created_at: created_at field
+        :param created_at: 工作流创建时间。
         :type created_at: str (optional)
 
-        :param updated_at: updated_at field
+        :param updated_at: 工作流最近一次修改时间。
         :type updated_at: str (optional)
+
+        :param workspace_id: 工作流所属工作空间 ID。
+        :type workspace_id: str (optional)
         """
-        super(UpdateFlowResponse, self).__init__()
+        super().__init__()
         self.name = name
-        self.workspace_id = workspace_id
         self.type = type
         self.definition = definition
         self.description = description
         self.created_at = created_at
         self.updated_at = updated_at
+        self.workspace_id = workspace_id
 
     def to_dict(self):
         """
-        Convert the response instance to a dictionary representation.
+        Convert the model instance to a dictionary representation.
 
-        Includes metadata from the parent BceResponse class.
         Nested model objects are recursively converted to dictionaries.
 
-        :return: Dictionary representation of the response
+        Includes metadata from the parent BceResponse class.
+
+        :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(UpdateFlowResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -72,8 +72,6 @@ class UpdateFlowResponse(BceResponse):
             result['metadata'] = dict(self.metadata)
         if self.name is not None:
             result['name'] = self.name
-        if self.workspace_id is not None:
-            result['workspaceId'] = self.workspace_id
         if self.type is not None:
             result['type'] = self.type
         if self.definition is not None:
@@ -84,28 +82,28 @@ class UpdateFlowResponse(BceResponse):
             result['created_at'] = self.created_at
         if self.updated_at is not None:
             result['updated_at'] = self.updated_at
+        if self.workspace_id is not None:
+            result['workspaceId'] = self.workspace_id
         return result
 
     def from_dict(self, m):
         """
-        Populate the response instance from a dictionary.
+        Populate the model instance from a dictionary.
 
         Nested dictionaries are recursively converted to model objects.
 
-        :param m: Dictionary containing response data
+        :param m: Dictionary containing model data
         :type m: dict
 
         :return: Self reference for method chaining
         :rtype: UpdateFlowResponse
 
-        :raises TypeError: If input is not a dictionary or field type mismatch
+        :raises TypeError: If input is not a dictionary type
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
         if m.get('name') is not None:
             self.name = m.get('name')
-        if m.get('workspaceId') is not None:
-            self.workspace_id = m.get('workspaceId')
         if m.get('type') is not None:
             self.type = m.get('type')
         if m.get('definition') is not None:
@@ -116,4 +114,6 @@ class UpdateFlowResponse(BceResponse):
             self.created_at = m.get('created_at')
         if m.get('updated_at') is not None:
             self.updated_at = m.get('updated_at')
+        if m.get('workspaceId') is not None:
+            self.workspace_id = m.get('workspaceId')
         return self

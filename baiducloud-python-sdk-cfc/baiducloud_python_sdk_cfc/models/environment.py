@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Environment information
 """
@@ -15,10 +14,10 @@ class Environment(AbstractModel):
         """
         Initialize Environment instance.
 
-        :param variables: 环境变量参数。
+        :param variables: 环境变量名到变量值的映射。即使值是数字，也应按字符串传递。
         :type variables: Dict[str, str] (optional)
         """
-        super(Environment, self).__init__()
+        super().__init__()
         self.variables = variables
 
     def to_dict(self):
@@ -30,7 +29,7 @@ class Environment(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(Environment, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

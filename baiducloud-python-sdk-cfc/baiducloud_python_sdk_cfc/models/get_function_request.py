@@ -22,7 +22,7 @@ class GetFunctionRequest(AbstractModel):
         :param qualifier: qualifier parameter
         :type qualifier: str (optional)
         """
-        super(GetFunctionRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.qualifier = qualifier
 
@@ -35,7 +35,7 @@ class GetFunctionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(GetFunctionRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

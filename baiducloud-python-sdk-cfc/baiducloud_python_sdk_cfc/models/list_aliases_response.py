@@ -1,5 +1,5 @@
 """
-Request entity for ListAliasesResponse information.
+Response model for ListAliasesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -15,13 +15,13 @@ class ListAliasesResponse(BceResponse):
         """
         Initialize ListAliasesResponse response.
 
-        :param aliases: Alias configurations
+        :param aliases: 符合条件的别名列表。
         :type aliases: List[AliasConfiguration] (optional)
 
-        :param next_marker: Marker for the next page
+        :param next_marker: 下一页起始偏移量。返回值中没有该字段时，说明没有下一页。
         :type next_marker: str (optional)
         """
-        super(ListAliasesResponse, self).__init__()
+        super().__init__()
         self.aliases = aliases
         self.next_marker = next_marker
 
@@ -35,7 +35,7 @@ class ListAliasesResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(ListAliasesResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

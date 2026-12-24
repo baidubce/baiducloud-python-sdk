@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 VpcConfig information
 """
@@ -15,16 +14,16 @@ class VpcConfig(AbstractModel):
         """
         Initialize VpcConfig instance.
 
-        :param vpc_id: 要绑定的VpcID
+        :param vpc_id: 私有网络 ID。启用私有网络时须同时填写子网和安全组。
         :type vpc_id: str (optional)
 
-        :param subnet_ids: 绑定的子网列表
+        :param subnet_ids: 所属子网 ID 列表。启用时填写 1 至 16 个。
         :type subnet_ids: List[str] (optional)
 
-        :param security_group_ids: 绑定的安全组列表
+        :param security_group_ids: 所属安全组 ID 列表。启用时填写 1 至 5 个。
         :type security_group_ids: List[str] (optional)
         """
-        super(VpcConfig, self).__init__()
+        super().__init__()
         self.vpc_id = vpc_id
         self.subnet_ids = subnet_ids
         self.security_group_ids = security_group_ids
@@ -38,7 +37,7 @@ class VpcConfig(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(VpcConfig, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

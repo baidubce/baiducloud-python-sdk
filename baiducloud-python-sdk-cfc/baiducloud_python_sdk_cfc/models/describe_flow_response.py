@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 """
-Request entity for DescribeFlowResponse information.
+Response model for DescribeFlowResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -14,45 +13,45 @@ class DescribeFlowResponse(BceResponse):
     def __init__(
         self,
         name=None,
-        workspace_id=None,
         type=None,
         definition=None,
+        description=None,
         created_at=None,
         updated_at=None,
-        description=None,
+        workspace_id=None,
     ):
         """
         Initialize DescribeFlowResponse response.
 
-        :param name: 工作流名称
+        :param name: 工作流名称。
         :type name: str (optional)
 
-        :param workspace_id: 工作空间id
-        :type workspace_id: str (optional)
-
-        :param type: 类型，当前为固定值\"FDL\"
+        :param type: 工作流类型，当前为 FDL。
         :type type: str (optional)
 
-        :param definition: 工作流的YAML定义
+        :param definition: YAML 格式的工作流定义。
         :type definition: str (optional)
 
-        :param created_at: created_at field
+        :param description: 工作流描述。
+        :type description: str (optional)
+
+        :param created_at: 工作流创建时间。
         :type created_at: str (optional)
 
-        :param updated_at: updated_at field
+        :param updated_at: 工作流最近一次修改时间。
         :type updated_at: str (optional)
 
-        :param description: 工作流描述
-        :type description: str (optional)
+        :param workspace_id: 工作流所属工作空间 ID。
+        :type workspace_id: str (optional)
         """
-        super(DescribeFlowResponse, self).__init__()
+        super().__init__()
         self.name = name
-        self.workspace_id = workspace_id
         self.type = type
         self.definition = definition
+        self.description = description
         self.created_at = created_at
         self.updated_at = updated_at
-        self.description = description
+        self.workspace_id = workspace_id
 
     def to_dict(self):
         """
@@ -64,7 +63,7 @@ class DescribeFlowResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(DescribeFlowResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -72,18 +71,18 @@ class DescribeFlowResponse(BceResponse):
             result['metadata'] = dict(self.metadata)
         if self.name is not None:
             result['name'] = self.name
-        if self.workspace_id is not None:
-            result['workspaceId'] = self.workspace_id
         if self.type is not None:
             result['type'] = self.type
         if self.definition is not None:
             result['definition'] = self.definition
+        if self.description is not None:
+            result['description'] = self.description
         if self.created_at is not None:
             result['created_at'] = self.created_at
         if self.updated_at is not None:
             result['updated_at'] = self.updated_at
-        if self.description is not None:
-            result['description'] = self.description
+        if self.workspace_id is not None:
+            result['workspaceId'] = self.workspace_id
         return result
 
     def from_dict(self, m):
@@ -104,16 +103,16 @@ class DescribeFlowResponse(BceResponse):
         m = m or dict()
         if m.get('name') is not None:
             self.name = m.get('name')
-        if m.get('workspaceId') is not None:
-            self.workspace_id = m.get('workspaceId')
         if m.get('type') is not None:
             self.type = m.get('type')
         if m.get('definition') is not None:
             self.definition = m.get('definition')
+        if m.get('description') is not None:
+            self.description = m.get('description')
         if m.get('created_at') is not None:
             self.created_at = m.get('created_at')
         if m.get('updated_at') is not None:
             self.updated_at = m.get('updated_at')
-        if m.get('description') is not None:
-            self.description = m.get('description')
+        if m.get('workspaceId') is not None:
+            self.workspace_id = m.get('workspaceId')
         return self

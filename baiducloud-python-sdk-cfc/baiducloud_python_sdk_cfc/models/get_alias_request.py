@@ -12,19 +12,19 @@ class GetAliasRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, alias_name, function_name):
+    def __init__(self, function_name, alias_name):
         """
         Initialize GetAliasRequest request entity.
 
-        :param alias_name: alias_name parameter
-        :type alias_name: str (required)
-
         :param function_name: function_name parameter
         :type function_name: str (required)
+
+        :param alias_name: alias_name parameter
+        :type alias_name: str (required)
         """
-        super(GetAliasRequest, self).__init__()
-        self.alias_name = alias_name
+        super().__init__()
         self.function_name = function_name
+        self.alias_name = alias_name
 
     def to_dict(self):
         """
@@ -35,7 +35,7 @@ class GetAliasRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(GetAliasRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -57,8 +57,8 @@ class GetAliasRequest(AbstractModel):
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('AliasName') is not None:
-            self.alias_name = m.get('AliasName')
         if m.get('FunctionName') is not None:
             self.function_name = m.get('FunctionName')
+        if m.get('AliasName') is not None:
+            self.alias_name = m.get('AliasName')
         return self

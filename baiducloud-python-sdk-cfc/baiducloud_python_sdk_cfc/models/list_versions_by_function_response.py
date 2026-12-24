@@ -1,5 +1,5 @@
 """
-Request entity for ListVersionsByFunctionResponse information.
+Response model for ListVersionsByFunctionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -15,13 +15,13 @@ class ListVersionsByFunctionResponse(BceResponse):
         """
         Initialize ListVersionsByFunctionResponse response.
 
-        :param versions: Function versions
+        :param versions: 当前页的版本及其函数配置。
         :type versions: List[FunctionConfiguration] (optional)
 
-        :param next_marker: Marker for the next page
+        :param next_marker: 下一页起始偏移量。返回值中没有该字段时，说明没有下一页。
         :type next_marker: str (optional)
         """
-        super(ListVersionsByFunctionResponse, self).__init__()
+        super().__init__()
         self.versions = versions
         self.next_marker = next_marker
 
@@ -35,7 +35,7 @@ class ListVersionsByFunctionResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(ListVersionsByFunctionResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

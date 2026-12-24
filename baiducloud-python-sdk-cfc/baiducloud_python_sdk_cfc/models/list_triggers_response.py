@@ -1,5 +1,5 @@
 """
-Request entity for ListTriggersResponse information.
+Response model for ListTriggersResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -15,10 +15,10 @@ class ListTriggersResponse(BceResponse):
         """
         Initialize ListTriggersResponse response.
 
-        :param relation: Trigger relations
+        :param relation: 触发器关系列表。各项的 Data 结构取决于 Source。
         :type relation: List[Relation] (optional)
         """
-        super(ListTriggersResponse, self).__init__()
+        super().__init__()
         self.relation = relation
 
     def to_dict(self):
@@ -31,7 +31,7 @@ class ListTriggersResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(ListTriggersResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DescribeExecutionResponse information
 """
@@ -25,31 +24,31 @@ class DescribeExecutionResponse(BceResponse):
         """
         Initialize DescribeExecutionResponse instance.
 
-        :param input: 执行的输入数据
+        :param input: 本次执行的输入，以字符串返回。
         :type input: str (optional)
 
-        :param output: 执行的输出信息，若还未执行完则为空字符串
+        :param output: 本次执行的输出，尚无输出时可为空。
         :type output: str (optional)
 
-        :param started_time: 执行的开始时间戳
+        :param started_time: 执行开始的 Unix 时间戳，单位为毫秒。
         :type started_time: int (optional)
 
-        :param stopped_time: 执行的结束时间戳，若未执行完则为0
+        :param stopped_time: 执行结束的 Unix 时间戳，单位为毫秒。
         :type stopped_time: int (optional)
 
-        :param flow_name: 执行所属的工作流的名称
+        :param flow_name: 本次执行所属的工作流名称。
         :type flow_name: str (optional)
 
-        :param name: 执行的名称
+        :param name: 执行名称，对应请求中的 executionName。
         :type name: str (optional)
 
-        :param status: 执行的状态，可能的值有Fail/Succeed/Running/Stopped/Timeout
+        :param status: 执行状态，可取 Running、Succeed、Fail、Stopped 或 Timeout。
         :type status: str (optional)
 
-        :param flow_definition: 执行的工作流的定义
+        :param flow_definition: 本次执行使用的工作流定义。
         :type flow_definition: str (optional)
         """
-        super(DescribeExecutionResponse, self).__init__()
+        super().__init__()
         self.input = input
         self.output = output
         self.started_time = started_time
@@ -70,7 +69,7 @@ class DescribeExecutionResponse(BceResponse):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(DescribeExecutionResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

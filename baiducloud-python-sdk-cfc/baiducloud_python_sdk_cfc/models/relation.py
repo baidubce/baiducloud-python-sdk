@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 """
 Relation information
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
-from baiducloud_python_sdk_cfc.models.relation_configuration import RelationConfiguration
+from baiducloud_python_sdk_cfc.models.relation_response_configuration import RelationResponseConfiguration
 
 
 class Relation(AbstractModel):
@@ -17,22 +16,22 @@ class Relation(AbstractModel):
         """
         Initialize Relation instance.
 
-        :param relation_id: 触发器 ID
+        :param relation_id: 触发器关系标识。更新或删除时使用列表中对应的值。
         :type relation_id: str (optional)
 
-        :param sid: 关联策略的 statement-id
+        :param sid: 触发器关联的授权策略语句 ID。
         :type sid: str (optional)
 
-        :param source: 触发源
+        :param source: 触发源标识，格式取决于触发器类型。
         :type source: str (optional)
 
-        :param target: 触发函数 BRN
+        :param target: 触发器绑定的目标函数 BRN。
         :type target: str (optional)
 
         :param data: data attribute
-        :type data: RelationConfiguration (optional)
+        :type data: RelationResponseConfiguration (optional)
         """
-        super(Relation, self).__init__()
+        super().__init__()
         self.relation_id = relation_id
         self.sid = sid
         self.source = source
@@ -48,7 +47,7 @@ class Relation(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(Relation, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -89,5 +88,5 @@ class Relation(AbstractModel):
         if m.get('Target') is not None:
             self.target = m.get('Target')
         if m.get('Data') is not None:
-            self.data = RelationConfiguration().from_dict(m.get('Data'))
+            self.data = RelationResponseConfiguration().from_dict(m.get('Data'))
         return self

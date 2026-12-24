@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 AliasConfiguration information
 """
@@ -22,38 +21,46 @@ class AliasConfiguration(AbstractModel):
         uid=None,
         updated_at=None,
         created_at=None,
+        additional_version=None,
+        additional_version_weight=None,
     ):
         """
         Initialize AliasConfiguration instance.
 
-        :param alias_brn: 别名的唯一性资源标志符。
+        :param alias_brn: 别名的百度云资源标识。
         :type alias_brn: str (optional)
 
-        :param alias_arn: 同AliasBrn，兼容AWS Lambda。
+        :param alias_arn: 与 AliasBrn 相同。
         :type alias_arn: str (optional)
 
-        :param function_name: 函数的名称，由数字、字母、-或\\_组成。长度限制为64个字符。
+        :param function_name: 函数名称。
         :type function_name: str (optional)
 
-        :param function_version: 函数版本。$LATEST表示最新，否则由数字组成。1-32字符。
+        :param function_version: 别名指向的主版本。
         :type function_version: str (optional)
 
-        :param name: 别名名称。1-128字符。
+        :param name: 别名。
         :type name: str (optional)
 
-        :param description: 一个简短的说明，0-256字符。
+        :param description: 别名描述。
         :type description: str (optional)
 
-        :param uid: 用户ID（由数字、字母、下划线组成），长度限制128字符。
+        :param uid: 函数所属用户的标识。
         :type uid: str (optional)
 
-        :param updated_at: updated_at attribute
+        :param updated_at: 最后修改时间，采用 RFC 3339 格式。
         :type updated_at: str (optional)
 
-        :param created_at: created_at attribute
+        :param created_at: 创建时间，采用 RFC 3339 格式。
         :type created_at: str (optional)
+
+        :param additional_version: 附加版本号，未配置时为空。
+        :type additional_version: str (optional)
+
+        :param additional_version_weight: 分配给附加版本的流量比例，范围为 0 至 1。
+        :type additional_version_weight: float (optional)
         """
-        super(AliasConfiguration, self).__init__()
+        super().__init__()
         self.alias_brn = alias_brn
         self.alias_arn = alias_arn
         self.function_name = function_name
@@ -63,6 +70,8 @@ class AliasConfiguration(AbstractModel):
         self.uid = uid
         self.updated_at = updated_at
         self.created_at = created_at
+        self.additional_version = additional_version
+        self.additional_version_weight = additional_version_weight
 
     def to_dict(self):
         """
@@ -73,7 +82,7 @@ class AliasConfiguration(AbstractModel):
         :return: Dictionary representation of the model
         :rtype: dict
         """
-        _map = super(AliasConfiguration, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -95,6 +104,10 @@ class AliasConfiguration(AbstractModel):
             result['UpdatedAt'] = self.updated_at
         if self.created_at is not None:
             result['CreatedAt'] = self.created_at
+        if self.additional_version is not None:
+            result['AdditionalVersion'] = self.additional_version
+        if self.additional_version_weight is not None:
+            result['AdditionalVersionWeight'] = self.additional_version_weight
         return result
 
     def from_dict(self, m):
@@ -131,4 +144,8 @@ class AliasConfiguration(AbstractModel):
             self.updated_at = m.get('UpdatedAt')
         if m.get('CreatedAt') is not None:
             self.created_at = m.get('CreatedAt')
+        if m.get('AdditionalVersion') is not None:
+            self.additional_version = m.get('AdditionalVersion')
+        if m.get('AdditionalVersionWeight') is not None:
+            self.additional_version_weight = m.get('AdditionalVersionWeight')
         return self

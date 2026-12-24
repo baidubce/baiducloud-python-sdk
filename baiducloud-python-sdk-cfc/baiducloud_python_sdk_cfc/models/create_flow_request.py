@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for CreateFlowRequest information.
 """
@@ -17,19 +16,19 @@ class CreateFlowRequest(AbstractModel):
         """
         Initialize CreateFlowRequest request entity.
 
-        :param name: 工作流的名字，最大长度: 128，最小长度: 1
+        :param name: 工作流名称，长度为 1 至 128 个字符。
         :type name: str (required)
 
-        :param type: 类型，当前为固定值 \"FDL\"
+        :param type: 工作流类型，当前固定为 FDL。
         :type type: str (required)
 
-        :param definition: 自定义的 yaml，最大长度10000
+        :param definition: YAML 格式的工作流定义，最长 10000 个字符。以 JSON 字符串传入，换行符须转义。
         :type definition: str (required)
 
-        :param description: 一个简短的说明 0-128字符
+        :param description: 工作流描述，最多 128 个字符。
         :type description: str (optional)
         """
-        super(CreateFlowRequest, self).__init__()
+        super().__init__()
         self.name = name
         self.type = type
         self.definition = definition
@@ -44,7 +43,7 @@ class CreateFlowRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(CreateFlowRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

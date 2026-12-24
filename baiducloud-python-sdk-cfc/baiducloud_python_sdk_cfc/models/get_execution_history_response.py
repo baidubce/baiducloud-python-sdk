@@ -1,15 +1,27 @@
-# -*- coding: utf-8 -*-
-"""Response model for the execution history API."""
+"""
+Response model for GetExecutionHistoryResponse.
+"""
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
 from baiducloud_python_sdk_cfc.models.execution_history_event import ExecutionHistoryEvent
 
 
 class GetExecutionHistoryResponse(BceResponse):
-    """Execution history response."""
+    """
+    GetExecutionHistoryResponse
+    """
 
     def __init__(self, events=None, execution_name=None):
-        super(GetExecutionHistoryResponse, self).__init__()
+        """
+        Initialize GetExecutionHistoryResponse response.
+
+        :param events: 本次执行的历史事件列表。
+        :type events: List[ExecutionHistoryEvent] (optional)
+
+        :param execution_name: 本次执行的名称。
+        :type execution_name: str (optional)
+        """
+        super().__init__()
         self.events = events
         self.execution_name = execution_name
 
@@ -23,14 +35,14 @@ class GetExecutionHistoryResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(GetExecutionHistoryResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
         if self.events is not None:
-            result['events'] = [event.to_dict() for event in self.events]
+            result['events'] = [i.to_dict() for i in self.events]
         if self.execution_name is not None:
             result['executionName'] = self.execution_name
         return result
@@ -52,8 +64,7 @@ class GetExecutionHistoryResponse(BceResponse):
         """
         m = m or dict()
         if m.get('events') is not None:
-            self.events = [ExecutionHistoryEvent().from_dict(event)
-                           for event in m.get('events')]
+            self.events = [ExecutionHistoryEvent().from_dict(i) for i in m.get('events')]
         if m.get('executionName') is not None:
             self.execution_name = m.get('executionName')
         return self

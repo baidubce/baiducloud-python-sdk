@@ -12,15 +12,19 @@ class ListTriggersRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, function_brn):
+    def __init__(self, function_brn, scope_type=None):
         """
         Initialize ListTriggersRequest request entity.
 
         :param function_brn: function_brn parameter
         :type function_brn: str (required)
+
+        :param scope_type: scope_type parameter
+        :type scope_type: str (optional)
         """
-        super(ListTriggersRequest, self).__init__()
+        super().__init__()
         self.function_brn = function_brn
+        self.scope_type = scope_type
 
     def to_dict(self):
         """
@@ -31,7 +35,7 @@ class ListTriggersRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(ListTriggersRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -55,4 +59,6 @@ class ListTriggersRequest(AbstractModel):
         m = m or dict()
         if m.get('FunctionBrn') is not None:
             self.function_brn = m.get('FunctionBrn')
+        if m.get('ScopeType') is not None:
+            self.scope_type = m.get('ScopeType')
         return self

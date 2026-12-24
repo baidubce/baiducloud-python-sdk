@@ -22,7 +22,7 @@ class DeleteAliasRequest(AbstractModel):
         :param alias_name: alias_name parameter
         :type alias_name: str (required)
         """
-        super(DeleteAliasRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.alias_name = alias_name
 
@@ -35,7 +35,7 @@ class DeleteAliasRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(DeleteAliasRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

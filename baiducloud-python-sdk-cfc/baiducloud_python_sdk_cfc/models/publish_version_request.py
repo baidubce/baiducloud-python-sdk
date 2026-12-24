@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for PublishVersionRequest information.
 """
@@ -20,13 +19,13 @@ class PublishVersionRequest(AbstractModel):
         :param function_name: function_name parameter
         :type function_name: str (required)
 
-        :param description: 版本描述 0-125
+        :param description: 版本描述，最多 125 个字符。成功时在 VersionDesc 中返回。
         :type description: str (optional)
 
-        :param code_sha256: code_sha256 parameter
+        :param code_sha256: 代码包的 SHA-256 摘要。传入时须与 $LATEST 当前使用的代码包摘要一致。
         :type code_sha256: str (optional)
         """
-        super(PublishVersionRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.description = description
         self.code_sha256 = code_sha256
@@ -40,7 +39,7 @@ class PublishVersionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(PublishVersionRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 """
-Request entity for UpdateTriggerResponse information.
+Response model for UpdateTriggerResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -16,10 +15,10 @@ class UpdateTriggerResponse(BceResponse):
         """
         Initialize UpdateTriggerResponse response.
 
-        :param relation: 触发器关系信息
+        :param relation: relation field
         :type relation: Relation (optional)
         """
-        super(UpdateTriggerResponse, self).__init__()
+        super().__init__()
         self.relation = relation
 
     def to_dict(self):
@@ -32,7 +31,7 @@ class UpdateTriggerResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(UpdateTriggerResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -12,7 +12,7 @@ class InvocationsRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, function_name, invocation_type=None, log_type=None, qualifier=None, payload=None):
+    def __init__(self, function_name, invocation_type=None, log_type=None, qualifier=None, body=None):
         """
         Initialize InvocationsRequest request entity.
 
@@ -28,15 +28,15 @@ class InvocationsRequest(AbstractModel):
         :param qualifier: qualifier parameter
         :type qualifier: str (optional)
 
-        :param payload: Custom event passed directly as the JSON request body
-        :type payload: dict, list, str or bytes (optional)
+        :param body: body parameter
+        :type body: bytearray (optional)
         """
-        super(InvocationsRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.invocation_type = invocation_type
         self.log_type = log_type
         self.qualifier = qualifier
-        self.payload = payload
+        self.body = body
 
     def to_dict(self):
         """
@@ -47,10 +47,13 @@ class InvocationsRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(InvocationsRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
-        return self.payload
+        result = dict()
+        if self.body is not None:
+            result['Body'] = self.body
+        return result
 
     def from_dict(self, m):
         """
@@ -76,6 +79,6 @@ class InvocationsRequest(AbstractModel):
             self.log_type = m.get('LogType')
         if m.get('Qualifier') is not None:
             self.qualifier = m.get('Qualifier')
-        if m.get('Payload') is not None:
-            self.payload = m.get('Payload')
+        if m.get('Body') is not None:
+            self.body = m.get('Body')
         return self

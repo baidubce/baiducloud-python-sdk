@@ -19,10 +19,10 @@ class SetReservedConcurrencyRequest(AbstractModel):
         :param function_name: function_name parameter
         :type function_name: str (required)
 
-        :param reserved_concurrent_executions: reserved_concurrent_executions parameter
+        :param reserved_concurrent_executions: 预留并发度，最小为 1，最大值受账号并发配额限制。
         :type reserved_concurrent_executions: int (required)
         """
-        super(SetReservedConcurrencyRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.reserved_concurrent_executions = reserved_concurrent_executions
 
@@ -35,7 +35,7 @@ class SetReservedConcurrencyRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(SetReservedConcurrencyRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

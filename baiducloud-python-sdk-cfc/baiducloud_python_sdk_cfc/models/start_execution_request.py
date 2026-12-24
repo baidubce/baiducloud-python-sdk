@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for StartExecutionRequest information.
 """
@@ -17,16 +16,16 @@ class StartExecutionRequest(AbstractModel):
         """
         Initialize StartExecutionRequest request entity.
 
-        :param flow_name: 工作流名称
+        :param flow_name: 工作流名称。
         :type flow_name: str (required)
 
-        :param execution_name: 执行工作流的名称
+        :param execution_name: 本次执行的名称。
         :type execution_name: str (optional)
 
-        :param input: 输入数据
+        :param input: 执行输入。传递 JSON 时，先将内容序列化为字符串。
         :type input: str (required)
         """
-        super(StartExecutionRequest, self).__init__()
+        super().__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
         self.input = input
@@ -40,7 +39,7 @@ class StartExecutionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(StartExecutionRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for UpdateAliasRequest information.
 """
@@ -13,7 +12,7 @@ class UpdateAliasRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, function_name, alias_name, function_version, description=None):
+    def __init__(self, function_name, alias_name, function_version, description=None, additional_version_weights=None):
         """
         Initialize UpdateAliasRequest request entity.
 
@@ -23,17 +22,21 @@ class UpdateAliasRequest(AbstractModel):
         :param alias_name: alias_name parameter
         :type alias_name: str (required)
 
-        :param function_version: 别名指向函数版本(($LATEST\\|[0-9]+)
+        :param function_version: 别名指向的主版本号或 $LATEST。指定附加版本时须使用已发布的版本号。
         :type function_version: str (required)
 
-        :param description: 别名描述
+        :param description: 别名描述，最长 125 个字符。
         :type description: str (optional)
+
+        :param additional_version_weights: additional_version_weights parameter
+        :type additional_version_weights: Dict[str, float] (optional)
         """
-        super(UpdateAliasRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.alias_name = alias_name
         self.function_version = function_version
         self.description = description
+        self.additional_version_weights = additional_version_weights
 
     def to_dict(self):
         """
@@ -44,7 +47,7 @@ class UpdateAliasRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(UpdateAliasRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -52,6 +55,8 @@ class UpdateAliasRequest(AbstractModel):
             result['FunctionVersion'] = self.function_version
         if self.description is not None:
             result['Description'] = self.description
+        if self.additional_version_weights is not None:
+            result['AdditionalVersionWeights'] = self.additional_version_weights
         return result
 
     def from_dict(self, m):
@@ -78,4 +83,6 @@ class UpdateAliasRequest(AbstractModel):
             self.function_version = m.get('FunctionVersion')
         if m.get('Description') is not None:
             self.description = m.get('Description')
+        if m.get('AdditionalVersionWeights') is not None:
+            self.additional_version_weights = m.get('AdditionalVersionWeights')
         return self

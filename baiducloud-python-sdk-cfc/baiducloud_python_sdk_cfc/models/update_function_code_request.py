@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for UpdateFunctionCodeRequest information.
 """
@@ -20,22 +19,22 @@ class UpdateFunctionCodeRequest(AbstractModel):
         :param function_name: function_name parameter
         :type function_name: str (required)
 
-        :param zip_file: zip_file parameter
+        :param zip_file: Base64 编码的 ZIP 代码包。使用此字段时省略 BosBucket 和 BosObject。
         :type zip_file: str (optional)
 
-        :param bos_bucket: 如果选择从BOS更新代码，BosBucket名为Zip包所在的Bucket
+        :param bos_bucket: 存放代码包的 BOS 存储桶，与 BosObject 一起填写。
         :type bos_bucket: str (optional)
 
-        :param bos_object: 如果选择从BOS更新代码，BosObject名为Zip包的名字
+        :param bos_object: 存储桶中 ZIP 代码包的对象键。
         :type bos_object: str (optional)
 
-        :param publish: 是否直接发布
+        :param publish: 是否在代码更新后发布一个新的编号版本。默认为 false。
         :type publish: bool (optional)
 
-        :param dry_run: dry_run parameter
+        :param dry_run: 当前服务端仍会执行更新。请勿使用此参数进行无写入的试运行。
         :type dry_run: bool (optional)
         """
-        super(UpdateFunctionCodeRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.zip_file = zip_file
         self.bos_bucket = bos_bucket
@@ -52,7 +51,7 @@ class UpdateFunctionCodeRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(UpdateFunctionCodeRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -25,7 +25,7 @@ class DeleteTriggerRequest(AbstractModel):
         :param relation_id: relation_id parameter
         :type relation_id: str (required)
         """
-        super(DeleteTriggerRequest, self).__init__()
+        super().__init__()
         self.target = target
         self.source = source
         self.relation_id = relation_id
@@ -39,7 +39,7 @@ class DeleteTriggerRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(DeleteTriggerRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

@@ -20,12 +20,12 @@ class ListVersionsByFunctionRequest(AbstractModel):
         :type function_name: str (required)
 
         :param marker: marker parameter
-        :type marker: int (optional)
+        :type marker: str (optional)
 
         :param max_items: max_items parameter
         :type max_items: int (optional)
         """
-        super(ListVersionsByFunctionRequest, self).__init__()
+        super().__init__()
         self.function_name = function_name
         self.marker = marker
         self.max_items = max_items
@@ -39,7 +39,7 @@ class ListVersionsByFunctionRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(ListVersionsByFunctionRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

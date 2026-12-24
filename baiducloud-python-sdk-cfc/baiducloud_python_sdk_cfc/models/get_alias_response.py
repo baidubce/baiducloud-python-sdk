@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 """
-Request entity for GetAliasResponse information.
+Response model for GetAliasResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -13,6 +12,7 @@ class GetAliasResponse(BceResponse):
 
     def __init__(
         self,
+        id=None,
         alias_brn=None,
         alias_arn=None,
         function_name=None,
@@ -22,38 +22,46 @@ class GetAliasResponse(BceResponse):
         uid=None,
         updated_at=None,
         created_at=None,
+        additional_version_weights=None,
     ):
         """
         Initialize GetAliasResponse response.
 
-        :param alias_brn: 别名的唯一性资源标志符
+        :param id: 别名的数值标识。
+        :type id: int (optional)
+
+        :param alias_brn: 别名的百度云资源标识。
         :type alias_brn: str (optional)
 
-        :param alias_arn: 别名资源名称，兼容 AWS Lambda
+        :param alias_arn: 与 AliasBrn 相同。
         :type alias_arn: str (optional)
 
-        :param function_name: 函数名称
+        :param function_name: 函数名称。
         :type function_name: str (optional)
 
-        :param function_version: 函数版本，$LATEST 或数字版本
+        :param function_version: 别名指向的主版本。
         :type function_version: str (optional)
 
-        :param name: 别名名称
+        :param name: 别名。
         :type name: str (optional)
 
-        :param description: 别名描述
+        :param description: 别名描述。
         :type description: str (optional)
 
-        :param uid: 用户 ID
+        :param uid: 函数所属用户的标识。
         :type uid: str (optional)
 
-        :param updated_at: 别名最新更新时间，ISO-8601 格式
+        :param updated_at: 最后修改时间，采用 RFC 3339 格式。
         :type updated_at: str (optional)
 
-        :param created_at: 别名创建时间，ISO-8601 格式
+        :param created_at: 创建时间，采用 RFC 3339 格式。
         :type created_at: str (optional)
+
+        :param additional_version_weights: 附加版本号到流量权重的映射。未配置时可能为空对象或 null。
+        :type additional_version_weights: Dict[str, float] (optional)
         """
-        super(GetAliasResponse, self).__init__()
+        super().__init__()
+        self.id = id
         self.alias_brn = alias_brn
         self.alias_arn = alias_arn
         self.function_name = function_name
@@ -63,6 +71,7 @@ class GetAliasResponse(BceResponse):
         self.uid = uid
         self.updated_at = updated_at
         self.created_at = created_at
+        self.additional_version_weights = additional_version_weights
 
     def to_dict(self):
         """
@@ -74,12 +83,14 @@ class GetAliasResponse(BceResponse):
         :return: Dictionary representation of the response
         :rtype: dict
         """
-        _map = super(GetAliasResponse, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
         if self.metadata is not None:
             result['metadata'] = dict(self.metadata)
+        if self.id is not None:
+            result['Id'] = self.id
         if self.alias_brn is not None:
             result['AliasBrn'] = self.alias_brn
         if self.alias_arn is not None:
@@ -98,6 +109,8 @@ class GetAliasResponse(BceResponse):
             result['UpdatedAt'] = self.updated_at
         if self.created_at is not None:
             result['CreatedAt'] = self.created_at
+        if self.additional_version_weights is not None:
+            result['AdditionalVersionWeights'] = self.additional_version_weights
         return result
 
     def from_dict(self, m):
@@ -116,6 +129,8 @@ class GetAliasResponse(BceResponse):
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
+        if m.get('Id') is not None:
+            self.id = m.get('Id')
         if m.get('AliasBrn') is not None:
             self.alias_brn = m.get('AliasBrn')
         if m.get('AliasArn') is not None:
@@ -134,4 +149,6 @@ class GetAliasResponse(BceResponse):
             self.updated_at = m.get('UpdatedAt')
         if m.get('CreatedAt') is not None:
             self.created_at = m.get('CreatedAt')
+        if m.get('AdditionalVersionWeights') is not None:
+            self.additional_version_weights = m.get('AdditionalVersionWeights')
         return self

@@ -25,7 +25,7 @@ class GetExecutionHistoryRequest(AbstractModel):
         :param limit: limit parameter
         :type limit: int (required)
         """
-        super(GetExecutionHistoryRequest, self).__init__()
+        super().__init__()
         self.flow_name = flow_name
         self.execution_name = execution_name
         self.limit = limit
@@ -39,7 +39,7 @@ class GetExecutionHistoryRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(GetExecutionHistoryRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()

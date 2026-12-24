@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Request entity for UpdateTriggerRequest information.
 """
@@ -14,23 +13,26 @@ class UpdateTriggerRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, relation_id, target, source, data=None, sid=None):
+    def __init__(self, target, source, relation_id=None, sid=None, data=None):
         """
         Initialize UpdateTriggerRequest request entity.
 
-        :param relation_id: 触发器Id
-        :type relation_id: str (required)
+        :param relation_id: 从 ListTriggers 返回的对应关系中取得。更新定时触发器时使用该值定位规则。
+        :type relation_id: str (optional)
 
-        :param target: 函数BRN
+        :param sid: 关联策略的语句 ID。
+        :type sid: str (optional)
+
+        :param target: 被触发函数的 BRN。API Gateway 触发器须使用 $LATEST 版本。
         :type target: str (required)
 
-        :param source: 触发源
+        :param source: 触发源。API Gateway 格式为 api-gateway/分组ID/API名称。
         :type source: str (required)
 
-        :param data: 触发器参数配置
-        :type data: RelationConfiguration or dict (optional)
+        :param data: data parameter
+        :type data: RelationConfiguration (optional)
         """
-        super(UpdateTriggerRequest, self).__init__()
+        super().__init__()
         self.relation_id = relation_id
         self.sid = sid
         self.target = target
@@ -46,7 +48,7 @@ class UpdateTriggerRequest(AbstractModel):
         :return: Dictionary representation of the request
         :rtype: dict
         """
-        _map = super(UpdateTriggerRequest, self).to_dict()
+        _map = super().to_dict()
         if _map is not None:
             return _map
         result = dict()
@@ -59,7 +61,7 @@ class UpdateTriggerRequest(AbstractModel):
         if self.source is not None:
             result['Source'] = self.source
         if self.data is not None:
-            result['Data'] = self.data.to_dict() if hasattr(self.data, 'to_dict') else self.data
+            result['Data'] = self.data.to_dict()
         return result
 
     def from_dict(self, m):
