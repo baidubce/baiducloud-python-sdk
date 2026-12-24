@@ -21,9 +21,6 @@ class KeyMetadata(AbstractModel):
         key_spec=None,
         key_usage=None,
         protected_by=None,
-        deletion_date=None,
-        rotate_cycle=None,
-        next_rotate_time=None,
     ):
         """
         Initialize KeyMetadata instance.
@@ -54,15 +51,6 @@ class KeyMetadata(AbstractModel):
 
         :param protected_by: 保护级别
         :type protected_by: str (optional)
-
-        :param deletion_date: 计划删除时间
-        :type deletion_date: str (optional)
-
-        :param rotate_cycle: 轮转周期（天）
-        :type rotate_cycle: int (optional)
-
-        :param next_rotate_time: 下次轮转时间
-        :type next_rotate_time: str (optional)
         """
         super().__init__()
         self.key_id = key_id
@@ -74,9 +62,6 @@ class KeyMetadata(AbstractModel):
         self.key_spec = key_spec
         self.key_usage = key_usage
         self.protected_by = protected_by
-        self.deletion_date = deletion_date
-        self.rotate_cycle = rotate_cycle
-        self.next_rotate_time = next_rotate_time
 
     def to_dict(self):
         """
@@ -109,12 +94,6 @@ class KeyMetadata(AbstractModel):
             result['keyUsage'] = self.key_usage
         if self.protected_by is not None:
             result['protectedBy'] = self.protected_by
-        if self.deletion_date is not None:
-            result['deletionDate'] = self.deletion_date
-        if self.rotate_cycle is not None:
-            result['rotateCycle'] = self.rotate_cycle
-        if self.next_rotate_time is not None:
-            result['nextRotateTime'] = self.next_rotate_time
         return result
 
     def from_dict(self, m):
@@ -151,10 +130,4 @@ class KeyMetadata(AbstractModel):
             self.key_usage = m.get('keyUsage')
         if m.get('protectedBy') is not None:
             self.protected_by = m.get('protectedBy')
-        if m.get('deletionDate') is not None:
-            self.deletion_date = m.get('deletionDate')
-        if m.get('rotateCycle') is not None:
-            self.rotate_cycle = m.get('rotateCycle')
-        if m.get('nextRotateTime') is not None:
-            self.next_rotate_time = m.get('nextRotateTime')
         return self

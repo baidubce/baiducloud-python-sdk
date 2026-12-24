@@ -10,7 +10,7 @@ from baiducloud_python_sdk_kms import models as kms_models
 
 if __name__ == '__main__':
     try:
-        endpoint = KmsClient.DEFAULT_ENDPOINT
+        endpoint = ""
 
         # ==== AK/SK 鉴权 ====
         access_key_id = "Your Ak"
@@ -21,9 +21,12 @@ if __name__ == '__main__':
 
         client = KmsClient(bce_client_config)
         request = kms_models.CalculateDigestRequest(
-            key_id="Your SM2 Key ID", message="dGVzdA==", algorithm="SM3", message_num=1, message_sum=1
+            key_id="", message="", algorithm="", message_num=0, message_sum=0, hash_context_in=""
         )
         res = client.calculate_digest(request)
-        print("Digest received", bool(res.digest))
+        print(res.to_json_string())
     except exception.BceHttpClientError as e:
-        print("KMS request failed", e.status_code, e.code, e.request_id)
+        # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
+        print(e.last_error)
+        print(e.request_id)
+        print(e.code)

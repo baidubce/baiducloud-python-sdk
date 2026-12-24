@@ -22,23 +22,21 @@ class ListSecretsRequest(AbstractModel):
         :param page_size: 每页条数，1–100，CLI 默认 10。
         :type page_size: int (optional)
 
-        :param filters: 过滤条件列表，每项包含 keywordType 和 keyword。
-        :type filters: List[dict] (optional)
+        :param filters: 过滤条件列表。
+        :type filters: List[object] (optional)
 
-        :param filters_keyword_type: 单项筛选的类型，与 filters_keyword 配套使用，不能同时传 filters。
+        :param filters_keyword_type: `SecretType`、`SecretId`、`SecretName` 或 `SecretStatus`。
         :type filters_keyword_type: str (optional)
 
-        :param filters_keyword: 单项筛选的关键词列表。
+        :param filters_keyword: filters_keyword parameter
         :type filters_keyword: List[str] (optional)
         """
         super().__init__()
         self.page_no = page_no
         self.page_size = page_size
-        if filters_keyword_type is not None or filters_keyword is not None:
-            if filters is not None or filters_keyword_type is None or filters_keyword is None:
-                raise ValueError("Pass filters or a single keyword type and keyword list")
-            filters = [{'keywordType': filters_keyword_type, 'keyword': filters_keyword}]
         self.filters = filters
+        self.filters_keyword_type = filters_keyword_type
+        self.filters_keyword = filters_keyword
 
     def to_dict(self):
         """
@@ -59,6 +57,10 @@ class ListSecretsRequest(AbstractModel):
             result['pageSize'] = self.page_size
         if self.filters is not None:
             result['filters'] = self.filters
+        if self.filters_keyword_type is not None:
+            result['filters[].keywordType'] = self.filters_keyword_type
+        if self.filters_keyword is not None:
+            result['filters[].keyword'] = self.filters_keyword
         return result
 
     def from_dict(self, m):
@@ -83,4 +85,8 @@ class ListSecretsRequest(AbstractModel):
             self.page_size = m.get('pageSize')
         if m.get('filters') is not None:
             self.filters = m.get('filters')
+        if m.get('filters[].keywordType') is not None:
+            self.filters_keyword_type = m.get('filters[].keywordType')
+        if m.get('filters[].keyword') is not None:
+            self.filters_keyword = m.get('filters[].keyword')
         return self

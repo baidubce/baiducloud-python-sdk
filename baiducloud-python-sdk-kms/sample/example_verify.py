@@ -10,7 +10,7 @@ from baiducloud_python_sdk_kms import models as kms_models
 
 if __name__ == '__main__':
     try:
-        endpoint = KmsClient.DEFAULT_ENDPOINT
+        endpoint = ""
 
         # ==== AK/SK 鉴权 ====
         access_key_id = "Your Ak"
@@ -21,13 +21,12 @@ if __name__ == '__main__':
 
         client = KmsClient(bce_client_config)
         request = kms_models.VerifyRequest(
-            key_id="Your RSA Key ID",
-            algorithm="RSA_PKCS1_SHA_256",
-            message="dGVzdA==",
-            message_type="RAW",
-            signature="Your Base64 Signature",
+            key_id="", algorithm="", signature="", message="", key_version="", message_type=""
         )
         res = client.verify(request)
-        print("Signature valid", res.signature_valid)
+        print(res.to_json_string())
     except exception.BceHttpClientError as e:
-        print("KMS request failed", e.status_code, e.code, e.request_id)
+        # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
+        print(e.last_error)
+        print(e.request_id)
+        print(e.code)

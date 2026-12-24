@@ -25,6 +25,9 @@ class GetSecretInfoResponse(BceResponse):
         rds_instance_id=None,
         account_mode=None,
         generic_secret_list=None,
+        generic_secret_list_version=None,
+        generic_secret_list_status=None,
+        generic_secret_list_create_time=None,
         bcc_secret_list=None,
         rds_secret_list=None,
         rotate_enabled=None,
@@ -69,8 +72,17 @@ class GetSecretInfoResponse(BceResponse):
         :param account_mode: 账号模式：`0` 不区分、`1` 单账号、`2` 双账号。
         :type account_mode: int (optional)
 
-        :param generic_secret_list: 通用凭据版本列表，元素为包含 version、status 和 createTime 的字典。
-        :type generic_secret_list: List[dict] (optional)
+        :param generic_secret_list: 通用凭据版本列表。
+        :type generic_secret_list: List[object] (optional)
+
+        :param generic_secret_list_version: 通用凭据版本。
+        :type generic_secret_list_version: str (optional)
+
+        :param generic_secret_list_status: `Current`（当前）、`Previous`（上一版本）或 `-`（其他）。
+        :type generic_secret_list_status: str (optional)
+
+        :param generic_secret_list_create_time: 该版本的创建时间。
+        :type generic_secret_list_create_time: str (optional)
 
         :param bcc_secret_list: BCC 凭据列表。
         :type bcc_secret_list: List[str] (optional)
@@ -98,6 +110,9 @@ class GetSecretInfoResponse(BceResponse):
         self.rds_instance_id = rds_instance_id
         self.account_mode = account_mode
         self.generic_secret_list = generic_secret_list
+        self.generic_secret_list_version = generic_secret_list_version
+        self.generic_secret_list_status = generic_secret_list_status
+        self.generic_secret_list_create_time = generic_secret_list_create_time
         self.bcc_secret_list = bcc_secret_list
         self.rds_secret_list = rds_secret_list
         self.rotate_enabled = rotate_enabled
@@ -145,6 +160,12 @@ class GetSecretInfoResponse(BceResponse):
             result['AccountMode'] = self.account_mode
         if self.generic_secret_list is not None:
             result['GenericSecretList'] = self.generic_secret_list
+        if self.generic_secret_list_version is not None:
+            result['GenericSecretList[].version'] = self.generic_secret_list_version
+        if self.generic_secret_list_status is not None:
+            result['GenericSecretList[].status'] = self.generic_secret_list_status
+        if self.generic_secret_list_create_time is not None:
+            result['GenericSecretList[].createTime'] = self.generic_secret_list_create_time
         if self.bcc_secret_list is not None:
             result['BccSecretList'] = self.bcc_secret_list
         if self.rds_secret_list is not None:
@@ -197,6 +218,12 @@ class GetSecretInfoResponse(BceResponse):
             self.account_mode = m.get('AccountMode')
         if m.get('GenericSecretList') is not None:
             self.generic_secret_list = m.get('GenericSecretList')
+        if m.get('GenericSecretList[].version') is not None:
+            self.generic_secret_list_version = m.get('GenericSecretList[].version')
+        if m.get('GenericSecretList[].status') is not None:
+            self.generic_secret_list_status = m.get('GenericSecretList[].status')
+        if m.get('GenericSecretList[].createTime') is not None:
+            self.generic_secret_list_create_time = m.get('GenericSecretList[].createTime')
         if m.get('BccSecretList') is not None:
             self.bcc_secret_list = m.get('BccSecretList')
         if m.get('RdsSecretList') is not None:

@@ -17,10 +17,19 @@ class ImportAsymmetricKeyRequest(AbstractModel):
         key_id,
         import_token,
         encrypted_key_encryption_key,
+        encrypted_rsa_key_public_key_der,
+        encrypted_rsa_key_encrypted_d,
+        encrypted_rsa_key_encrypted_p,
+        encrypted_rsa_key_encrypted_q,
+        encrypted_rsa_key_encrypted_dp,
+        encrypted_rsa_key_encrypted_dq,
+        encrypted_rsa_key_encrypted_qinv,
+        encrypted_sm2_key,
+        encrypted_sm2_key_public_key_der,
+        encrypted_sm2_key_encrypted_private_key,
         asymmetric_key_spec=None,
         asymmetric_key_usage=None,
         encrypted_rsa_key=None,
-        encrypted_sm2_key=None,
     ):
         """
         Initialize ImportAsymmetricKeyRequest request entity.
@@ -40,11 +49,38 @@ class ImportAsymmetricKeyRequest(AbstractModel):
         :param asymmetric_key_usage: 密钥用途；官网示例为 `ENCRYPT_DECRYPT`。
         :type asymmetric_key_usage: str (optional)
 
-        :param encrypted_rsa_key: RSA 密钥材料对象，含 publicKeyDer 和加密后的各分量。
-        :type encrypted_rsa_key: dict (optional)
+        :param encrypted_rsa_key: RSA 密钥材料对象。
+        :type encrypted_rsa_key: object (optional)
 
-        :param encrypted_sm2_key: SM2 密钥材料对象，含 publicKeyDer 和 encryptedPrivateKey。
-        :type encrypted_sm2_key: dict (optional)
+        :param encrypted_rsa_key_public_key_der: 公钥 DER 编码，Base64 编码。
+        :type encrypted_rsa_key_public_key_der: str (required)
+
+        :param encrypted_rsa_key_encrypted_d: RSA 私钥 D 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_d: str (required)
+
+        :param encrypted_rsa_key_encrypted_p: RSA 私钥 P 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_p: str (required)
+
+        :param encrypted_rsa_key_encrypted_q: RSA 私钥 Q 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_q: str (required)
+
+        :param encrypted_rsa_key_encrypted_dp: RSA 私钥 Dp 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_dp: str (required)
+
+        :param encrypted_rsa_key_encrypted_dq: RSA 私钥 Dq 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_dq: str (required)
+
+        :param encrypted_rsa_key_encrypted_qinv: RSA 私钥 Qinv 分量的信封密钥加密结果，Base64 编码。
+        :type encrypted_rsa_key_encrypted_qinv: str (required)
+
+        :param encrypted_sm2_key: SM2 密钥材料对象。
+        :type encrypted_sm2_key: object (required)
+
+        :param encrypted_sm2_key_public_key_der: 公钥 DER 编码，Base64 编码。
+        :type encrypted_sm2_key_public_key_der: str (required)
+
+        :param encrypted_sm2_key_encrypted_private_key: 私钥的信封密钥加密结果，Base64 编码。
+        :type encrypted_sm2_key_encrypted_private_key: str (required)
         """
         super().__init__()
         self.key_id = key_id
@@ -53,7 +89,16 @@ class ImportAsymmetricKeyRequest(AbstractModel):
         self.asymmetric_key_spec = asymmetric_key_spec
         self.asymmetric_key_usage = asymmetric_key_usage
         self.encrypted_rsa_key = encrypted_rsa_key
+        self.encrypted_rsa_key_public_key_der = encrypted_rsa_key_public_key_der
+        self.encrypted_rsa_key_encrypted_d = encrypted_rsa_key_encrypted_d
+        self.encrypted_rsa_key_encrypted_p = encrypted_rsa_key_encrypted_p
+        self.encrypted_rsa_key_encrypted_q = encrypted_rsa_key_encrypted_q
+        self.encrypted_rsa_key_encrypted_dp = encrypted_rsa_key_encrypted_dp
+        self.encrypted_rsa_key_encrypted_dq = encrypted_rsa_key_encrypted_dq
+        self.encrypted_rsa_key_encrypted_qinv = encrypted_rsa_key_encrypted_qinv
         self.encrypted_sm2_key = encrypted_sm2_key
+        self.encrypted_sm2_key_public_key_der = encrypted_sm2_key_public_key_der
+        self.encrypted_sm2_key_encrypted_private_key = encrypted_sm2_key_encrypted_private_key
 
     def to_dict(self):
         """
@@ -80,8 +125,26 @@ class ImportAsymmetricKeyRequest(AbstractModel):
             result['asymmetricKeyUsage'] = self.asymmetric_key_usage
         if self.encrypted_rsa_key is not None:
             result['encryptedRsaKey'] = self.encrypted_rsa_key
+        if self.encrypted_rsa_key_public_key_der is not None:
+            result['encryptedRsaKey.publicKeyDer'] = self.encrypted_rsa_key_public_key_der
+        if self.encrypted_rsa_key_encrypted_d is not None:
+            result['encryptedRsaKey.encryptedD'] = self.encrypted_rsa_key_encrypted_d
+        if self.encrypted_rsa_key_encrypted_p is not None:
+            result['encryptedRsaKey.encryptedP'] = self.encrypted_rsa_key_encrypted_p
+        if self.encrypted_rsa_key_encrypted_q is not None:
+            result['encryptedRsaKey.encryptedQ'] = self.encrypted_rsa_key_encrypted_q
+        if self.encrypted_rsa_key_encrypted_dp is not None:
+            result['encryptedRsaKey.encryptedDp'] = self.encrypted_rsa_key_encrypted_dp
+        if self.encrypted_rsa_key_encrypted_dq is not None:
+            result['encryptedRsaKey.encryptedDq'] = self.encrypted_rsa_key_encrypted_dq
+        if self.encrypted_rsa_key_encrypted_qinv is not None:
+            result['encryptedRsaKey.encryptedQinv'] = self.encrypted_rsa_key_encrypted_qinv
         if self.encrypted_sm2_key is not None:
             result['encryptedSm2Key'] = self.encrypted_sm2_key
+        if self.encrypted_sm2_key_public_key_der is not None:
+            result['encryptedSm2Key.publicKeyDer'] = self.encrypted_sm2_key_public_key_der
+        if self.encrypted_sm2_key_encrypted_private_key is not None:
+            result['encryptedSm2Key.encryptedPrivateKey'] = self.encrypted_sm2_key_encrypted_private_key
         return result
 
     def from_dict(self, m):
@@ -112,6 +175,24 @@ class ImportAsymmetricKeyRequest(AbstractModel):
             self.asymmetric_key_usage = m.get('asymmetricKeyUsage')
         if m.get('encryptedRsaKey') is not None:
             self.encrypted_rsa_key = m.get('encryptedRsaKey')
+        if m.get('encryptedRsaKey.publicKeyDer') is not None:
+            self.encrypted_rsa_key_public_key_der = m.get('encryptedRsaKey.publicKeyDer')
+        if m.get('encryptedRsaKey.encryptedD') is not None:
+            self.encrypted_rsa_key_encrypted_d = m.get('encryptedRsaKey.encryptedD')
+        if m.get('encryptedRsaKey.encryptedP') is not None:
+            self.encrypted_rsa_key_encrypted_p = m.get('encryptedRsaKey.encryptedP')
+        if m.get('encryptedRsaKey.encryptedQ') is not None:
+            self.encrypted_rsa_key_encrypted_q = m.get('encryptedRsaKey.encryptedQ')
+        if m.get('encryptedRsaKey.encryptedDp') is not None:
+            self.encrypted_rsa_key_encrypted_dp = m.get('encryptedRsaKey.encryptedDp')
+        if m.get('encryptedRsaKey.encryptedDq') is not None:
+            self.encrypted_rsa_key_encrypted_dq = m.get('encryptedRsaKey.encryptedDq')
+        if m.get('encryptedRsaKey.encryptedQinv') is not None:
+            self.encrypted_rsa_key_encrypted_qinv = m.get('encryptedRsaKey.encryptedQinv')
         if m.get('encryptedSm2Key') is not None:
             self.encrypted_sm2_key = m.get('encryptedSm2Key')
+        if m.get('encryptedSm2Key.publicKeyDer') is not None:
+            self.encrypted_sm2_key_public_key_der = m.get('encryptedSm2Key.publicKeyDer')
+        if m.get('encryptedSm2Key.encryptedPrivateKey') is not None:
+            self.encrypted_sm2_key_encrypted_private_key = m.get('encryptedSm2Key.encryptedPrivateKey')
         return self

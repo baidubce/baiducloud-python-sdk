@@ -1,14 +1,12 @@
 """
-Client for KMS and secret management.
+Example for kms client.
 """
 
 import copy
-import json
+import logging
 
-from baiducloud_python_sdk_core import protocol, utils
+from baiducloud_python_sdk_core import utils, bce_base_client
 from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
-from baiducloud_python_sdk_core.bce_client_configuration import BceClientConfiguration
-from baiducloud_python_sdk_core.exception import BceServerError
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
@@ -29,24 +27,7 @@ from baiducloud_python_sdk_kms.models.schedule_key_deletion_response import Sche
 from baiducloud_python_sdk_kms.models.sign_response import SignResponse
 from baiducloud_python_sdk_kms.models.verify_response import VerifyResponse
 
-
-def _parse_kms_error(http_response, response):
-    """Some SSM errors only include the request ID in the headers (Core 0.0.6/0.0.7)."""
-    if http_response.status < 300:
-        return handler.parse_error(http_response, response)
-
-    body = http_response.read()
-    try:
-        data = json.loads(body.decode('utf-8')) if body else {}
-    except ValueError:
-        data = {}
-    fields = {k.lower(): v for k, v in data.items()} if isinstance(data, dict) else {}
-    raise BceServerError(
-        fields.get('message') or http_response.reason,
-        status_code=http_response.status,
-        code=fields.get('code'),
-        request_id=fields.get('requestid') or response.metadata.get('x-bce-request-id'),
-    )
+_logger = logging.getLogger(__name__)
 
 
 class KmsClient(BceBaseClient):
@@ -55,21 +36,15 @@ class KmsClient(BceBaseClient):
     """
 
     CONSTANT_SSM = b'ssm'
-    DEFAULT_ENDPOINT = b'https://bkm.bj.baidubce.com'
 
     def __init__(self, config=None):
         """
         Initialize the kms client.
 
         :param config: Client configuration
-        :type config: BceClientConfiguration
+        :type config: baidubce.BceClientConfiguration
         """
-        config = copy.copy(config) if config is not None else BceClientConfiguration()
-        if config.endpoint is None:
-            config.endpoint = self.DEFAULT_ENDPOINT
-        if config.protocol is None:
-            config.protocol = protocol.HTTP if config.endpoint.startswith(b'http://') else protocol.HTTPS
-        super().__init__(config)
+        bce_base_client.BceBaseClient.__init__(self, config)
 
     def calculate_digest(self, request, config=None):
         """
@@ -87,6 +62,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'CalculateDigest'
         merged_config = self._create_request_with_host(request, config)
@@ -115,6 +91,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'CancelKeyDeletion'
         merged_config = self._create_request_with_host(request, config)
@@ -138,6 +115,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'CreateKey'
         merged_config = self._create_request_with_host(request, config)
@@ -166,6 +144,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', KmsClient.CONSTANT_SSM)
+        headers = None
         params = {}
         params['action'] = 'CreateSecret'
         merged_config = self._create_request_with_host(request, config)
@@ -194,6 +173,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'Decrypt'
         merged_config = self._create_request_with_host(request, config)
@@ -222,6 +202,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'DescribeKey'
         merged_config = self._create_request_with_host(request, config)
@@ -250,6 +231,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'DisableKey'
         merged_config = self._create_request_with_host(request, config)
@@ -273,6 +255,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'EnableKey'
         merged_config = self._create_request_with_host(request, config)
@@ -296,6 +279,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'EnableRotation'
         merged_config = self._create_request_with_host(request, config)
@@ -324,6 +308,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'Encrypt'
         merged_config = self._create_request_with_host(request, config)
@@ -352,6 +337,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'GenerateDataKey'
         merged_config = self._create_request_with_host(request, config)
@@ -380,6 +366,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'GetParametersForImport'
         merged_config = self._create_request_with_host(request, config)
@@ -408,6 +395,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', KmsClient.CONSTANT_SSM)
+        headers = None
         params = {}
         params['action'] = 'GetSecretInfo'
         merged_config = self._create_request_with_host(request, config)
@@ -436,6 +424,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', KmsClient.CONSTANT_SSM)
+        headers = None
         params = {}
         params['action'] = 'GetSecretValue'
         merged_config = self._create_request_with_host(request, config)
@@ -464,6 +453,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'ImportAsymmetricKey'
         merged_config = self._create_request_with_host(request, config)
@@ -487,6 +477,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'ImportKey'
         merged_config = self._create_request_with_host(request, config)
@@ -510,6 +501,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', KmsClient.CONSTANT_SSM)
+        headers = None
         params = {}
         params['action'] = 'ListSecrets'
         merged_config = self._create_request_with_host(request, config)
@@ -538,6 +530,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', KmsClient.CONSTANT_SSM)
+        headers = None
         params = {}
         params['action'] = 'PutSecretValue'
         merged_config = self._create_request_with_host(request, config)
@@ -566,6 +559,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'ScheduleKeyDeletion'
         merged_config = self._create_request_with_host(request, config)
@@ -594,6 +588,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'Sign'
         merged_config = self._create_request_with_host(request, config)
@@ -622,6 +617,7 @@ class KmsClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = b'/'
+        headers = None
         params = {}
         params['action'] = 'Verify'
         merged_config = self._create_request_with_host(request, config)
@@ -682,5 +678,5 @@ class KmsClient(BceBaseClient):
             headers = {b'Accept': b'*/*', b'Content-Type': b'application/json;charset=utf-8'}
         sign_fn, params = self._choose_signer(config, params)
         return bce_http_client.send_request(
-            config, sign_fn, [_parse_kms_error, body_parser], http_method, path, body, headers, params, model=model
+            config, sign_fn, [handler.parse_error, body_parser], http_method, path, body, headers, params, model=model
         )

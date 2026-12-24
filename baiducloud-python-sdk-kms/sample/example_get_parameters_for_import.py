@@ -10,7 +10,7 @@ from baiducloud_python_sdk_kms import models as kms_models
 
 if __name__ == '__main__':
     try:
-        endpoint = KmsClient.DEFAULT_ENDPOINT
+        endpoint = ""
 
         # ==== AK/SK 鉴权 ====
         access_key_id = "Your Ak"
@@ -21,12 +21,12 @@ if __name__ == '__main__':
 
         client = KmsClient(bce_client_config)
         request = kms_models.GetParametersForImportRequest(
-            key_id="Your Key ID",
-            wrapping_algorithm="RSAES_PKCS1_V1_5",
-            wrapping_key_spec="RSA_2048",
-            public_key_encoding="BASE64",
+            key_id="", wrapping_algorithm="", wrapping_key_spec="", public_key_encoding=""
         )
         res = client.get_parameters_for_import(request)
-        print("Import parameters valid until", res.token_valid_till)
+        print(res.to_json_string())
     except exception.BceHttpClientError as e:
-        print("KMS request failed", e.status_code, e.code, e.request_id)
+        # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
+        print(e.last_error)
+        print(e.request_id)
+        print(e.code)
