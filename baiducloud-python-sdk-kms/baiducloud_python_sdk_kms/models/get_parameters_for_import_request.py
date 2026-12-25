@@ -25,7 +25,7 @@ class GetParametersForImportRequest(AbstractModel):
         :param wrapping_key_spec: 包装公钥规格；官网示例为 `RSA_2048`。
         :type wrapping_key_spec: str (required)
 
-        :param public_key_encoding: 公钥编码：`RAW_HEX`（官网默认）、`BASE64` 或 `PEM`。CLI schema 不设置默认值。
+        :param public_key_encoding: 公钥编码：`RAW_HEX`（官网默认）、`BASE64` 或 `PEM`。
         :type public_key_encoding: str (optional)
         """
         super().__init__()

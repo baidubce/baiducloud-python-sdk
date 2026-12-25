@@ -19,7 +19,7 @@ class ScheduleKeyDeletionRequest(AbstractModel):
         :param key_id: CMK ID。
         :type key_id: str (required)
 
-        :param pending_window_in_days: 等待窗口，7–30 天。官网提到默认 30 天，但官网参数表和 CLI schema 均标为必填，CLI 不补默认值。
+        :param pending_window_in_days: 等待窗口，7–30 天。
         :type pending_window_in_days: int (required)
         """
         super().__init__()
