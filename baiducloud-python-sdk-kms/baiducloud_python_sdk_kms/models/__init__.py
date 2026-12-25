@@ -20,6 +20,8 @@ from .enable_rotation_request import EnableRotationRequest
 from .enable_rotation_response import EnableRotationResponse
 from .encrypt_request import EncryptRequest
 from .encrypt_response import EncryptResponse
+from .encrypted_rsa_key import EncryptedRsaKey
+from .encrypted_sm2_key import EncryptedSm2Key
 from .generate_data_key_request import GenerateDataKeyRequest
 from .generate_data_key_response import GenerateDataKeyResponse
 from .get_parameters_for_import_request import GetParametersForImportRequest
@@ -38,6 +40,7 @@ from .put_secret_value_response import PutSecretValueResponse
 from .schedule_key_deletion_request import ScheduleKeyDeletionRequest
 from .schedule_key_deletion_response import ScheduleKeyDeletionResponse
 from .secret_bcc_model import SecretBccModel
+from .secret_filter import SecretFilter
 from .secret_rds_model import SecretRdsModel
 from .sign_request import SignRequest
 from .sign_response import SignResponse

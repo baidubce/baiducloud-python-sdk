@@ -12,7 +12,7 @@ class VerifyRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, key_id, algorithm, signature, message, key_version=None, message_type=None):
+    def __init__(self, key_id, algorithm, signature, message, key_version, message_type=None):
         """
         Initialize VerifyRequest request entity.
 
@@ -22,14 +22,14 @@ class VerifyRequest(AbstractModel):
         :param algorithm: 验签算法；官网列出 `RSA_PKCS1_SHA_256`、`SM2DSA` 等。
         :type algorithm: str (required)
 
-        :param signature: signature parameter
+        :param signature: Base64 编码签名值。
         :type signature: str (required)
 
         :param message: Base64 编码的消息原文或摘要；长度规则同 `Sign`。
         :type message: str (required)
 
-        :param key_version: 密钥版本；不传则使用当前版本。
-        :type key_version: str (optional)
+        :param key_version: 密钥版本，取 Sign 返回的 `keyVersion`。
+        :type key_version: str (required)
 
         :param message_type: `RAW` 或 `DIGEST`；不传默认为 `RAW`。
         :type message_type: str (optional)

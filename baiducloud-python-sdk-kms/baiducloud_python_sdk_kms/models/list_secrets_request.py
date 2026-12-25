@@ -3,6 +3,7 @@ Request entity for ListSecretsRequest information.
 """
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
+from baiducloud_python_sdk_kms.models.secret_filter import SecretFilter
 
 
 class ListSecretsRequest(AbstractModel):
@@ -12,31 +13,23 @@ class ListSecretsRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, page_no=None, page_size=None, filters=None, filters_keyword_type=None, filters_keyword=None):
+    def __init__(self, page_no, page_size, filters=None):
         """
         Initialize ListSecretsRequest request entity.
 
-        :param page_no: 页码，大于 0，CLI 默认 1。
-        :type page_no: int (optional)
+        :param page_no: 页码，大于 0。
+        :type page_no: int (required)
 
-        :param page_size: 每页条数，1–100，CLI 默认 10。
-        :type page_size: int (optional)
+        :param page_size: 每页条数，1–100。
+        :type page_size: int (required)
 
         :param filters: 过滤条件列表。
-        :type filters: List[object] (optional)
-
-        :param filters_keyword_type: `SecretType`、`SecretId`、`SecretName` 或 `SecretStatus`。
-        :type filters_keyword_type: str (optional)
-
-        :param filters_keyword: filters_keyword parameter
-        :type filters_keyword: List[str] (optional)
+        :type filters: List[SecretFilter] (optional)
         """
         super().__init__()
         self.page_no = page_no
         self.page_size = page_size
         self.filters = filters
-        self.filters_keyword_type = filters_keyword_type
-        self.filters_keyword = filters_keyword
 
     def to_dict(self):
         """
@@ -56,11 +49,7 @@ class ListSecretsRequest(AbstractModel):
         if self.page_size is not None:
             result['pageSize'] = self.page_size
         if self.filters is not None:
-            result['filters'] = self.filters
-        if self.filters_keyword_type is not None:
-            result['filters[].keywordType'] = self.filters_keyword_type
-        if self.filters_keyword is not None:
-            result['filters[].keyword'] = self.filters_keyword
+            result['filters'] = [i.to_dict() for i in self.filters]
         return result
 
     def from_dict(self, m):
@@ -84,9 +73,5 @@ class ListSecretsRequest(AbstractModel):
         if m.get('pageSize') is not None:
             self.page_size = m.get('pageSize')
         if m.get('filters') is not None:
-            self.filters = m.get('filters')
-        if m.get('filters[].keywordType') is not None:
-            self.filters_keyword_type = m.get('filters[].keywordType')
-        if m.get('filters[].keyword') is not None:
-            self.filters_keyword = m.get('filters[].keyword')
+            self.filters = [SecretFilter().from_dict(i) for i in m.get('filters')]
         return self

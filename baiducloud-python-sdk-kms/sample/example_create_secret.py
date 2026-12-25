@@ -22,12 +22,8 @@ if __name__ == '__main__':
         client = KmsClient(bce_client_config)
         request = kms_models.CreateSecretRequest(
             secrete_name="",
-            secret_type="",
             secret_data="",
-            accounts=[],
-            accounts_account="",
-            accounts_password="",
-            user_name="",
+            secret_type="",
             kms_key_id="",
             rds_instance_id="",
             bcc_instance_id="",
@@ -35,6 +31,8 @@ if __name__ == '__main__':
             rotate_enable=False,
             rotate_interval=0,
             secret_version="",
+            accounts=[],
+            user_name="",
             password="",
             private_key="",
             public_key="",

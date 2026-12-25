@@ -20,23 +20,24 @@ if __name__ == '__main__':
         )
 
         client = KmsClient(bce_client_config)
+        encrypted_rsa_key = kms_models.EncryptedRsaKey(
+            public_key_der="",
+            encrypted_d="",
+            encrypted_p="",
+            encrypted_q="",
+            encrypted_dp="",
+            encrypted_dq="",
+            encrypted_qinv="",
+        )
+        encrypted_sm2_key = kms_models.EncryptedSm2Key(public_key_der="", encrypted_private_key="")
         request = kms_models.ImportAsymmetricKeyRequest(
             key_id="",
             import_token="",
             encrypted_key_encryption_key="",
-            encrypted_rsa_key_public_key_der="",
-            encrypted_rsa_key_encrypted_d="",
-            encrypted_rsa_key_encrypted_p="",
-            encrypted_rsa_key_encrypted_q="",
-            encrypted_rsa_key_encrypted_dp="",
-            encrypted_rsa_key_encrypted_dq="",
-            encrypted_rsa_key_encrypted_qinv="",
-            encrypted_sm2_key=None,
-            encrypted_sm2_key_public_key_der="",
-            encrypted_sm2_key_encrypted_private_key="",
             asymmetric_key_spec="",
             asymmetric_key_usage="",
-            encrypted_rsa_key=None,
+            encrypted_rsa_key=encrypted_rsa_key,
+            encrypted_sm2_key=encrypted_sm2_key,
         )
         res = client.import_asymmetric_key(request)
         print(res.to_json_string())

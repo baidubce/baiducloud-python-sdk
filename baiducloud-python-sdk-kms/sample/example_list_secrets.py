@@ -20,9 +20,7 @@ if __name__ == '__main__':
         )
 
         client = KmsClient(bce_client_config)
-        request = kms_models.ListSecretsRequest(
-            page_no=0, page_size=0, filters=[], filters_keyword_type="", filters_keyword=[]
-        )
+        request = kms_models.ListSecretsRequest(page_no=0, page_size=0, filters=[])
         res = client.list_secrets(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

@@ -21,7 +21,7 @@ if __name__ == '__main__':
 
         client = KmsClient(bce_client_config)
         request = kms_models.CreateKeyRequest(
-            key_spec="", protected_by="", origin="", description="", key_usage="", rotate_cycle=0
+            key_spec="", protected_by="", origin="", key_usage="", description="", rotate_cycle=0
         )
         res = client.create_key(request)
         print(res.to_json_string())

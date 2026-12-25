@@ -22,7 +22,7 @@ class GetSecretValueRequest(AbstractModel):
         :param secret_version: 凭据版本；未指定版本时官网说明默认取最新版本。
         :type secret_version: str (optional)
 
-        :param secret_stage: 通用凭据的版本阶段；官网列出 `current`、`previous`。
+        :param secret_stage: `Current` 或 `Previous`（首字母大写）。
         :type secret_stage: str (optional)
         """
         super().__init__()

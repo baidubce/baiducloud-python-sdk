@@ -12,7 +12,7 @@ class CreateKeyRequest(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, key_spec, protected_by, origin, description=None, key_usage=None, rotate_cycle=None):
+    def __init__(self, key_spec, protected_by, origin, key_usage, description=None, rotate_cycle=None):
         """
         Initialize CreateKeyRequest request entity.
 
@@ -28,8 +28,8 @@ class CreateKeyRequest(AbstractModel):
         :param description: 密钥描述。
         :type description: str (optional)
 
-        :param key_usage: 密钥用途，CLI 默认发送 `ENCRYPT_DECRYPT`。
-        :type key_usage: str (optional)
+        :param key_usage: 密钥用途，取值 `ENCRYPT_DECRYPT`。
+        :type key_usage: str (required)
 
         :param rotate_cycle: 轮转周期，7–365 天。
         :type rotate_cycle: int (optional)
