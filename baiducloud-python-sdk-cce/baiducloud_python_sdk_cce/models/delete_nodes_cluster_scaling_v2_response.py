@@ -1,5 +1,5 @@
 """
-Request entity for DeleteNodesClusterScalingV2Response information.
+Response model for DeleteNodesClusterScalingV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

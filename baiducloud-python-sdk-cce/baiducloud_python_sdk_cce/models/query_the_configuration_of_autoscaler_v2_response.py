@@ -1,5 +1,5 @@
 """
-Request entity for QueryTheConfigurationOfAutoscalerV2Response information.
+Response model for QueryTheConfigurationOfAutoscalerV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

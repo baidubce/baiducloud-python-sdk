@@ -1,5 +1,5 @@
 """
-Request entity for CreateNodeGroupV2Response information.
+Response model for CreateNodeGroupV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

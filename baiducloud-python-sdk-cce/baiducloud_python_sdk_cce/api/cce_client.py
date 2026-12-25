@@ -10,7 +10,9 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
-from baiducloud_python_sdk_core.util import request_body_utils
+from baiducloud_python_sdk_cce.models.check_auxiliary_ipcidr_response import CheckAuxiliaryIPCIDRResponse
+from baiducloud_python_sdk_cce.models.check_cluster_ipcidr_response import CheckClusterIPCIDRResponse
+from baiducloud_python_sdk_cce.models.check_container_network_cidr_response import CheckContainerNetworkCIDRResponse
 from baiducloud_python_sdk_cce.models.create_a_shrinking_node_group_task_v2_response import (
     CreateAShrinkingNodeGroupTaskV2Response,
 )
@@ -44,6 +46,8 @@ from baiducloud_python_sdk_cce.models.move_into_an_existing_node_v2_response imp
 from baiducloud_python_sdk_cce.models.query_the_configuration_of_autoscaler_v2_response import (
     QueryTheConfigurationOfAutoscalerV2Response,
 )
+from baiducloud_python_sdk_cce.models.recommend_cluster_ipcidr_response import RecommendClusterIPCIDRResponse
+from baiducloud_python_sdk_cce.models.recommend_container_cidr_response import RecommendContainerCIDRResponse
 from baiducloud_python_sdk_cce.models.retrieve_the_node_group_node_list_v2_response import (
     RetrieveTheNodeGroupNodeListV2Response,
 )
@@ -65,10 +69,6 @@ class CceClient(BceBaseClient):
 
     CONSTANT_V2 = b'v2'
 
-    CONSTANT_EVENT = b'event'
-
-    CONSTANT_INSTANCE = b'instance'
-
     CONSTANT_CLUSTER = b'cluster'
 
     CONSTANT_INSTANCEGROUPS = b'instancegroups'
@@ -85,15 +85,19 @@ class CceClient(BceBaseClient):
 
     CONSTANT_AUTOSCALER = b'autoscaler'
 
-    CONSTANT_TASK = b'task'
+    CONSTANT_NET = b'net'
 
-    CONSTANT_SCALEUP = b'scaleup'
+    CONSTANT_RECOMMEND_CLUSTERIP_CIDR = b'recommend_clusterip_cidr'
+
+    CONSTANT_RECOMMEND_CONTAINER_CIDR = b'recommend_container_cidr'
 
     CONSTANT_REPLICAS = b'replicas'
 
+    CONSTANT_TASKS = b'tasks'
+
     CONSTANT_INSTANCES = b'instances'
 
-    CONSTANT_TASKS = b'tasks'
+    CONSTANT_CHECK_CLUSTERIP_CIDR = b'check_clusterip_cidr'
 
     CONSTANT_SYNC = b'sync'
 
@@ -107,6 +111,18 @@ class CceClient(BceBaseClient):
 
     CONSTANT_MACHINE_SPECS = b'machine-specs'
 
+    CONSTANT_INSTANCE = b'instance'
+
+    CONSTANT_EVENT = b'event'
+
+    CONSTANT_CHECK_AUXILIARYIP_CIDR = b'check_auxiliaryip_cidr'
+
+    CONSTANT_TASK = b'task'
+
+    CONSTANT_SCALEUP = b'scaleup'
+
+    CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = b'check_container_network_cidr'
+
     CONSTANT_SCALEDOWN = b'scaledown'
 
     def __init__(self, config=None):
@@ -117,6 +133,90 @@ class CceClient(BceBaseClient):
         :type config: baidubce.BceClientConfiguration
         """
         bce_base_client.BceBaseClient.__init__(self, config)
+
+    def check_auxiliary_ipcidr(self, request, config=None):
+        """
+        check_auxiliary_ipcidr
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CheckAuxiliaryIPCIDRResponse data
+        :rtype: CheckAuxiliaryIPCIDRResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_NET, CceClient.CONSTANT_CHECK_AUXILIARYIP_CIDR
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CheckAuxiliaryIPCIDRResponse,
+        )
+
+    def check_cluster_ipcidr(self, request, config=None):
+        """
+        check_cluster_ipcidr
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CheckClusterIPCIDRResponse data
+        :rtype: CheckClusterIPCIDRResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_NET, CceClient.CONSTANT_CHECK_CLUSTERIP_CIDR
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CheckClusterIPCIDRResponse,
+        )
+
+    def check_container_network_cidr(self, request, config=None):
+        """
+        check_container_network_cidr
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CheckContainerNetworkCIDRResponse data
+        :rtype: CheckContainerNetworkCIDRResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_NET, CceClient.CONSTANT_CHECK_CONTAINER_NETWORK_CIDR
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CheckContainerNetworkCIDRResponse,
+        )
 
     def create_a_shrinking_node_group_task_v2(self, request, config=None):
         """
@@ -673,6 +773,62 @@ class CceClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET, path=path, config=merged_config, model=QueryTheConfigurationOfAutoscalerV2Response
+        )
+
+    def recommend_cluster_ipcidr(self, request, config=None):
+        """
+        recommend_cluster_ipcidr
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing RecommendClusterIPCIDRResponse data
+        :rtype: RecommendClusterIPCIDRResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_NET, CceClient.CONSTANT_RECOMMEND_CLUSTERIP_CIDR
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=RecommendClusterIPCIDRResponse,
+        )
+
+    def recommend_container_cidr(self, request, config=None):
+        """
+        recommend_container_cidr
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing RecommendContainerCIDRResponse data
+        :rtype: RecommendContainerCIDRResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_NET, CceClient.CONSTANT_RECOMMEND_CONTAINER_CIDR
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=RecommendContainerCIDRResponse,
         )
 
     def retrieve_the_node_group_node_list_v2(self, request, config=None):

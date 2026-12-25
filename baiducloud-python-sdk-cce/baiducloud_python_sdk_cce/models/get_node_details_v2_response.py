@@ -1,5 +1,5 @@
 """
-Request entity for GetNodeDetailsV2Response information.
+Response model for GetNodeDetailsV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

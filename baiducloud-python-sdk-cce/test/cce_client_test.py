@@ -28,6 +28,15 @@ class CceClientTest(unittest.TestCase):
         """
         self.the_client = None
 
+    def test_check_auxiliary_ipcidr(self):
+        self.client.check_auxiliary_ipcidr(cce_models.CheckAuxiliaryIPCIDRRequest())
+
+    def test_check_cluster_ipcidr(self):
+        self.client.check_cluster_ipcidr(cce_models.CheckClusterIPCIDRRequest())
+
+    def test_check_container_network_cidr(self):
+        self.client.check_container_network_cidr(cce_models.CheckContainerNetworkCIDRRequest())
+
     def test_create_a_shrinking_node_group_task_v2(self):
         self.client.create_a_shrinking_node_group_task_v2(cce_models.CreateAShrinkingNodeGroupTaskV2Request())
 
@@ -83,6 +92,12 @@ class CceClientTest(unittest.TestCase):
     def test_query_the_configuration_of_autoscaler_v2(self):
         self.client.query_the_configuration_of_autoscaler_v2(cce_models.QueryTheConfigurationOfAutoscalerV2Request())
 
+    def test_recommend_cluster_ipcidr(self):
+        self.client.recommend_cluster_ipcidr(cce_models.RecommendClusterIPCIDRRequest())
+
+    def test_recommend_container_cidr(self):
+        self.client.recommend_container_cidr(cce_models.RecommendContainerCIDRRequest())
+
     def test_retrieve_the_node_group_node_list_v2(self):
         self.client.retrieve_the_node_group_node_list_v2(cce_models.RetrieveTheNodeGroupNodeListV2Request())
 
@@ -104,6 +119,9 @@ class CceClientTest(unittest.TestCase):
 
 if __name__ == '__main__':
     suite = unittest.TestSuite()
+    suite.addTest(CceClientTest("test_check_auxiliary_ipcidr"))
+    suite.addTest(CceClientTest("test_check_cluster_ipcidr"))
+    suite.addTest(CceClientTest("test_check_container_network_cidr"))
     suite.addTest(CceClientTest("test_create_a_shrinking_node_group_task_v2"))
     suite.addTest(CceClientTest("test_create_an_autoscaler_v2"))
     suite.addTest(CceClientTest("test_create_expansion_node_group_task_v2"))
@@ -121,6 +139,8 @@ if __name__ == '__main__':
     suite.addTest(CceClientTest("test_modify_the_number_of_node_replicas_in_a_node_group_v2"))
     suite.addTest(CceClientTest("test_move_into_an_existing_node_v2"))
     suite.addTest(CceClientTest("test_query_the_configuration_of_autoscaler_v2"))
+    suite.addTest(CceClientTest("test_recommend_cluster_ipcidr"))
+    suite.addTest(CceClientTest("test_recommend_container_cidr"))
     suite.addTest(CceClientTest("test_retrieve_the_node_group_node_list_v2"))
     suite.addTest(CceClientTest("test_steps_to_obtain_node_events_v2"))
     suite.addTest(CceClientTest("test_synchronize_node_metadata_v2"))

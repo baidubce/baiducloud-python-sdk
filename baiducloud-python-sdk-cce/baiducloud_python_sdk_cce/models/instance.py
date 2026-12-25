@@ -14,16 +14,16 @@ class Instance(AbstractModel):
         """
         Initialize Instance instance.
 
-        :param spec:
+        :param spec: 节点规格配置
         :type spec: object (optional)
 
-        :param status:
+        :param status: 节点状态信息
         :type status: object (optional)
 
-        :param created_at:
+        :param created_at: 创建时间
         :type created_at: str (optional)
 
-        :param updated_at:
+        :param updated_at: 更新时间
         :type updated_at: str (optional)
         """
         super().__init__()

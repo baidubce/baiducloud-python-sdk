@@ -1,5 +1,5 @@
 """
-Request entity for SynchronizeNodeMetadataV2Response information.
+Response model for SynchronizeNodeMetadataV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for StepsToObtainNodeEventsV2Response information.
+Response model for StepsToObtainNodeEventsV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

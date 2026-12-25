@@ -1,5 +1,5 @@
 """
-Request entity for MoveIntoAnExistingNodeV2Response information.
+Response model for MoveIntoAnExistingNodeV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
