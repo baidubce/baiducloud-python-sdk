@@ -1,5 +1,5 @@
 """
-Request entity for ListProtectInstancesResponse information.
+Response model for ListProtectInstancesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

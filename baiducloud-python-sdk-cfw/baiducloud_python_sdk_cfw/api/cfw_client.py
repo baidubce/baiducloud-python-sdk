@@ -10,7 +10,6 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
-from baiducloud_python_sdk_core.util import request_body_utils
 from baiducloud_python_sdk_cfw.models.create_cfw_response import CreateCfwResponse
 from baiducloud_python_sdk_cfw.models.create_stateless_cfw_response import CreateStatelessCfwResponse
 from baiducloud_python_sdk_cfw.models.get_cfw_response import GetCfwResponse
@@ -354,8 +353,8 @@ class CfwClient(BceBaseClient):
         path = utils.append_uri(CfwClient.VERSION_V1, CfwClient.CONSTANT_CFW, CfwClient.CONSTANT_STATELESS)
         headers = None
         params = {}
-        params['marker'] = 'cfw-egx34bzjj43k'
-        params['maxKeys'] = '1'
+        if request.marker is not None:
+            params['marker'] = request.marker
         if request.max_keys is not None:
             params['maxKeys'] = request.max_keys
         merged_config = self._create_request_with_host(request, config)

@@ -1,5 +1,5 @@
 """
-Request entity for GetStatelessCfwResponse information.
+Response model for GetStatelessCfwResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

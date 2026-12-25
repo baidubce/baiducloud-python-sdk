@@ -20,7 +20,7 @@ if __name__ == '__main__':
         )
 
         client = CfwClient(bce_client_config)
-        request = cfw_models.ListStatelessCfwRequest(max_keys=0)
+        request = cfw_models.ListStatelessCfwRequest(marker="", max_keys=0)
         res = client.list_stateless_cfw(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

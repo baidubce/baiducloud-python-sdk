@@ -1,5 +1,5 @@
 """
-Request entity for CreateCfwResponse information.
+Response model for CreateCfwResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
