@@ -1,3 +1,6 @@
+2026-12-25 Version: 0.0.25
+- 涉及产品: BLB，SDK版本更新
+
 2026-12-24 Version: 0.0.24
 - 涉及产品: BLB，keepSessionCookieName字段类型由integer改为string
 

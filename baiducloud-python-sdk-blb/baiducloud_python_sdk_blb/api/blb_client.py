@@ -2273,7 +2273,6 @@ class BlbClient(BceBaseClient):
         path = utils.append_uri(BlbClient.VERSION_V1, BlbClient.CONSTANT_SERVICE)
         headers = None
         params = {}
-        params['maxKeys'] = '1'
         if request.marker is not None:
             params['marker'] = request.marker
         if request.max_keys is not None:
