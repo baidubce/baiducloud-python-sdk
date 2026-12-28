@@ -10,6 +10,7 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
+from baiducloud_python_sdk_cce.models.batch_create_diagnosis_tasks_response import BatchCreateDiagnosisTasksResponse
 from baiducloud_python_sdk_cce.models.check_auxiliary_ipcidr_response import CheckAuxiliaryIPCIDRResponse
 from baiducloud_python_sdk_cce.models.check_cluster_ipcidr_response import CheckClusterIPCIDRResponse
 from baiducloud_python_sdk_cce.models.check_container_network_cidr_response import CheckContainerNetworkCIDRResponse
@@ -17,17 +18,27 @@ from baiducloud_python_sdk_cce.models.create_a_shrinking_node_group_task_v2_resp
     CreateAShrinkingNodeGroupTaskV2Response,
 )
 from baiducloud_python_sdk_cce.models.create_an_autoscaler_v2_response import CreateAnAutoscalerV2Response
+from baiducloud_python_sdk_cce.models.create_diagnosis_task_response import CreateDiagnosisTaskResponse
 from baiducloud_python_sdk_cce.models.create_expansion_node_group_task_v2_response import (
     CreateExpansionNodeGroupTaskV2Response,
 )
+from baiducloud_python_sdk_cce.models.create_inspection_response import CreateInspectionResponse
 from baiducloud_python_sdk_cce.models.create_node_group_v2_response import CreateNodeGroupV2Response
 from baiducloud_python_sdk_cce.models.delete_node_group_v2_response import DeleteNodeGroupV2Response
 from baiducloud_python_sdk_cce.models.delete_nodes_cluster_scaling_v2_response import (
     DeleteNodesClusterScalingV2Response,
 )
+from baiducloud_python_sdk_cce.models.get_diagnosis_report_detail_response import GetDiagnosisReportDetailResponse
+from baiducloud_python_sdk_cce.models.get_inspection_subscription_config_response import (
+    GetInspectionSubscriptionConfigResponse,
+)
+from baiducloud_python_sdk_cce.models.get_latest_report_response import GetLatestReportResponse
 from baiducloud_python_sdk_cce.models.get_node_details_v2_response import GetNodeDetailsV2Response
 from baiducloud_python_sdk_cce.models.get_node_group_details_v2_response import GetNodeGroupDetailsV2Response
 from baiducloud_python_sdk_cce.models.get_package_list_v2_response import GetPackageListV2Response
+from baiducloud_python_sdk_cce.models.get_report_by_task_id_response import GetReportByTaskIDResponse
+from baiducloud_python_sdk_cce.models.get_report_config_response import GetReportConfigResponse
+from baiducloud_python_sdk_cce.models.get_report_list_response import GetReportListResponse
 from baiducloud_python_sdk_cce.models.get_task_list_v2_response import GetTaskListV2Response
 from baiducloud_python_sdk_cce.models.get_the_list_of_cluster_node_groups_v2_response import (
     GetTheListOfClusterNodeGroupsV2Response,
@@ -35,6 +46,7 @@ from baiducloud_python_sdk_cce.models.get_the_list_of_cluster_node_groups_v2_res
 from baiducloud_python_sdk_cce.models.get_the_list_of_cluster_nodes_v2_response import (
     GetTheListOfClusterNodesV2Response,
 )
+from baiducloud_python_sdk_cce.models.list_diagnosis_reports_response import ListDiagnosisReportsResponse
 from baiducloud_python_sdk_cce.models.modify_ig_auto_scaler_response import ModifyIGAutoScalerResponse
 from baiducloud_python_sdk_cce.models.modify_node_group_node_shrink_protection_status_v2_response import (
     ModifyNodeGroupNodeShrinkProtectionStatusV2Response,
@@ -73,6 +85,8 @@ class CceClient(BceBaseClient):
 
     CONSTANT_INSTANCEGROUPS = b'instancegroups'
 
+    CONSTANT_INSPECTION_IS_RUNNING = b'inspection_is_running'
+
     CONSTANT_CLUSTER_I_D = b'[clusterID]'
 
     CONSTANT_INSTANCEGROUP = b'instancegroup'
@@ -89,6 +103,12 @@ class CceClient(BceBaseClient):
 
     CONSTANT_RECOMMEND_CLUSTERIP_CIDR = b'recommend_clusterip_cidr'
 
+    CONSTANT_DIAGNOSIS = b'diagnosis'
+
+    CONSTANT_REPORT = b'report'
+
+    CONSTANT_INSPECTION = b'inspection'
+
     CONSTANT_RECOMMEND_CONTAINER_CIDR = b'recommend_container_cidr'
 
     CONSTANT_REPLICAS = b'replicas'
@@ -99,7 +119,11 @@ class CceClient(BceBaseClient):
 
     CONSTANT_CHECK_CLUSTERIP_CIDR = b'check_clusterip_cidr'
 
+    CONSTANT_INSPECTION_PLAN = b'inspection_plan'
+
     CONSTANT_SYNC = b'sync'
+
+    CONSTANT_DIAGNOSES = b'diagnoses'
 
     CONSTANT_API = b'api'
 
@@ -113,13 +137,21 @@ class CceClient(BceBaseClient):
 
     CONSTANT_INSTANCE = b'instance'
 
+    CONSTANT_INSPECTION_REPORTER_TYPE = b'inspection_reporter_type'
+
     CONSTANT_EVENT = b'event'
 
     CONSTANT_CHECK_AUXILIARYIP_CIDR = b'check_auxiliaryip_cidr'
 
+    CONSTANT_INSPECTION_ITEMS = b'inspection_items'
+
     CONSTANT_TASK = b'task'
 
     CONSTANT_SCALEUP = b'scaleup'
+
+    CONSTANT_INSPECTION_LATEST_REPORT = b'inspection_latest_report'
+
+    CONSTANT_INSPECTIONS = b'inspections'
 
     CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = b'check_container_network_cidr'
 
@@ -133,6 +165,34 @@ class CceClient(BceBaseClient):
         :type config: baidubce.BceClientConfiguration
         """
         bce_base_client.BceBaseClient.__init__(self, config)
+
+    def batch_create_diagnosis_tasks(self, request, config=None):
+        """
+        batch_create_diagnosis_tasks
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing BatchCreateDiagnosisTasksResponse data
+        :rtype: BatchCreateDiagnosisTasksResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_DIAGNOSES
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=BatchCreateDiagnosisTasksResponse,
+        )
 
     def check_auxiliary_ipcidr(self, request, config=None):
         """
@@ -274,6 +334,34 @@ class CceClient(BceBaseClient):
             http_methods.POST, path=path, config=merged_config, model=CreateAnAutoscalerV2Response
         )
 
+    def create_diagnosis_task(self, request, config=None):
+        """
+        create_diagnosis_task
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateDiagnosisTaskResponse data
+        :rtype: CreateDiagnosisTaskResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_DIAGNOSIS
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CreateDiagnosisTaskResponse,
+        )
+
     def create_expansion_node_group_task_v2(self, request, config=None):
         """
         create_expansion_node_group_task_v2
@@ -312,6 +400,28 @@ class CceClient(BceBaseClient):
             config=merged_config,
             model=CreateExpansionNodeGroupTaskV2Response,
         )
+
+    def create_inspection(self, request, config=None):
+        """
+        create_inspection
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateInspectionResponse data
+        :rtype: CreateInspectionResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_INSPECTION
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.POST, path=path, config=merged_config, model=CreateInspectionResponse)
 
     def create_node_group_v2(self, request, config=None):
         """
@@ -407,6 +517,116 @@ class CceClient(BceBaseClient):
             model=DeleteNodesClusterScalingV2Response,
         )
 
+    def get_diagnosis_report_detail(self, request, config=None):
+        """
+        get_diagnosis_report_detail
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetDiagnosisReportDetailResponse data
+        :rtype: GetDiagnosisReportDetailResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_DIAGNOSIS,
+            request.task_id,
+            CceClient.CONSTANT_REPORT,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, config=merged_config, model=GetDiagnosisReportDetailResponse
+        )
+
+    def get_inspection_items(self, request, config=None):
+        """
+        get_inspection_items
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_ITEMS,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config)
+
+    def get_inspection_subscription_config(self, request, config=None):
+        """
+        get_inspection_subscription_config
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetInspectionSubscriptionConfigResponse data
+        :rtype: GetInspectionSubscriptionConfigResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_PLAN,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, config=merged_config, model=GetInspectionSubscriptionConfigResponse
+        )
+
+    def get_latest_report(self, request, config=None):
+        """
+        get_latest_report
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetLatestReportResponse data
+        :rtype: GetLatestReportResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_LATEST_REPORT,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetLatestReportResponse)
+
     def get_node_details_v2(self, request, config=None):
         """
         get_node_details_v2
@@ -498,6 +718,97 @@ class CceClient(BceBaseClient):
             params=params,
             config=merged_config,
             model=GetPackageListV2Response,
+        )
+
+    def get_report_by_task_id(self, request, config=None):
+        """
+        get_report_by_task_id
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetReportByTaskIDResponse data
+        :rtype: GetReportByTaskIDResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION,
+            request.task_id,
+            CceClient.CONSTANT_REPORT,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetReportByTaskIDResponse)
+
+    def get_report_config(self, request, config=None):
+        """
+        get_report_config
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetReportConfigResponse data
+        :rtype: GetReportConfigResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_REPORTER_TYPE,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetReportConfigResponse)
+
+    def get_report_list(self, request, config=None):
+        """
+        get_report_list
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetReportListResponse data
+        :rtype: GetReportListResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_INSPECTIONS
+        )
+        headers = None
+        params = {}
+        if request.page_no is not None:
+            params['pageNo'] = request.page_no
+        if request.page_size is not None:
+            params['pageSize'] = request.page_size
+        if request.order is not None:
+            params['order'] = request.order
+        if request.order_by is not None:
+            params['orderBy'] = request.order_by
+        if request.inspection_type is not None:
+            params['inspectionType'] = request.inspection_type
+        if request.inspection_status is not None:
+            params['inspectionStatus'] = request.inspection_status
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=GetReportListResponse
         )
 
     def get_task_list_v2(self, request, config=None):
@@ -617,6 +928,69 @@ class CceClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.GET, path=path, params=params, config=merged_config, model=GetTheListOfClusterNodesV2Response
+        )
+
+    def has_inspecting_task(self, request, config=None):
+        """
+        has_inspecting_task
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_IS_RUNNING,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config)
+
+    def list_diagnosis_reports(self, request, config=None):
+        """
+        list_diagnosis_reports
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing ListDiagnosisReportsResponse data
+        :rtype: ListDiagnosisReportsResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_DIAGNOSES
+        )
+        headers = None
+        params = {}
+        if request.type is not None:
+            params['type'] = request.type
+        if request.page_no is not None:
+            params['pageNo'] = request.page_no
+        if request.page_size is not None:
+            params['pageSize'] = request.page_size
+        if request.order is not None:
+            params['order'] = request.order
+        if request.order_by is not None:
+            params['orderBy'] = request.order_by
+        if request.result_filter is not None:
+            params['resultFilter'] = request.result_filter
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=ListDiagnosisReportsResponse
         )
 
     def modify_ig_auto_scaler(self, request, config=None):
@@ -948,6 +1322,58 @@ class CceClient(BceBaseClient):
             config=merged_config,
             model=UpdateAutoscalerConfigurationV2Response,
         )
+
+    def update_inspection_items(self, request, config=None):
+        """
+        update_inspection_items
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_ITEMS,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.PUT, path=path, config=merged_config)
+
+    def update_inspection_subscription_config(self, request, config=None):
+        """
+        update_inspection_subscription_config
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response
+        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_INSPECTION_PLAN,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.PUT, path=path, body=request.to_json_string(), config=merged_config)
 
     def update_node_attributes_v2(self, request, config=None):
         """
