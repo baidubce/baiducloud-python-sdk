@@ -1,5 +1,5 @@
 """
-Request entity for SlowLogListResponse information.
+Response model for SlowLogListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

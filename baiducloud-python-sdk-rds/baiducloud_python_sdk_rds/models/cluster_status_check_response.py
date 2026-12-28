@@ -1,5 +1,5 @@
 """
-Request entity for ClusterStatusCheckResponse information.
+Response model for ClusterStatusCheckResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

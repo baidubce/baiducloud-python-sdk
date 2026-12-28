@@ -1,5 +1,5 @@
 """
-Request entity for TransformationExampleResponse information.
+Response model for TransformationExampleResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

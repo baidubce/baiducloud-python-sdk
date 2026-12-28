@@ -1,5 +1,5 @@
 """
-Request entity for ListAssociatedReadOnlyGroupsResponse information.
+Response model for ListAssociatedReadOnlyGroupsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

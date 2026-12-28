@@ -1,5 +1,5 @@
 """
-Request entity for GetOrderStatusResponse information.
+Response model for GetOrderStatusResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

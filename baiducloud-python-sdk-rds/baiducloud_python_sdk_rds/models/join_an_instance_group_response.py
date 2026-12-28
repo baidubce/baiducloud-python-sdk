@@ -1,5 +1,5 @@
 """
-Request entity for JoinAnInstanceGroupResponse information.
+Response model for JoinAnInstanceGroupResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

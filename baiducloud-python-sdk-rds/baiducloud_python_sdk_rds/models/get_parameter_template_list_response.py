@@ -1,5 +1,5 @@
 """
-Request entity for GetParameterTemplateListResponse information.
+Response model for GetParameterTemplateListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

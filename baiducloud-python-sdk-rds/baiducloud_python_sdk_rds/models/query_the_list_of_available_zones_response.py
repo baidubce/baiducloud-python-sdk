@@ -1,5 +1,5 @@
 """
-Request entity for QueryTheListOfAvailableZonesResponse information.
+Response model for QueryTheListOfAvailableZonesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

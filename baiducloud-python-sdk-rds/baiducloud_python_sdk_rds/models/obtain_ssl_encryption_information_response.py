@@ -1,5 +1,5 @@
 """
-Request entity for ObtainSslEncryptionInformationResponse information.
+Response model for ObtainSslEncryptionInformationResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

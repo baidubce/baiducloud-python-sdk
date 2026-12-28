@@ -1,5 +1,5 @@
 """
-Request entity for RenewalExampleResponse information.
+Response model for RenewalExampleResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

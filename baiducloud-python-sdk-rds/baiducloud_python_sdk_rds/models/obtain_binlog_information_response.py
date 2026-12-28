@@ -1,5 +1,5 @@
 """
-Request entity for ObtainBinlogInformationResponse information.
+Response model for ObtainBinlogInformationResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

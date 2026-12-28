@@ -1,5 +1,5 @@
 """
-Request entity for RetrieveInstanceAutoScalingConfigResponse information.
+Response model for RetrieveInstanceAutoScalingConfigResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

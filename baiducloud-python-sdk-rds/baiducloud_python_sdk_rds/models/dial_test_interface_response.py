@@ -1,5 +1,5 @@
 """
-Request entity for DialTestInterfaceResponse information.
+Response model for DialTestInterfaceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

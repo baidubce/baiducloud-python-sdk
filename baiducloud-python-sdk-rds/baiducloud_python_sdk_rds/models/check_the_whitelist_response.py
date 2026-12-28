@@ -1,5 +1,5 @@
 """
-Request entity for CheckTheWhitelistResponse information.
+Response model for CheckTheWhitelistResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

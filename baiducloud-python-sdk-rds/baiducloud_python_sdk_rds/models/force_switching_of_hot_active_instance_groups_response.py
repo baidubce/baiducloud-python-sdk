@@ -1,5 +1,5 @@
 """
-Request entity for ForceSwitchingOfHotActiveInstanceGroupsResponse information.
+Response model for ForceSwitchingOfHotActiveInstanceGroupsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for ViewInstanceUpgradableMinorVersionsResponse information.
+Response model for ViewInstanceUpgradableMinorVersionsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

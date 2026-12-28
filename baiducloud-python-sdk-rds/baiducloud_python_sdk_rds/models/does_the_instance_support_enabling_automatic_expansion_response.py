@@ -1,5 +1,5 @@
 """
-Request entity for DoesTheInstanceSupportEnablingAutomaticExpansionResponse information.
+Response model for DoesTheInstanceSupportEnablingAutomaticExpansionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

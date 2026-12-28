@@ -1,5 +1,5 @@
 """
-Request entity for QueryReadOnlyGroupDetailsResponse information.
+Response model for QueryReadOnlyGroupDetailsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

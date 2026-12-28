@@ -1,5 +1,5 @@
 """
-Request entity for QueryParameterListResponse information.
+Response model for QueryParameterListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

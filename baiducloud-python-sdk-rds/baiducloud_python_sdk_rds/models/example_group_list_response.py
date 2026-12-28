@@ -1,5 +1,5 @@
 """
-Request entity for ExampleGroupListResponse information.
+Response model for ExampleGroupListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

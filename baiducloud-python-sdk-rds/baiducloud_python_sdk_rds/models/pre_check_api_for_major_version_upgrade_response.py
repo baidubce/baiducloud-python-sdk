@@ -1,5 +1,5 @@
 """
-Request entity for PreCheckApiForMajorVersionUpgradeResponse information.
+Response model for PreCheckApiForMajorVersionUpgradeResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

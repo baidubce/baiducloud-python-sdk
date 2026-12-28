@@ -1,5 +1,5 @@
 """
-Request entity for GetPgLogDetailsResponse information.
+Response model for GetPgLogDetailsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

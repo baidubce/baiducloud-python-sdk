@@ -1,5 +1,5 @@
 """
-Request entity for QueryBackupDetailsResponse information.
+Response model for QueryBackupDetailsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

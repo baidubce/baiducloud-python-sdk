@@ -1,5 +1,5 @@
 """
-Request entity for QueryAndModifyHistoryResponse information.
+Response model for QueryAndModifyHistoryResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

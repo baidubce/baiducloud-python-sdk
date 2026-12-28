@@ -1,5 +1,5 @@
 """
-Request entity for CreateAPrimaryInstanceResponse information.
+Response model for CreateAPrimaryInstanceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for QueryTheDetailsOfTheSpecifiedInstanceResponse information.
+Response model for QueryTheDetailsOfTheSpecifiedInstanceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

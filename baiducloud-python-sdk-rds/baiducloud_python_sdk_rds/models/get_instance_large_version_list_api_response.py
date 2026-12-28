@@ -1,5 +1,5 @@
 """
-Request entity for GetInstanceLargeVersionListApiResponse information.
+Response model for GetInstanceLargeVersionListApiResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

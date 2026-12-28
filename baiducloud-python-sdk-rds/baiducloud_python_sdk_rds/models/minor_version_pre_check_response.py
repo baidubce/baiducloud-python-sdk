@@ -1,5 +1,5 @@
 """
-Request entity for MinorVersionPreCheckResponse information.
+Response model for MinorVersionPreCheckResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

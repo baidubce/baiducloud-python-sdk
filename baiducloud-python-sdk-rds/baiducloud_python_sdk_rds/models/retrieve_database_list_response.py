@@ -1,5 +1,5 @@
 """
-Request entity for RetrieveDatabaseListResponse information.
+Response model for RetrieveDatabaseListResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

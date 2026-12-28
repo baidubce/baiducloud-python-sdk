@@ -1,5 +1,5 @@
 """
-Request entity for QueryTheListOfRecycleBinInstancesResponse information.
+Response model for QueryTheListOfRecycleBinInstancesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
