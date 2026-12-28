@@ -30,7 +30,7 @@ class DescribeServiceLogsRequest(AbstractModel):
         :param end_time: 日志的结束时间，RFC3339格式，例如：2026-03-27T01:40:35Z。不能早于startTime
         :type end_time: str (required)
 
-        :param keywords: 关键字，在日志原文中匹配。支持*和?通配符，但不能放在开头或结尾；至少包含一个字母或数字
+        :param keywords: keywords parameter
         :type keywords: str (optional)
 
         :param sort: 按时间排序，asc或desc，默认desc

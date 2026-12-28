@@ -14,7 +14,7 @@ class AiGatewayConf(AbstractModel):
         """
         Initialize AiGatewayConf instance.
 
-        :param enable_auth: 必填。是否开启鉴权
+        :param enable_auth: 必填。是否开启鉴权；本接口不更新此字段，保留原值，如需修改请到控制台「调用信息」切换Token
         :type enable_auth: bool (optional)
 
         :param aigw_id: 必填。实例Id
@@ -29,7 +29,7 @@ class AiGatewayConf(AbstractModel):
         :param version: 必填。网关版本，v2：目前支持的稳定版本
         :type version: str (optional)
 
-        :param protocol: 选填。网关协议，控制台固定传http；后端只保存并原样返回，目前不影响路由
+        :param protocol: 选填。网关协议，控制台固定传http；本接口不更新此字段，保留原值；目前不影响路由
         :type protocol: str (optional)
         """
         super().__init__()

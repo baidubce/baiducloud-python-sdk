@@ -32,7 +32,7 @@ class DescribeServiceWebterminalRequest(AbstractModel):
         :param instance_id: 实例ID，即拉取服务pod列表返回的instanceId
         :type instance_id: str (required)
 
-        :param resource_pool_id: 自运维资源池传资源池ID（示例：cce-example），全托管资源池传aihc-serverless
+        :param resource_pool_id: resource_pool_id parameter
         :type resource_pool_id: str (required)
 
         :param queue: 服务所属队列，自运维资源池填队列名称，全托管资源池填队列ID
