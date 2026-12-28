@@ -14,10 +14,20 @@ class DescribeMetricCatalogsRequest(AbstractModel):
     """
 
     def __init__(
-        self, scope, resource_type, catalog=None, filters=None, including_dimensions=None, excluding_dimensions=None
+        self,
+        scope,
+        resource_type,
+        locale=None,
+        catalog=None,
+        filters=None,
+        including_dimensions=None,
+        excluding_dimensions=None,
     ):
         """
         Initialize DescribeMetricCatalogsRequest request entity.
+
+        :param locale: locale parameter
+        :type locale: str (optional)
 
         :param scope: 云产品标识，可通过DescribeResourceCatalogs接口获取，例如BCE_BCC
         :type scope: str (required)
@@ -38,6 +48,7 @@ class DescribeMetricCatalogsRequest(AbstractModel):
         :type excluding_dimensions: List[str] (optional)
         """
         super().__init__()
+        self.locale = locale
         self.scope = scope
         self.resource_type = resource_type
         self.catalog = catalog
@@ -88,6 +99,8 @@ class DescribeMetricCatalogsRequest(AbstractModel):
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
+        if m.get('locale') is not None:
+            self.locale = m.get('locale')
         if m.get('scope') is not None:
             self.scope = m.get('scope')
         if m.get('resourceType') is not None:

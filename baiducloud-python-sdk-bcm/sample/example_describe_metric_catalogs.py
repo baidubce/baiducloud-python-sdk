@@ -21,7 +21,13 @@ if __name__ == '__main__':
 
         client = BcmClient(bce_client_config)
         request = bcm_models.DescribeMetricCatalogsRequest(
-            scope="", resource_type="", catalog="", filters=[], including_dimensions=[], excluding_dimensions=[]
+            scope="",
+            resource_type="",
+            locale="",
+            catalog="",
+            filters=[],
+            including_dimensions=[],
+            excluding_dimensions=[],
         )
         res = client.describe_metric_catalogs(request)
         print(res.to_json_string())

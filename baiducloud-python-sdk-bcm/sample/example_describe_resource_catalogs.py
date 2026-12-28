@@ -6,6 +6,7 @@ from baiducloud_python_sdk_core import exception
 from baiducloud_python_sdk_core.auth.bce_credentials import BceCredentials
 from baiducloud_python_sdk_core.bce_client_configuration import BceClientConfiguration
 from baiducloud_python_sdk_bcm.api.bcm_client import BcmClient
+from baiducloud_python_sdk_bcm import models as bcm_models
 
 if __name__ == '__main__':
     try:
@@ -19,7 +20,8 @@ if __name__ == '__main__':
         )
 
         client = BcmClient(bce_client_config)
-        res = client.describe_resource_catalogs()
+        request = bcm_models.DescribeResourceCatalogsRequest(locale="")
+        res = client.describe_resource_catalogs(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

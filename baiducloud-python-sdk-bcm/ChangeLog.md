@@ -1,3 +1,6 @@
+2026-12-28 Version: 0.0.6
+- 涉及产品: BCM，SDK版本更新
+
 2026-12-24 Version: 0.0.5
 - 涉及产品: BCM，指标目录locale改由query参数传入
 - 涉及产品: BCM，资源目录locale改由query参数传入

@@ -802,7 +802,8 @@ class BcmClient(BceBaseClient):
         headers = None
         params = {}
         params['action'] = 'DescribeMetricCatalogs'
-        params['locale'] = 'zh-cn'
+        if request.locale is not None:
+            params['locale'] = request.locale
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.POST,
@@ -987,9 +988,12 @@ class BcmClient(BceBaseClient):
             model=DescribeReceiversResponse,
         )
 
-    def describe_resource_catalogs(self, config=None):
+    def describe_resource_catalogs(self, request, config=None):
         """
         describe_resource_catalogs
+
+        :param request: Request entity containing all parameters
+        :type request: BcmClientRequest
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
@@ -1003,9 +1007,11 @@ class BcmClient(BceBaseClient):
         headers = None
         params = {}
         params['action'] = 'DescribeResourceCatalogs'
-        params['locale'] = 'zh-cn'
+        if request.locale is not None:
+            params['locale'] = request.locale
+        merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, params=params, config=config, model=DescribeResourceCatalogsResponse
+            http_methods.POST, path=path, params=params, config=merged_config, model=DescribeResourceCatalogsResponse
         )
 
     def describe_system_template_rules(self, request, config=None):
