@@ -1,5 +1,5 @@
 """
-Request entity for DescribeLLMDimensionValuesResponse information.
+Response model for DescribeLLMDimensionValuesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

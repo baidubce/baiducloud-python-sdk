@@ -1,5 +1,5 @@
 """
-Request entity for DescribeRetentionLimitResponse information.
+Response model for DescribeRetentionLimitResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

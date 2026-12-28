@@ -1,5 +1,5 @@
 """
-Request entity for DescribeTopologyResponse information.
+Response model for DescribeTopologyResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

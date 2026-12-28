@@ -1,0 +1,232 @@
+"""
+TrajectoryView information
+"""
+
+from baiducloud_python_sdk_core.abstract_model import AbstractModel
+
+
+class TrajectoryView(AbstractModel):
+    """
+    TrajectoryView
+    """
+
+    def __init__(
+        self,
+        trace_id=None,
+        session_id=None,
+        start_time=None,
+        end_time=None,
+        entry_service_name=None,
+        user_id=None,
+        duration=None,
+        step_count=None,
+        input_tokens=None,
+        output_tokens=None,
+        total_tokens=None,
+        error_count=None,
+        span_count=None,
+        llm_call_count=None,
+        service_names=None,
+        models=None,
+        tools=None,
+        tool_call_count=None,
+        input=None,
+        output=None,
+    ):
+        """
+        Initialize TrajectoryView instance.
+
+        :param trace_id: 链路 ID。
+        :type trace_id: str (optional)
+
+        :param session_id: 会话 ID。
+        :type session_id: str (optional)
+
+        :param start_time: 轨迹开始时间，使用 UTC 时间，精确到毫秒。
+        :type start_time: str (optional)
+
+        :param end_time: 结束时间，使用 UTC 时间。
+        :type end_time: str (optional)
+
+        :param entry_service_name: 入口应用名称。
+        :type entry_service_name: str (optional)
+
+        :param user_id: 业务用户标识。
+        :type user_id: str (optional)
+
+        :param duration: 执行耗时，单位为毫秒。
+        :type duration: int (optional)
+
+        :param step_count: 执行步骤数。
+        :type step_count: int (optional)
+
+        :param input_tokens: 输入 Token 数。
+        :type input_tokens: int (optional)
+
+        :param output_tokens: 输出 Token 数。
+        :type output_tokens: int (optional)
+
+        :param total_tokens: Token 总数。
+        :type total_tokens: int (optional)
+
+        :param error_count: 错误次数。
+        :type error_count: int (optional)
+
+        :param span_count: Span 总数。
+        :type span_count: int (optional)
+
+        :param llm_call_count: 模型调用次数。
+        :type llm_call_count: int (optional)
+
+        :param service_names: 应用名称列表。
+        :type service_names: List[str] (optional)
+
+        :param models: 轨迹涉及的大模型名称列表。
+        :type models: List[str] (optional)
+
+        :param tools: 轨迹调用的工具名称列表。
+        :type tools: List[str] (optional)
+
+        :param tool_call_count: 工具调用次数。
+        :type tool_call_count: int (optional)
+
+        :param input: 输入内容。
+        :type input: str (optional)
+
+        :param output: 输出内容。
+        :type output: str (optional)
+        """
+        super().__init__()
+        self.trace_id = trace_id
+        self.session_id = session_id
+        self.start_time = start_time
+        self.end_time = end_time
+        self.entry_service_name = entry_service_name
+        self.user_id = user_id
+        self.duration = duration
+        self.step_count = step_count
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+        self.total_tokens = total_tokens
+        self.error_count = error_count
+        self.span_count = span_count
+        self.llm_call_count = llm_call_count
+        self.service_names = service_names
+        self.models = models
+        self.tools = tools
+        self.tool_call_count = tool_call_count
+        self.input = input
+        self.output = output
+
+    def to_dict(self):
+        """
+        Convert the model instance to a dictionary representation.
+
+        Nested model objects are recursively converted to dictionaries.
+
+        :return: Dictionary representation of the model
+        :rtype: dict
+        """
+        _map = super().to_dict()
+        if _map is not None:
+            return _map
+        result = dict()
+        if self.trace_id is not None:
+            result['traceId'] = self.trace_id
+        if self.session_id is not None:
+            result['sessionId'] = self.session_id
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+        if self.entry_service_name is not None:
+            result['entryServiceName'] = self.entry_service_name
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+        if self.duration is not None:
+            result['duration'] = self.duration
+        if self.step_count is not None:
+            result['stepCount'] = self.step_count
+        if self.input_tokens is not None:
+            result['inputTokens'] = self.input_tokens
+        if self.output_tokens is not None:
+            result['outputTokens'] = self.output_tokens
+        if self.total_tokens is not None:
+            result['totalTokens'] = self.total_tokens
+        if self.error_count is not None:
+            result['errorCount'] = self.error_count
+        if self.span_count is not None:
+            result['spanCount'] = self.span_count
+        if self.llm_call_count is not None:
+            result['llmCallCount'] = self.llm_call_count
+        if self.service_names is not None:
+            result['serviceNames'] = self.service_names
+        if self.models is not None:
+            result['models'] = self.models
+        if self.tools is not None:
+            result['tools'] = self.tools
+        if self.tool_call_count is not None:
+            result['toolCallCount'] = self.tool_call_count
+        if self.input is not None:
+            result['input'] = self.input
+        if self.output is not None:
+            result['output'] = self.output
+        return result
+
+    def from_dict(self, m):
+        """
+        Populate the model instance from a dictionary.
+
+        Nested dictionaries are recursively converted to model objects.
+
+        :param m: Dictionary containing model data
+        :type m: dict
+
+        :return: Self reference for method chaining
+        :rtype: TrajectoryView
+
+        :raises TypeError: If input is not a dictionary type
+        :raises ValueError: If nested model conversion fails
+        """
+        m = m or dict()
+        if m.get('traceId') is not None:
+            self.trace_id = m.get('traceId')
+        if m.get('sessionId') is not None:
+            self.session_id = m.get('sessionId')
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+        if m.get('entryServiceName') is not None:
+            self.entry_service_name = m.get('entryServiceName')
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+        if m.get('duration') is not None:
+            self.duration = m.get('duration')
+        if m.get('stepCount') is not None:
+            self.step_count = m.get('stepCount')
+        if m.get('inputTokens') is not None:
+            self.input_tokens = m.get('inputTokens')
+        if m.get('outputTokens') is not None:
+            self.output_tokens = m.get('outputTokens')
+        if m.get('totalTokens') is not None:
+            self.total_tokens = m.get('totalTokens')
+        if m.get('errorCount') is not None:
+            self.error_count = m.get('errorCount')
+        if m.get('spanCount') is not None:
+            self.span_count = m.get('spanCount')
+        if m.get('llmCallCount') is not None:
+            self.llm_call_count = m.get('llmCallCount')
+        if m.get('serviceNames') is not None:
+            self.service_names = m.get('serviceNames')
+        if m.get('models') is not None:
+            self.models = m.get('models')
+        if m.get('tools') is not None:
+            self.tools = m.get('tools')
+        if m.get('toolCallCount') is not None:
+            self.tool_call_count = m.get('toolCallCount')
+        if m.get('input') is not None:
+            self.input = m.get('input')
+        if m.get('output') is not None:
+            self.output = m.get('output')
+        return self

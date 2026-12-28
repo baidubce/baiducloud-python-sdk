@@ -10,12 +10,12 @@ class TopoConfig(AbstractModel):
     TopoConfig
     """
 
-    def __init__(self, var_global=None, request_seconds_threshold=None, error_rate_threshold=None):
+    def __init__(self, apm_global=None, request_seconds_threshold=None, error_rate_threshold=None):
         """
         Initialize TopoConfig instance.
 
-        :param var_global: 该配置是否来自全局默认配置，仅在应用配置中返回
-        :type var_global: bool (optional)
+        :param apm_global: 该配置是否来自全局默认配置，仅在应用配置中返回
+        :type apm_global: bool (optional)
 
         :param request_seconds_threshold: 请求时长警示阈值，单位：秒
         :type request_seconds_threshold: float (optional)
@@ -24,7 +24,7 @@ class TopoConfig(AbstractModel):
         :type error_rate_threshold: float (optional)
         """
         super().__init__()
-        self.var_global = var_global
+        self.apm_global = apm_global
         self.request_seconds_threshold = request_seconds_threshold
         self.error_rate_threshold = error_rate_threshold
 
@@ -41,8 +41,8 @@ class TopoConfig(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
-        if self.var_global is not None:
-            result['global'] = self.var_global
+        if self.apm_global is not None:
+            result['global'] = self.apm_global
         if self.request_seconds_threshold is not None:
             result['requestSecondsThreshold'] = self.request_seconds_threshold
         if self.error_rate_threshold is not None:
@@ -66,7 +66,7 @@ class TopoConfig(AbstractModel):
         """
         m = m or dict()
         if m.get('global') is not None:
-            self.var_global = m.get('global')
+            self.apm_global = m.get('global')
         if m.get('requestSecondsThreshold') is not None:
             self.request_seconds_threshold = m.get('requestSecondsThreshold')
         if m.get('errorRateThreshold') is not None:

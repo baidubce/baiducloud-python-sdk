@@ -10,18 +10,18 @@ class DisableTime(AbstractModel):
     DisableTime
     """
 
-    def __init__(self, var_from=None, to=None):
+    def __init__(self, apm_from=None, to=None):
         """
         Initialize DisableTime instance.
 
-        :param var_from: 开始时间，格式：HH:mm:ss
-        :type var_from: str (optional)
+        :param apm_from: 开始时间，格式：HH:mm:ss
+        :type apm_from: str (optional)
 
         :param to: 结束时间，格式：HH:mm:ss
         :type to: str (optional)
         """
         super().__init__()
-        self.var_from = var_from
+        self.apm_from = apm_from
         self.to = to
 
     def to_dict(self):
@@ -37,8 +37,8 @@ class DisableTime(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
-        if self.var_from is not None:
-            result['from'] = self.var_from
+        if self.apm_from is not None:
+            result['from'] = self.apm_from
         if self.to is not None:
             result['to'] = self.to
         return result
@@ -60,7 +60,7 @@ class DisableTime(AbstractModel):
         """
         m = m or dict()
         if m.get('from') is not None:
-            self.var_from = m.get('from')
+            self.apm_from = m.get('from')
         if m.get('to') is not None:
             self.to = m.get('to')
         return self

@@ -1,5 +1,5 @@
 """
-Request entity for DescribeLLMTracesStatisticsResponse information.
+Response model for DescribeLLMTracesStatisticsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

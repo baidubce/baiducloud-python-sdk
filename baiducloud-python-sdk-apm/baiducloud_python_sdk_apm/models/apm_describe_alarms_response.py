@@ -1,5 +1,5 @@
 """
-Request entity for ApmDescribeAlarmsResponse information.
+Response model for ApmDescribeAlarmsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

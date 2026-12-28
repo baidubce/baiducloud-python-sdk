@@ -1,5 +1,5 @@
 """
-Request entity for DescribeServicesNamesResponse information.
+Response model for DescribeServicesNamesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

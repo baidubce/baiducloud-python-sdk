@@ -1,5 +1,5 @@
 """
-Request entity for DescribeLLMSessionResponse information.
+Response model for DescribeLLMSessionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,9 +1,11 @@
 """
-Request entity for DescribeLLMMetricDataResponse information.
+DescribeLLMMetricDataResponse information
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
+
 from baiducloud_python_sdk_apm.models.timeseries import Timeseries
+
 from baiducloud_python_sdk_apm.models.aggregate_result import AggregateResult
 
 
@@ -14,7 +16,7 @@ class DescribeLLMMetricDataResponse(BceResponse):
 
     def __init__(self, success=None, code=None, message=None, timeseries=None, aggregate=None):
         """
-        Initialize DescribeLLMMetricDataResponse response.
+        Initialize DescribeLLMMetricDataResponse instance.
 
         :param success: 请求是否成功
         :type success: bool (optional)
@@ -28,7 +30,7 @@ class DescribeLLMMetricDataResponse(BceResponse):
         :param timeseries: 时序数据列表
         :type timeseries: List[Timeseries] (optional)
 
-        :param aggregate: aggregate field
+        :param aggregate: aggregate attribute
         :type aggregate: AggregateResult (optional)
         """
         super().__init__()
@@ -40,12 +42,13 @@ class DescribeLLMMetricDataResponse(BceResponse):
 
     def to_dict(self):
         """
-        Convert the response instance to a dictionary representation.
+        Convert the model instance to a dictionary representation.
 
-        Includes metadata from the parent BceResponse class.
         Nested model objects are recursively converted to dictionaries.
 
-        :return: Dictionary representation of the response
+        Includes metadata from the parent BceResponse class.
+
+        :return: Dictionary representation of the model
         :rtype: dict
         """
         _map = super().to_dict()
@@ -68,17 +71,17 @@ class DescribeLLMMetricDataResponse(BceResponse):
 
     def from_dict(self, m):
         """
-        Populate the response instance from a dictionary.
+        Populate the model instance from a dictionary.
 
         Nested dictionaries are recursively converted to model objects.
 
-        :param m: Dictionary containing response data
+        :param m: Dictionary containing model data
         :type m: dict
 
         :return: Self reference for method chaining
         :rtype: DescribeLLMMetricDataResponse
 
-        :raises TypeError: If input is not a dictionary or field type mismatch
+        :raises TypeError: If input is not a dictionary type
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()

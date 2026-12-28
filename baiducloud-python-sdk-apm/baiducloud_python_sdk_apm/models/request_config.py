@@ -12,7 +12,7 @@ class RequestConfig(AbstractModel):
 
     def __init__(
         self,
-        var_global=None,
+        apm_global=None,
         server_slow_request_threshold_seconds=None,
         db_slow_request_threshold_seconds=None,
         ok_http_status=None,
@@ -20,8 +20,8 @@ class RequestConfig(AbstractModel):
         """
         Initialize RequestConfig instance.
 
-        :param var_global: 该配置是否来自全局默认配置，仅在应用配置中返回
-        :type var_global: bool (optional)
+        :param apm_global: 该配置是否来自全局默认配置，仅在应用配置中返回
+        :type apm_global: bool (optional)
 
         :param server_slow_request_threshold_seconds: 接口慢调用阈值，单位：秒
         :type server_slow_request_threshold_seconds: float (optional)
@@ -33,7 +33,7 @@ class RequestConfig(AbstractModel):
         :type ok_http_status: List[int] (optional)
         """
         super().__init__()
-        self.var_global = var_global
+        self.apm_global = apm_global
         self.server_slow_request_threshold_seconds = server_slow_request_threshold_seconds
         self.db_slow_request_threshold_seconds = db_slow_request_threshold_seconds
         self.ok_http_status = ok_http_status
@@ -51,8 +51,8 @@ class RequestConfig(AbstractModel):
         if _map is not None:
             return _map
         result = dict()
-        if self.var_global is not None:
-            result['global'] = self.var_global
+        if self.apm_global is not None:
+            result['global'] = self.apm_global
         if self.server_slow_request_threshold_seconds is not None:
             result['serverSlowRequestThresholdSeconds'] = self.server_slow_request_threshold_seconds
         if self.db_slow_request_threshold_seconds is not None:
@@ -78,7 +78,7 @@ class RequestConfig(AbstractModel):
         """
         m = m or dict()
         if m.get('global') is not None:
-            self.var_global = m.get('global')
+            self.apm_global = m.get('global')
         if m.get('serverSlowRequestThresholdSeconds') is not None:
             self.server_slow_request_threshold_seconds = m.get('serverSlowRequestThresholdSeconds')
         if m.get('dbSlowRequestThresholdSeconds') is not None:
