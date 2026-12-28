@@ -10,6 +10,7 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
+from baiducloud_python_sdk_apm.api.skill_upload import skill_upload
 from baiducloud_python_sdk_apm.models.add_annotation_queue_items_response import AddAnnotationQueueItemsResponse
 from baiducloud_python_sdk_apm.models.apm_create_alarm_policy_response import ApmCreateAlarmPolicyResponse
 from baiducloud_python_sdk_apm.models.apm_delete_alarm_policy_response import ApmDeleteAlarmPolicyResponse
@@ -18,6 +19,7 @@ from baiducloud_python_sdk_apm.models.apm_describe_alarm_metrics_response import
 from baiducloud_python_sdk_apm.models.apm_describe_alarm_policies_response import ApmDescribeAlarmPoliciesResponse
 from baiducloud_python_sdk_apm.models.apm_describe_alarm_policy_response import ApmDescribeAlarmPolicyResponse
 from baiducloud_python_sdk_apm.models.apm_describe_alarms_response import ApmDescribeAlarmsResponse
+from baiducloud_python_sdk_apm.models.apm_export_alarm_policies_response import ApmExportAlarmPoliciesResponse
 from baiducloud_python_sdk_apm.models.apm_update_alarm_policy_response import ApmUpdateAlarmPolicyResponse
 from baiducloud_python_sdk_apm.models.apm_update_alarm_policy_action_response import ApmUpdateAlarmPolicyActionResponse
 from baiducloud_python_sdk_apm.models.apm_update_alarm_policy_state_response import ApmUpdateAlarmPolicyStateResponse
@@ -138,6 +140,13 @@ from baiducloud_python_sdk_apm.models.describe_trace_metric_data_response import
 from baiducloud_python_sdk_apm.models.describe_trajectories_response import DescribeTrajectoriesResponse
 from baiducloud_python_sdk_apm.models.describe_trajectory_response import DescribeTrajectoryResponse
 from baiducloud_python_sdk_apm.models.describe_trajectory_pipeline_response import DescribeTrajectoryPipelineResponse
+from baiducloud_python_sdk_apm.models.export_annotation_queue_items_response import ExportAnnotationQueueItemsResponse
+from baiducloud_python_sdk_apm.models.export_compare_experiment_results_response import (
+    ExportCompareExperimentResultsResponse,
+)
+from baiducloud_python_sdk_apm.models.export_dataset_records_response import ExportDatasetRecordsResponse
+from baiducloud_python_sdk_apm.models.export_experiment_results_response import ExportExperimentResultsResponse
+from baiducloud_python_sdk_apm.models.export_trajectories_response import ExportTrajectoriesResponse
 from baiducloud_python_sdk_apm.models.preview_dataset_records_response import PreviewDatasetRecordsResponse
 from baiducloud_python_sdk_apm.models.save_annotation_response import SaveAnnotationResponse
 from baiducloud_python_sdk_apm.models.update_agent_api_response import UpdateAgentApiResponse
@@ -430,8 +439,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ApmExportAlarmPoliciesResponse data
+        :rtype: ApmExportAlarmPoliciesResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -442,7 +451,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportAlarmPolicies'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ApmExportAlarmPoliciesResponse,
         )
 
     def apm_update_alarm_policy(self, request, config=None):
@@ -954,14 +969,14 @@ class ApmClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', ApmClient.CONSTANT_V1, ApmClient.CONSTANT_APM)
-        headers = None
-        params = {}
-        params['action'] = 'CreateSkill'
+        params = {'action': 'CreateSkill'}
+        body, headers = skill_upload(request, 'name')
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.POST,
             path=path,
-            body=request.to_json_string(),
+            body=body,
+            headers=headers,
             params=params,
             config=merged_config,
             model=CreateSkillResponse,
@@ -3309,8 +3324,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ExportAnnotationQueueItemsResponse data
+        :rtype: ExportAnnotationQueueItemsResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -3321,7 +3336,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportAnnotationQueueItems'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ExportAnnotationQueueItemsResponse,
         )
 
     def export_compare_experiment_results(self, request, config=None):
@@ -3333,8 +3354,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ExportCompareExperimentResultsResponse data
+        :rtype: ExportCompareExperimentResultsResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -3345,7 +3366,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportCompareExperimentResults'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ExportCompareExperimentResultsResponse,
         )
 
     def export_dataset_records(self, request, config=None):
@@ -3357,8 +3384,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ExportDatasetRecordsResponse data
+        :rtype: ExportDatasetRecordsResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -3369,7 +3396,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportDatasetRecords'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ExportDatasetRecordsResponse,
         )
 
     def export_experiment_results(self, request, config=None):
@@ -3381,8 +3414,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ExportExperimentResultsResponse data
+        :rtype: ExportExperimentResultsResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -3393,7 +3426,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportExperimentResults'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ExportExperimentResultsResponse,
         )
 
     def export_trajectories(self, request, config=None):
@@ -3405,8 +3444,8 @@ class ApmClient(BceBaseClient):
         :param config: Optional request configuration override
         :type config: baiducloud_python_sdk_core.BceClientConfiguration
 
-        :return: API response
-        :rtype: baiducloud_python_sdk_core.bce_response.BceResponse
+        :return: API response containing ExportTrajectoriesResponse data
+        :rtype: ExportTrajectoriesResponse
 
         :raises BceClientError: Client error (network failure, invalid parameters, etc.)
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
@@ -3417,7 +3456,13 @@ class ApmClient(BceBaseClient):
         params['action'] = 'ExportTrajectories'
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), params=params, config=merged_config
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            body_parser=handler.parse_stream,
+            model=ExportTrajectoriesResponse,
         )
 
     def preview_dataset_records(self, request, config=None):
@@ -3900,14 +3945,14 @@ class ApmClient(BceBaseClient):
         :raises BceServerError: Server error (4xx/5xx HTTP status codes)
         """
         path = utils.append_uri(b'/', ApmClient.CONSTANT_V1, ApmClient.CONSTANT_APM)
-        headers = None
-        params = {}
-        params['action'] = 'UpdateSkill'
+        params = {'action': 'UpdateSkill'}
+        body, headers = skill_upload(request, 'id')
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.POST,
             path=path,
-            body=request.to_json_string(),
+            body=body,
+            headers=headers,
             params=params,
             config=merged_config,
             model=UpdateSkillResponse,

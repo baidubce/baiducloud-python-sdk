@@ -10,7 +10,7 @@ class EvalParameterValue(AbstractModel):
     EvalParameterValue
     """
 
-    def __init__(self, name=None, value_type=None, mapping=None):
+    def __init__(self, name=None, value_type=None, values=None, mapping=None):
         """
         Initialize EvalParameterValue instance.
 
@@ -20,12 +20,16 @@ class EvalParameterValue(AbstractModel):
         :param value_type: 值类型。
         :type value_type: str (optional)
 
+        :param values: STATIC 类型的静态参数值列表。仅当策略中已有静态配置且取值非空时返回。
+        :type values: List[str] (optional)
+
         :param mapping: 字段映射。
         :type mapping: str (optional)
         """
         super().__init__()
         self.name = name
         self.value_type = value_type
+        self.values = values
         self.mapping = mapping
 
     def to_dict(self):
@@ -45,6 +49,8 @@ class EvalParameterValue(AbstractModel):
             result['name'] = self.name
         if self.value_type is not None:
             result['valueType'] = self.value_type
+        if self.values is not None:
+            result['values'] = self.values
         if self.mapping is not None:
             result['mapping'] = self.mapping
         return result
@@ -69,6 +75,8 @@ class EvalParameterValue(AbstractModel):
             self.name = m.get('name')
         if m.get('valueType') is not None:
             self.value_type = m.get('valueType')
+        if m.get('values') is not None:
+            self.values = m.get('values')
         if m.get('mapping') is not None:
             self.mapping = m.get('mapping')
         return self

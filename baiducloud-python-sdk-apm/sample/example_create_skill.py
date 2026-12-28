@@ -20,8 +20,9 @@ if __name__ == '__main__':
         )
 
         client = ApmClient(bce_client_config)
-        request = apm_models.CreateSkillRequest(name="", description="", file="")
-        res = client.create_skill(request)
+        with open("skill.zip", "rb") as archive:
+            request = apm_models.CreateSkillRequest(name="order-check", description="Validate orders", file=archive)
+            res = client.create_skill(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。

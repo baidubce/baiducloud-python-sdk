@@ -36,7 +36,7 @@ class DescribeTrajectoriesResponse(BceResponse):
         :param request_id: 失败时返回的请求 ID。
         :type request_id: str (optional)
 
-        :param trajectories: 轨迹列表。
+        :param trajectories: trajectories field
         :type trajectories: List[TrajectoryView] (optional)
 
         :param next_marker: 下一页游标，翻页时原样传给 marker。

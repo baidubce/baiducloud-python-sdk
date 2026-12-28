@@ -12,18 +12,22 @@ class ExperimentStrategyEvaluator(AbstractModel):
     ExperimentStrategyEvaluator
     """
 
-    def __init__(self, id=None, parameters=None):
+    def __init__(self, id=None, name=None, parameters=None):
         """
         Initialize ExperimentStrategyEvaluator instance.
 
         :param id: 评估器 ID。
         :type id: str (optional)
 
+        :param name: 评估器名称。能够查询到所绑定的评估器名称时返回。
+        :type name: str (optional)
+
         :param parameters: 评估器参数。
         :type parameters: List[ExperimentStrategyParameter] (optional)
         """
         super().__init__()
         self.id = id
+        self.name = name
         self.parameters = parameters
 
     def to_dict(self):
@@ -41,6 +45,8 @@ class ExperimentStrategyEvaluator(AbstractModel):
         result = dict()
         if self.id is not None:
             result['id'] = self.id
+        if self.name is not None:
+            result['name'] = self.name
         if self.parameters is not None:
             result['parameters'] = [i.to_dict() for i in self.parameters]
         return result
@@ -63,6 +69,8 @@ class ExperimentStrategyEvaluator(AbstractModel):
         m = m or dict()
         if m.get('id') is not None:
             self.id = m.get('id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
         if m.get('parameters') is not None:
             self.parameters = [ExperimentStrategyParameter().from_dict(i) for i in m.get('parameters')]
         return self

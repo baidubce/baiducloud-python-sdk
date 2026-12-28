@@ -4,21 +4,27 @@ ExperimentRunEvaluatorRef information
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
+from baiducloud_python_sdk_apm.models.eval_result_parameter import EvalResultParameter
+
 
 class ExperimentRunEvaluatorRef(AbstractModel):
     """
     ExperimentRunEvaluatorRef
     """
 
-    def __init__(self, id=None):
+    def __init__(self, id=None, parameters=None):
         """
         Initialize ExperimentRunEvaluatorRef instance.
 
         :param id: 评估器 ID。
         :type id: str (optional)
+
+        :param parameters: 实验运行时保存的评估器参数绑定。没有绑定参数时省略。
+        :type parameters: List[EvalResultParameter] (optional)
         """
         super().__init__()
         self.id = id
+        self.parameters = parameters
 
     def to_dict(self):
         """
@@ -35,6 +41,8 @@ class ExperimentRunEvaluatorRef(AbstractModel):
         result = dict()
         if self.id is not None:
             result['id'] = self.id
+        if self.parameters is not None:
+            result['parameters'] = [i.to_dict() for i in self.parameters]
         return result
 
     def from_dict(self, m):
@@ -55,4 +63,6 @@ class ExperimentRunEvaluatorRef(AbstractModel):
         m = m or dict()
         if m.get('id') is not None:
             self.id = m.get('id')
+        if m.get('parameters') is not None:
+            self.parameters = [EvalResultParameter().from_dict(i) for i in m.get('parameters')]
         return self

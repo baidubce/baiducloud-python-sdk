@@ -32,6 +32,7 @@ class TrajectoryView(AbstractModel):
         tool_call_count=None,
         input=None,
         output=None,
+        trajectory=None,
     ):
         """
         Initialize TrajectoryView instance.
@@ -95,6 +96,9 @@ class TrajectoryView(AbstractModel):
 
         :param output: 输出内容。
         :type output: str (optional)
+
+        :param trajectory: trajectory attribute
+        :type trajectory: object (optional)
         """
         super().__init__()
         self.trace_id = trace_id
@@ -117,6 +121,7 @@ class TrajectoryView(AbstractModel):
         self.tool_call_count = tool_call_count
         self.input = input
         self.output = output
+        self.trajectory = trajectory
 
     def to_dict(self):
         """
@@ -171,6 +176,8 @@ class TrajectoryView(AbstractModel):
             result['input'] = self.input
         if self.output is not None:
             result['output'] = self.output
+        if self.trajectory is not None:
+            result['trajectory'] = self.trajectory
         return result
 
     def from_dict(self, m):
@@ -229,4 +236,6 @@ class TrajectoryView(AbstractModel):
             self.input = m.get('input')
         if m.get('output') is not None:
             self.output = m.get('output')
+        if m.get('trajectory') is not None:
+            self.trajectory = m.get('trajectory')
         return self

@@ -85,7 +85,7 @@ class DescribeEvaluationResultResponse(BceResponse):
         :param score_values: 评分结果字符串列表，执行失败时为空数组。
         :type score_values: List[str] (optional)
 
-        :param metadata: metadata field
+        :param metadata: Evaluation data from the JSON body, exposed as evaluation_metadata.
         :type metadata: EvalResultMetadata (optional)
 
         :param parameters: 本次执行实际使用的参数与取值。策略详情展示查询时的有效绑定，见3.4。
@@ -116,7 +116,7 @@ class DescribeEvaluationResultResponse(BceResponse):
         self.score = score
         self.normalized_score = normalized_score
         self.score_values = score_values
-        self.metadata = metadata
+        self.evaluation_metadata = metadata
         self.parameters = parameters
         self.prompt = prompt
         self.output = output
@@ -126,7 +126,7 @@ class DescribeEvaluationResultResponse(BceResponse):
         """
         Convert the response instance to a dictionary representation.
 
-        Includes metadata from the parent BceResponse class.
+        Only business metadata belongs in the JSON body. HTTP headers stay in self.metadata.
         Nested model objects are recursively converted to dictionaries.
 
         :return: Dictionary representation of the response
@@ -136,8 +136,6 @@ class DescribeEvaluationResultResponse(BceResponse):
         if _map is not None:
             return _map
         result = dict()
-        if self.metadata is not None:
-            result['metadata'] = dict(self.metadata)
         if self.success is not None:
             result['success'] = self.success
         if self.code is not None:
@@ -168,8 +166,8 @@ class DescribeEvaluationResultResponse(BceResponse):
             result['normalizedScore'] = self.normalized_score
         if self.score_values is not None:
             result['scoreValues'] = self.score_values
-        if self.metadata is not None:
-            result['metadata'] = self.metadata.to_dict()
+        if self.evaluation_metadata is not None:
+            result['metadata'] = self.evaluation_metadata.to_dict()
         if self.parameters is not None:
             result['parameters'] = [i.to_dict() for i in self.parameters]
         if self.prompt is not None:
@@ -226,8 +224,8 @@ class DescribeEvaluationResultResponse(BceResponse):
             self.normalized_score = m.get('normalizedScore')
         if m.get('scoreValues') is not None:
             self.score_values = m.get('scoreValues')
-        if m.get('metadata') is not None:
-            self.metadata = EvalResultMetadata().from_dict(m.get('metadata'))
+        metadata = m.get('metadata')
+        self.evaluation_metadata = EvalResultMetadata().from_dict(metadata) if metadata is not None else None
         if m.get('parameters') is not None:
             self.parameters = [EvalResultParameter().from_dict(i) for i in m.get('parameters')]
         if m.get('prompt') is not None:

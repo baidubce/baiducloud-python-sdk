@@ -24,7 +24,8 @@ if __name__ == '__main__':
             begin_time="", end_time="", export_format="", export_count=0, filters=[], order_by="", order=""
         )
         res = client.export_trajectories(request)
-        print(res.to_json_string())
+        content = res.object_content.read().decode('utf-8')
+        print(content)
     except exception.BceHttpClientError as e:
         # 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
         print(e.last_error)

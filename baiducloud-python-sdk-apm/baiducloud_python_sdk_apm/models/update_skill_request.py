@@ -19,11 +19,11 @@ class UpdateSkillRequest(AbstractModel):
         :param id: Skill ID。
         :type id: str (required)
 
-        :param description: Skill 描述，最多 1000 字节，更新时整体覆盖。
+        :param description: 新的 Skill 描述，整体覆盖原描述，不能为空，最多 1000 字节。
         :type description: str (required)
 
-        :param file: Skill 压缩包，上传 ZIP 二进制文件，最大 10 MB，文件扩展名不区分大小写。此字段为文件二进制内容。
-        :type file: str (required)
+        :param file: Non-empty ZIP up to 10 MiB. The caller closes the binary stream.
+        :type file: bytes, bytearray or binary stream (required)
         """
         super().__init__()
         self.id = id
