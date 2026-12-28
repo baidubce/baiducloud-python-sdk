@@ -1,5 +1,5 @@
 """
-Request entity for ValidateAlarmConditionResponse information.
+Response model for ValidateAlarmConditionResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

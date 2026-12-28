@@ -1,5 +1,5 @@
 """
-Request entity for ListLogStoreResponse information.
+Response model for ListLogStoreResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

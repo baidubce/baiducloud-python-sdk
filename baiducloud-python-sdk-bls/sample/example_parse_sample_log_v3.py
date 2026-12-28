@@ -46,7 +46,7 @@ if __name__ == '__main__':
             discard_on_failure=False,
             keep_original=False,
         )
-        request = bls_models.ParseSampleLogV3Request(parse="", process_type="", process_config=process_config)
+        request = bls_models.ParseSampleLogV3Request(process_type="", process_config=process_config)
         res = client.parse_sample_log_v3(request)
         print(res.to_json_string())
     except exception.BceHttpClientError as e:

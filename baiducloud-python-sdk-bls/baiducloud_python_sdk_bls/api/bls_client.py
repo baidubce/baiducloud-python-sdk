@@ -10,7 +10,6 @@ from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
 from baiducloud_python_sdk_core.http import http_methods
-from baiducloud_python_sdk_core.util import request_body_utils
 from baiducloud_python_sdk_bls.models.analyze_timestamp_v3_response import AnalyzeTimestampV3Response
 from baiducloud_python_sdk_bls.models.async_search_response import AsyncSearchResponse
 from baiducloud_python_sdk_bls.models.batch_get_log_store_response import BatchGetLogStoreResponse
@@ -2115,8 +2114,6 @@ class BlsClient(BceBaseClient):
         headers = None
         params = {}
         params['parse'] = None
-        if request.parse is not None:
-            params['parse'] = request.parse
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
             http_methods.POST,

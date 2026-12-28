@@ -1,5 +1,5 @@
 """
-Request entity for ListProjectResponse information.
+Response model for ListProjectResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

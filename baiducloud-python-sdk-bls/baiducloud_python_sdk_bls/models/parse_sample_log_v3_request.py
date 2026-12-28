@@ -13,12 +13,9 @@ class ParseSampleLogV3Request(AbstractModel):
     This class encapsulates all parameters for the API request.
     """
 
-    def __init__(self, parse, process_type, process_config):
+    def __init__(self, process_type, process_config):
         """
         Initialize ParseSampleLogV3Request request entity.
-
-        :param parse: parse parameter
-        :type parse: str (required)
 
         :param process_type: process_type parameter
         :type process_type: str (required)
@@ -27,7 +24,6 @@ class ParseSampleLogV3Request(AbstractModel):
         :type process_config: ProcessConfig (required)
         """
         super().__init__()
-        self.parse = parse
         self.process_type = process_type
         self.process_config = process_config
 
@@ -66,8 +62,6 @@ class ParseSampleLogV3Request(AbstractModel):
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()
-        if m.get('parse') is not None:
-            self.parse = m.get('parse')
         if m.get('processType') is not None:
             self.process_type = m.get('processType')
         if m.get('processConfig') is not None:

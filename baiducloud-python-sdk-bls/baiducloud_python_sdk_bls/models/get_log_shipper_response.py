@@ -1,5 +1,5 @@
 """
-Request entity for GetLogShipperResponse information.
+Response model for GetLogShipperResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

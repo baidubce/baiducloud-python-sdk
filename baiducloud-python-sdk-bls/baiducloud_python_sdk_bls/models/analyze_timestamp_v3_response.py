@@ -1,5 +1,5 @@
 """
-Request entity for AnalyzeTimestampV3Response information.
+Response model for AnalyzeTimestampV3Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

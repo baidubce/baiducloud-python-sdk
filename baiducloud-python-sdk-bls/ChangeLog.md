@@ -1,3 +1,7 @@
+2026-12-28 Version: 0.0.12
+- 涉及产品: BLS，删除日志聚类接口query.action字段
+- 涉及产品: BLS，删除日志解析接口query.parse字段
+
 2026-12-10 Version: 0.0.11
 - 涉及产品: BLS，SDK版本更新
 

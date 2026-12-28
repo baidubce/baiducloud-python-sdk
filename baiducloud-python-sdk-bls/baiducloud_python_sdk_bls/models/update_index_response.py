@@ -1,5 +1,5 @@
 """
-Request entity for UpdateIndexResponse information.
+Response model for UpdateIndexResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

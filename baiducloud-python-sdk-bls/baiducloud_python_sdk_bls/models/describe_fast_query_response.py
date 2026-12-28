@@ -1,5 +1,5 @@
 """
-Request entity for DescribeFastQueryResponse information.
+Response model for DescribeFastQueryResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

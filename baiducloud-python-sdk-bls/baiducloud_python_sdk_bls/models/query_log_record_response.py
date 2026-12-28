@@ -1,5 +1,5 @@
 """
-Request entity for QueryLogRecordResponse information.
+Response model for QueryLogRecordResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

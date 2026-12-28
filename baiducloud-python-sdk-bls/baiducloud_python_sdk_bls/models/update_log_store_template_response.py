@@ -1,5 +1,5 @@
 """
-Request entity for UpdateLogStoreTemplateResponse information.
+Response model for UpdateLogStoreTemplateResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

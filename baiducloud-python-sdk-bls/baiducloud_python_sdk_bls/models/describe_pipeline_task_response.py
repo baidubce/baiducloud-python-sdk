@@ -1,5 +1,5 @@
 """
-Request entity for DescribePipelineTaskResponse information.
+Response model for DescribePipelineTaskResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

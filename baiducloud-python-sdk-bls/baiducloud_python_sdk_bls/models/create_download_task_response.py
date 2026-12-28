@@ -1,5 +1,5 @@
 """
-Request entity for CreateDownloadTaskResponse information.
+Response model for CreateDownloadTaskResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

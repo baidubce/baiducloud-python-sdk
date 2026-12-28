@@ -1,5 +1,5 @@
 """
-Request entity for GetTimeFormatsResponse information.
+Response model for GetTimeFormatsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

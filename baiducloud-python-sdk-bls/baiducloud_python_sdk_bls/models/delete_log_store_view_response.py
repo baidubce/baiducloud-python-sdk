@@ -1,5 +1,5 @@
 """
-Request entity for DeleteLogStoreViewResponse information.
+Response model for DeleteLogStoreViewResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

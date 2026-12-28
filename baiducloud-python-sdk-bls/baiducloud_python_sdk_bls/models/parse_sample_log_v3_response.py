@@ -1,5 +1,5 @@
 """
-Request entity for ParseSampleLogV3Response information.
+Response model for ParseSampleLogV3Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

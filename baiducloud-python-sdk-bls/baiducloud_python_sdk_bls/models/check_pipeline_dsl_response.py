@@ -1,5 +1,5 @@
 """
-Request entity for CheckPipelineDSLResponse information.
+Response model for CheckPipelineDSLResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

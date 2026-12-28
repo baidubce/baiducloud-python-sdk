@@ -1,5 +1,5 @@
 """
-Request entity for QueryLogHistogramResponse information.
+Response model for QueryLogHistogramResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

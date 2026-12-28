@@ -1,5 +1,5 @@
 """
-Request entity for DescribeIndexResponse information.
+Response model for DescribeIndexResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -77,7 +77,7 @@ class DescribeIndexResponse(BceResponse):
         if self.fulltext is not None:
             result['fulltext'] = self.fulltext
         if self.fields is not None:
-            result['fields'] = [i.to_dict() for i in self.fields]
+            result['fields'] = {k: v.to_dict() for k, v in self.fields.items()}
         if self.case_sensitive is not None:
             result['caseSensitive'] = self.case_sensitive
         if self.include_chinese is not None:
@@ -109,7 +109,7 @@ class DescribeIndexResponse(BceResponse):
         if m.get('fulltext') is not None:
             self.fulltext = m.get('fulltext')
         if m.get('fields') is not None:
-            self.fields = [IndexField().from_dict(i) for i in m.get('fields')]
+            self.fields = {k: IndexField().from_dict(v) for k, v in m.get('fields').items()}
         if m.get('caseSensitive') is not None:
             self.case_sensitive = m.get('caseSensitive')
         if m.get('includeChinese') is not None:

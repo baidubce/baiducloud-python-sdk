@@ -1,5 +1,5 @@
 """
-Request entity for CreateLogReduceResponse information.
+Response model for CreateLogReduceResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for ListAlarmExecutionStatsResponse information.
+Response model for ListAlarmExecutionStatsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
