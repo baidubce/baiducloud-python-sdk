@@ -1,5 +1,5 @@
 """
-Request entity for ClaimAlertEventResponse information.
+Response model for ClaimAlertEventResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

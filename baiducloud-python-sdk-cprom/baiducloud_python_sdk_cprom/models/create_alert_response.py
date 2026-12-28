@@ -1,5 +1,5 @@
 """
-Request entity for CreateAlertResponse information.
+Response model for CreateAlertResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

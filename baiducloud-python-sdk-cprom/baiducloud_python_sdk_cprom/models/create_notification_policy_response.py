@@ -1,5 +1,5 @@
 """
-Request entity for CreateNotificationPolicyResponse information.
+Response model for CreateNotificationPolicyResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

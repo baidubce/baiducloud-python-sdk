@@ -1,5 +1,5 @@
 """
-Request entity for ListAlertTemplatesResponse information.
+Response model for ListAlertTemplatesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

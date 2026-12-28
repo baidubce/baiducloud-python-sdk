@@ -1,5 +1,5 @@
 """
-Request entity for ListPodMonitorsResponse information.
+Response model for ListPodMonitorsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

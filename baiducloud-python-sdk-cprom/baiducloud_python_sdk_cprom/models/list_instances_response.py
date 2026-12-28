@@ -1,5 +1,5 @@
 """
-Request entity for ListInstancesResponse information.
+Response model for ListInstancesResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -6,7 +6,6 @@ import copy
 import logging
 
 from baiducloud_python_sdk_core import utils, bce_base_client
-from baiducloud_python_sdk_core.auth import bce_v1_signer
 from baiducloud_python_sdk_core.bce_base_client import BceBaseClient
 from baiducloud_python_sdk_core.http import bce_http_client
 from baiducloud_python_sdk_core.http import handler
@@ -908,9 +907,17 @@ class CpromClient(BceBaseClient):
             CpromClient.CONSTANT_QUERY_RANGE,
         )
         headers = None
+        params = {}
+        if request.remote_read_url is not None:
+            params['remoteReadUrl'] = request.remote_read_url
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(
-            http_methods.POST, path=path, body=request.to_json_string(), config=merged_config, model=RemoteReadResponse
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            params=params,
+            config=merged_config,
+            model=RemoteReadResponse,
         )
 
     def remote_write(self, request, config=None):
@@ -1184,14 +1191,7 @@ class CpromClient(BceBaseClient):
             body_parser = handler.parse_json
         if headers is None:
             headers = {b'Accept': b'*/*', b'Content-Type': b'application/json;charset=utf-8'}
+        sign_fn, params = self._choose_signer(config, params)
         return bce_http_client.send_request(
-            config,
-            bce_v1_signer.sign,
-            [handler.parse_error, body_parser],
-            http_method,
-            path,
-            body,
-            headers,
-            params,
-            model=model,
+            config, sign_fn, [handler.parse_error, body_parser], http_method, path, body, headers, params, model=model
         )

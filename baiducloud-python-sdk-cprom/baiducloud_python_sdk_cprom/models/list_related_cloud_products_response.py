@@ -1,5 +1,5 @@
 """
-Request entity for ListRelatedCloudProductsResponse information.
+Response model for ListRelatedCloudProductsResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

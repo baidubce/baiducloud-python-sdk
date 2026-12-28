@@ -1,5 +1,5 @@
 """
-Request entity for CreateCustomScrapeTaskResponse information.
+Response model for CreateCustomScrapeTaskResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

@@ -1,5 +1,5 @@
 """
-Request entity for GetClusterBindStatusResponse information.
+Response model for GetClusterBindStatusResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse

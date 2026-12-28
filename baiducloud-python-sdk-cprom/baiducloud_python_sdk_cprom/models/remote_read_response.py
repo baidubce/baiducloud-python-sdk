@@ -1,5 +1,5 @@
 """
-Request entity for RemoteReadResponse information.
+Response model for RemoteReadResponse.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
