@@ -4,6 +4,8 @@ Step information
 
 from baiducloud_python_sdk_core.abstract_model import AbstractModel
 
+from baiducloud_python_sdk_cce.models.reconcile_response import ReconcileResponse
+
 
 class Step(AbstractModel):
     """
@@ -20,33 +22,37 @@ class Step(AbstractModel):
         cost_seconds=None,
         retry_count=None,
         err_info=None,
+        error_info=None,
     ):
         """
         Initialize Step instance.
 
-        :param step_name:
+        :param step_name: 步骤名称
         :type step_name: str (optional)
 
-        :param step_status:
+        :param step_status: 步骤状态，可选 [ todo, doing, paused, done, failed]
         :type step_status: str (optional)
 
-        :param ready:
+        :param ready: 是否准备就绪
         :type ready: bool (optional)
 
-        :param start_time:
+        :param start_time: 步骤开始时间
         :type start_time: str (optional)
 
-        :param finished_time:
+        :param finished_time: 步骤结束时间
         :type finished_time: str (optional)
 
-        :param cost_seconds:
+        :param cost_seconds: 步骤花费时间
         :type cost_seconds: int (optional)
 
-        :param retry_count:
+        :param retry_count: 重试次数
         :type retry_count: int (optional)
 
         :param err_info:
         :type err_info: object (optional)
+
+        :param error_info: error_info attribute
+        :type error_info: ReconcileResponse (optional)
         """
         super().__init__()
         self.step_name = step_name
@@ -57,6 +63,7 @@ class Step(AbstractModel):
         self.cost_seconds = cost_seconds
         self.retry_count = retry_count
         self.err_info = err_info
+        self.error_info = error_info
 
     def to_dict(self):
         """
@@ -87,6 +94,8 @@ class Step(AbstractModel):
             result['retryCount'] = self.retry_count
         if self.err_info is not None:
             result['errInfo'] = self.err_info
+        if self.error_info is not None:
+            result['errorInfo'] = self.error_info.to_dict()
         return result
 
     def from_dict(self, m):
@@ -121,4 +130,6 @@ class Step(AbstractModel):
             self.retry_count = m.get('retryCount')
         if m.get('errInfo') is not None:
             self.err_info = m.get('errInfo')
+        if m.get('errorInfo') is not None:
+            self.error_info = ReconcileResponse().from_dict(m.get('errorInfo'))
         return self

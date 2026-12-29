@@ -10,7 +10,15 @@ class DeleteOption(AbstractModel):
     DeleteOption
     """
 
-    def __init__(self, delete_resource=None, delete_cds_snapshot=None, move_out=None):
+    def __init__(
+        self,
+        delete_resource=None,
+        delete_cds_snapshot=None,
+        move_out=None,
+        drain_node=None,
+        rebuild=None,
+        batch_refund_resource=None,
+    ):
         """
         Initialize DeleteOption instance.
 
@@ -22,11 +30,23 @@ class DeleteOption(AbstractModel):
 
         :param move_out:
         :type move_out: bool (optional)
+
+        :param drain_node: 是否进行节点排水。
+        :type drain_node: bool (optional)
+
+        :param rebuild: 是否重建节点。
+        :type rebuild: bool (optional)
+
+        :param batch_refund_resource: 是否批量退费。
+        :type batch_refund_resource: bool (optional)
         """
         super().__init__()
         self.delete_resource = delete_resource
         self.delete_cds_snapshot = delete_cds_snapshot
         self.move_out = move_out
+        self.drain_node = drain_node
+        self.rebuild = rebuild
+        self.batch_refund_resource = batch_refund_resource
 
     def to_dict(self):
         """
@@ -47,6 +67,12 @@ class DeleteOption(AbstractModel):
             result['deleteCDSSnapshot'] = self.delete_cds_snapshot
         if self.move_out is not None:
             result['moveOut'] = self.move_out
+        if self.drain_node is not None:
+            result['drainNode'] = self.drain_node
+        if self.rebuild is not None:
+            result['rebuild'] = self.rebuild
+        if self.batch_refund_resource is not None:
+            result['batchRefundResource'] = self.batch_refund_resource
         return result
 
     def from_dict(self, m):
@@ -71,4 +97,10 @@ class DeleteOption(AbstractModel):
             self.delete_cds_snapshot = m.get('deleteCDSSnapshot')
         if m.get('moveOut') is not None:
             self.move_out = m.get('moveOut')
+        if m.get('drainNode') is not None:
+            self.drain_node = m.get('drainNode')
+        if m.get('rebuild') is not None:
+            self.rebuild = m.get('rebuild')
+        if m.get('batchRefundResource') is not None:
+            self.batch_refund_resource = m.get('batchRefundResource')
         return self

@@ -10,23 +10,27 @@ class Taint(AbstractModel):
     Taint
     """
 
-    def __init__(self, key=None, value=None, effect=None):
+    def __init__(self, key=None, value=None, effect=None, time_added=None):
         """
         Initialize Taint instance.
 
-        :param key:
+        :param key: Taint Key
         :type key: str (optional)
 
-        :param value:
+        :param value: Taint Value
         :type value: str (optional)
 
-        :param effect:
+        :param effect: effect attribute
         :type effect: str (optional)
+
+        :param time_added: 添加污点的时间点，只有effect为NoExecute时使用
+        :type time_added: str (optional)
         """
         super().__init__()
         self.key = key
         self.value = value
         self.effect = effect
+        self.time_added = time_added
 
     def to_dict(self):
         """
@@ -47,6 +51,8 @@ class Taint(AbstractModel):
             result['value'] = self.value
         if self.effect is not None:
             result['effect'] = self.effect
+        if self.time_added is not None:
+            result['timeAdded'] = self.time_added
         return result
 
     def from_dict(self, m):
@@ -71,4 +77,6 @@ class Taint(AbstractModel):
             self.value = m.get('value')
         if m.get('effect') is not None:
             self.effect = m.get('effect')
+        if m.get('timeAdded') is not None:
+            self.time_added = m.get('timeAdded')
         return self

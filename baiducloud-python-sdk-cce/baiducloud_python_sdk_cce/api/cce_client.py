@@ -14,6 +14,7 @@ from baiducloud_python_sdk_cce.models.batch_create_diagnosis_tasks_response impo
 from baiducloud_python_sdk_cce.models.check_auxiliary_ipcidr_response import CheckAuxiliaryIPCIDRResponse
 from baiducloud_python_sdk_cce.models.check_cluster_ipcidr_response import CheckClusterIPCIDRResponse
 from baiducloud_python_sdk_cce.models.check_container_network_cidr_response import CheckContainerNetworkCIDRResponse
+from baiducloud_python_sdk_cce.models.create_a_cluster_v2_response import CreateAClusterV2Response
 from baiducloud_python_sdk_cce.models.create_a_shrinking_node_group_task_v2_response import (
     CreateAShrinkingNodeGroupTaskV2Response,
 )
@@ -24,10 +25,15 @@ from baiducloud_python_sdk_cce.models.create_expansion_node_group_task_v2_respon
 )
 from baiducloud_python_sdk_cce.models.create_inspection_response import CreateInspectionResponse
 from baiducloud_python_sdk_cce.models.create_node_group_v2_response import CreateNodeGroupV2Response
+from baiducloud_python_sdk_cce.models.delete_cluster_response import DeleteClusterResponse
 from baiducloud_python_sdk_cce.models.delete_node_group_v2_response import DeleteNodeGroupV2Response
 from baiducloud_python_sdk_cce.models.delete_nodes_cluster_scaling_v2_response import (
     DeleteNodesClusterScalingV2Response,
 )
+from baiducloud_python_sdk_cce.models.get_admin_kubeconfig_response import GetAdminKubeconfigResponse
+from baiducloud_python_sdk_cce.models.get_cluster_response import GetClusterResponse
+from baiducloud_python_sdk_cce.models.get_cluster_event_steps_response import GetClusterEventStepsResponse
+from baiducloud_python_sdk_cce.models.get_component_status_v2_response import GetComponentStatusV2Response
 from baiducloud_python_sdk_cce.models.get_diagnosis_report_detail_response import GetDiagnosisReportDetailResponse
 from baiducloud_python_sdk_cce.models.get_inspection_subscription_config_response import (
     GetInspectionSubscriptionConfigResponse,
@@ -46,6 +52,8 @@ from baiducloud_python_sdk_cce.models.get_the_list_of_cluster_node_groups_v2_res
 from baiducloud_python_sdk_cce.models.get_the_list_of_cluster_nodes_v2_response import (
     GetTheListOfClusterNodesV2Response,
 )
+from baiducloud_python_sdk_cce.models.install_addon_response import InstallAddonResponse
+from baiducloud_python_sdk_cce.models.list_clusters_response import ListClustersResponse
 from baiducloud_python_sdk_cce.models.list_diagnosis_reports_response import ListDiagnosisReportsResponse
 from baiducloud_python_sdk_cce.models.modify_ig_auto_scaler_response import ModifyIGAutoScalerResponse
 from baiducloud_python_sdk_cce.models.modify_node_group_node_shrink_protection_status_v2_response import (
@@ -65,10 +73,16 @@ from baiducloud_python_sdk_cce.models.retrieve_the_node_group_node_list_v2_respo
 )
 from baiducloud_python_sdk_cce.models.steps_to_obtain_node_events_v2_response import StepsToObtainNodeEventsV2Response
 from baiducloud_python_sdk_cce.models.synchronize_node_metadata_v2_response import SynchronizeNodeMetadataV2Response
+from baiducloud_python_sdk_cce.models.un_install_addon_response import UnInstallAddonResponse
+from baiducloud_python_sdk_cce.models.update_addon_response import UpdateAddonResponse
 from baiducloud_python_sdk_cce.models.update_autoscaler_configuration_v2_response import (
     UpdateAutoscalerConfigurationV2Response,
 )
+from baiducloud_python_sdk_cce.models.update_cluster_cert_response import UpdateClusterCertResponse
+from baiducloud_python_sdk_cce.models.update_cluster_delete_protec_response import UpdateClusterDeleteProtecResponse
+from baiducloud_python_sdk_cce.models.update_cluster_disk_encryp_response import UpdateClusterDiskEncrypResponse
 from baiducloud_python_sdk_cce.models.update_node_attributes_v2_response import UpdateNodeAttributesV2Response
+from baiducloud_python_sdk_cce.models.upgrade_addon_response import UpgradeAddonResponse
 from baiducloud_python_sdk_cce.models.view_task_details_v2_response import ViewTaskDetailsV2Response
 
 _logger = logging.getLogger(__name__)
@@ -95,21 +109,23 @@ class CceClient(BceBaseClient):
 
     CONSTANT_ATTACH_INSTANCES = b'attachInstances'
 
-    CONSTANT_INSTANCE_SCALE_DOWN = b'instanceScaleDown'
+    CONSTANT_DIAGNOSIS = b'diagnosis'
+
+    CONSTANT_REPORT = b'report'
+
+    CONSTANT_ADDON = b'addon'
+
+    CONSTANT_INSPECTION = b'inspection'
 
     CONSTANT_AUTOSCALER = b'autoscaler'
 
     CONSTANT_NET = b'net'
 
-    CONSTANT_RECOMMEND_CLUSTERIP_CIDR = b'recommend_clusterip_cidr'
-
-    CONSTANT_DIAGNOSIS = b'diagnosis'
-
-    CONSTANT_REPORT = b'report'
-
-    CONSTANT_INSPECTION = b'inspection'
-
     CONSTANT_RECOMMEND_CONTAINER_CIDR = b'recommend_container_cidr'
+
+    CONSTANT_KUBECONFIG = b'kubeconfig'
+
+    CONSTANT_ADMIN = b'admin'
 
     CONSTANT_REPLICAS = b'replicas'
 
@@ -117,13 +133,33 @@ class CceClient(BceBaseClient):
 
     CONSTANT_INSTANCES = b'instances'
 
-    CONSTANT_CHECK_CLUSTERIP_CIDR = b'check_clusterip_cidr'
-
-    CONSTANT_INSPECTION_PLAN = b'inspection_plan'
-
     CONSTANT_SYNC = b'sync'
 
     CONSTANT_DIAGNOSES = b'diagnoses'
+
+    CONSTANT_KMSENCRYPTION = b'kmsencryption'
+
+    CONSTANT_INSTANCE = b'instance'
+
+    CONSTANT_CHECK_AUXILIARYIP_CIDR = b'check_auxiliaryip_cidr'
+
+    CONSTANT_UPGRADE = b'upgrade'
+
+    CONSTANT_FORBIDDELETE = b'forbiddelete'
+
+    CONSTANT_SCALEUP = b'scaleup'
+
+    CONSTANT_INSPECTIONS = b'inspections'
+
+    CONSTANT_INSTANCE_SCALE_DOWN = b'instanceScaleDown'
+
+    CONSTANT_RECOMMEND_CLUSTERIP_CIDR = b'recommend_clusterip_cidr'
+
+    CONSTANT_APISERVERCERTSAN = b'apiservercertsan'
+
+    CONSTANT_CHECK_CLUSTERIP_CIDR = b'check_clusterip_cidr'
+
+    CONSTANT_INSPECTION_PLAN = b'inspection_plan'
 
     CONSTANT_API = b'api'
 
@@ -135,25 +171,19 @@ class CceClient(BceBaseClient):
 
     CONSTANT_MACHINE_SPECS = b'machine-specs'
 
-    CONSTANT_INSTANCE = b'instance'
-
     CONSTANT_INSPECTION_REPORTER_TYPE = b'inspection_reporter_type'
 
     CONSTANT_EVENT = b'event'
-
-    CONSTANT_CHECK_AUXILIARYIP_CIDR = b'check_auxiliaryip_cidr'
 
     CONSTANT_INSPECTION_ITEMS = b'inspection_items'
 
     CONSTANT_TASK = b'task'
 
-    CONSTANT_SCALEUP = b'scaleup'
-
     CONSTANT_INSPECTION_LATEST_REPORT = b'inspection_latest_report'
 
-    CONSTANT_INSPECTIONS = b'inspections'
-
     CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = b'check_container_network_cidr'
+
+    CONSTANT_CLUSTERS = b'clusters'
 
     CONSTANT_SCALEDOWN = b'scaledown'
 
@@ -276,6 +306,32 @@ class CceClient(BceBaseClient):
             body=request.to_json_string(),
             config=merged_config,
             model=CheckContainerNetworkCIDRResponse,
+        )
+
+    def create_a_cluster_v2(self, request, config=None):
+        """
+        create_a_cluster_v2
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing CreateAClusterV2Response data
+        :rtype: CreateAClusterV2Response
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER)
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=CreateAClusterV2Response,
         )
 
     def create_a_shrinking_node_group_task_v2(self, request, config=None):
@@ -455,6 +511,35 @@ class CceClient(BceBaseClient):
             model=CreateNodeGroupV2Response,
         )
 
+    def delete_cluster(self, request, config=None):
+        """
+        delete_cluster
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing DeleteClusterResponse data
+        :rtype: DeleteClusterResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id)
+        headers = None
+        params = {}
+        if request.delete_resource is not None:
+            params['deleteResource'] = request.delete_resource
+        if request.delete_cds_snapshot is not None:
+            params['deleteCDSSnapshot'] = request.delete_cds_snapshot
+        if request.move_out is not None:
+            params['moveOut'] = request.move_out
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.DELETE, path=path, params=params, config=merged_config, model=DeleteClusterResponse
+        )
+
     def delete_node_group_v2(self, request, config=None):
         """
         delete_node_group_v2
@@ -515,6 +600,104 @@ class CceClient(BceBaseClient):
             body=request.to_json_string(),
             config=merged_config,
             model=DeleteNodesClusterScalingV2Response,
+        )
+
+    def get_admin_kubeconfig(self, request, config=None):
+        """
+        get_admin_kubeconfig
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetAdminKubeconfigResponse data
+        :rtype: GetAdminKubeconfigResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_KUBECONFIG,
+            request.cluster_id,
+            CceClient.CONSTANT_ADMIN,
+            request.type,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetAdminKubeconfigResponse)
+
+    def get_cluster(self, request, config=None):
+        """
+        get_cluster
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetClusterResponse data
+        :rtype: GetClusterResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id)
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(http_methods.GET, path=path, config=merged_config, model=GetClusterResponse)
+
+    def get_cluster_event_steps(self, request, config=None):
+        """
+        get_cluster_event_steps
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetClusterEventStepsResponse data
+        :rtype: GetClusterEventStepsResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_EVENT, CceClient.CONSTANT_CLUSTER, request.cluster_id
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, config=merged_config, model=GetClusterEventStepsResponse
+        )
+
+    def get_component_status_v2(self, request, config=None):
+        """
+        get_component_status_v2
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing GetComponentStatusV2Response data
+        :rtype: GetComponentStatusV2Response
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_ADDON
+        )
+        headers = None
+        params = {}
+        if request.addons is not None:
+            params['addons'] = request.addons
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=GetComponentStatusV2Response
         )
 
     def get_diagnosis_report_detail(self, request, config=None):
@@ -956,6 +1139,69 @@ class CceClient(BceBaseClient):
         merged_config = self._create_request_with_host(request, config)
         return self._send_request(http_methods.GET, path=path, config=merged_config)
 
+    def install_addon(self, request, config=None):
+        """
+        install_addon
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing InstallAddonResponse data
+        :rtype: InstallAddonResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_ADDON
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=InstallAddonResponse,
+        )
+
+    def list_clusters(self, request, config=None):
+        """
+        list_clusters
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing ListClustersResponse data
+        :rtype: ListClustersResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTERS)
+        headers = None
+        params = {}
+        if request.keyword_type is not None:
+            params['keywordType'] = request.keyword_type
+        if request.keyword is not None:
+            params['keyword'] = request.keyword
+        if request.order_by is not None:
+            params['orderBy'] = request.order_by
+        if request.order is not None:
+            params['order'] = request.order
+        if request.page_no is not None:
+            params['pageNo'] = request.page_no
+        if request.page_size is not None:
+            params['pageSize'] = request.page_size
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.GET, path=path, params=params, config=merged_config, model=ListClustersResponse
+        )
+
     def list_diagnosis_reports(self, request, config=None):
         """
         list_diagnosis_reports
@@ -1297,6 +1543,58 @@ class CceClient(BceBaseClient):
             http_methods.POST, path=path, config=merged_config, model=SynchronizeNodeMetadataV2Response
         )
 
+    def un_install_addon(self, request, config=None):
+        """
+        un_install_addon
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UnInstallAddonResponse data
+        :rtype: UnInstallAddonResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_ADDON
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.DELETE,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=UnInstallAddonResponse,
+        )
+
+    def update_addon(self, request, config=None):
+        """
+        update_addon
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UpdateAddonResponse data
+        :rtype: UpdateAddonResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/', CceClient.CONSTANT_V2, CceClient.CONSTANT_CLUSTER, request.cluster_id, CceClient.CONSTANT_ADDON
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT, path=path, body=request.to_json_string(), config=merged_config, model=UpdateAddonResponse
+        )
+
     def update_autoscaler_configuration_v2(self, request, config=None):
         """
         update_autoscaler_configuration_v2
@@ -1321,6 +1619,102 @@ class CceClient(BceBaseClient):
             body=request.to_json_string(),
             config=merged_config,
             model=UpdateAutoscalerConfigurationV2Response,
+        )
+
+    def update_cluster_cert(self, request, config=None):
+        """
+        update_cluster_cert
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UpdateClusterCertResponse data
+        :rtype: UpdateClusterCertResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_APISERVERCERTSAN,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=UpdateClusterCertResponse,
+        )
+
+    def update_cluster_delete_protec(self, request, config=None):
+        """
+        update_cluster_delete_protec
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UpdateClusterDeleteProtecResponse data
+        :rtype: UpdateClusterDeleteProtecResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_FORBIDDELETE,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=UpdateClusterDeleteProtecResponse,
+        )
+
+    def update_cluster_disk_encryp(self, request, config=None):
+        """
+        update_cluster_disk_encryp
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UpdateClusterDiskEncrypResponse data
+        :rtype: UpdateClusterDiskEncrypResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_KMSENCRYPTION,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.PUT,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=UpdateClusterDiskEncrypResponse,
         )
 
     def update_inspection_items(self, request, config=None):
@@ -1406,6 +1800,39 @@ class CceClient(BceBaseClient):
             body=request.to_json_string(),
             config=merged_config,
             model=UpdateNodeAttributesV2Response,
+        )
+
+    def upgrade_addon(self, request, config=None):
+        """
+        upgrade_addon
+
+        :param request: Request entity containing all parameters
+        :type request: CceClientRequest
+        :param config: Optional request configuration override
+        :type config: baiducloud_python_sdk_core.BceClientConfiguration
+
+        :return: API response containing UpgradeAddonResponse data
+        :rtype: UpgradeAddonResponse
+
+        :raises BceClientError: Client error (network failure, invalid parameters, etc.)
+        :raises BceServerError: Server error (4xx/5xx HTTP status codes)
+        """
+        path = utils.append_uri(
+            b'/',
+            CceClient.CONSTANT_V2,
+            CceClient.CONSTANT_CLUSTER,
+            request.cluster_id,
+            CceClient.CONSTANT_ADDON,
+            CceClient.CONSTANT_UPGRADE,
+        )
+        headers = None
+        merged_config = self._create_request_with_host(request, config)
+        return self._send_request(
+            http_methods.POST,
+            path=path,
+            body=request.to_json_string(),
+            config=merged_config,
+            model=UpgradeAddonResponse,
         )
 
     def view_task_details_v2(self, request, config=None):

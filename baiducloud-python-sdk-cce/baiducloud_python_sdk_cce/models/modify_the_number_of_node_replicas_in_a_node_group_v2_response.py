@@ -1,5 +1,5 @@
 """
-ModifyTheNumberOfNodeReplicasInANodeGroupV2Response information
+Response model for ModifyTheNumberOfNodeReplicasInANodeGroupV2Response.
 """
 
 from baiducloud_python_sdk_core.bce_response import BceResponse
@@ -12,7 +12,7 @@ class ModifyTheNumberOfNodeReplicasInANodeGroupV2Response(BceResponse):
 
     def __init__(self, request_id=None):
         """
-        Initialize ModifyTheNumberOfNodeReplicasInANodeGroupV2Response instance.
+        Initialize ModifyTheNumberOfNodeReplicasInANodeGroupV2Response response.
 
         :param request_id: 请求 ID, 问题定位提供该 ID
         :type request_id: str (optional)
@@ -22,13 +22,12 @@ class ModifyTheNumberOfNodeReplicasInANodeGroupV2Response(BceResponse):
 
     def to_dict(self):
         """
-        Convert the model instance to a dictionary representation.
-
-        Nested model objects are recursively converted to dictionaries.
+        Convert the response instance to a dictionary representation.
 
         Includes metadata from the parent BceResponse class.
+        Nested model objects are recursively converted to dictionaries.
 
-        :return: Dictionary representation of the model
+        :return: Dictionary representation of the response
         :rtype: dict
         """
         _map = super().to_dict()
@@ -43,17 +42,17 @@ class ModifyTheNumberOfNodeReplicasInANodeGroupV2Response(BceResponse):
 
     def from_dict(self, m):
         """
-        Populate the model instance from a dictionary.
+        Populate the response instance from a dictionary.
 
         Nested dictionaries are recursively converted to model objects.
 
-        :param m: Dictionary containing model data
+        :param m: Dictionary containing response data
         :type m: dict
 
         :return: Self reference for method chaining
         :rtype: ModifyTheNumberOfNodeReplicasInANodeGroupV2Response
 
-        :raises TypeError: If input is not a dictionary type
+        :raises TypeError: If input is not a dictionary or field type mismatch
         :raises ValueError: If nested model conversion fails
         """
         m = m or dict()

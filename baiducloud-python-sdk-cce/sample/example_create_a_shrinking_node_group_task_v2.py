@@ -20,7 +20,14 @@ if __name__ == '__main__':
         )
 
         client = CceClient(bce_client_config)
-        delete_option = cce_models.DeleteOption(delete_resource=False, delete_cds_snapshot=False, move_out=False)
+        delete_option = cce_models.DeleteOption(
+            delete_resource=False,
+            delete_cds_snapshot=False,
+            move_out=False,
+            drain_node=False,
+            rebuild=False,
+            batch_refund_resource=False,
+        )
         request = cce_models.CreateAShrinkingNodeGroupTaskV2Request(
             cluster_id="",
             instance_group_id="",

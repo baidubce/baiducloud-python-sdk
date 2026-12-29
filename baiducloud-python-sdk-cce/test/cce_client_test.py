@@ -40,6 +40,9 @@ class CceClientTest(unittest.TestCase):
     def test_check_container_network_cidr(self):
         self.client.check_container_network_cidr(cce_models.CheckContainerNetworkCIDRRequest())
 
+    def test_create_a_cluster_v2(self):
+        self.client.create_a_cluster_v2(cce_models.CreateAClusterV2Request())
+
     def test_create_a_shrinking_node_group_task_v2(self):
         self.client.create_a_shrinking_node_group_task_v2(cce_models.CreateAShrinkingNodeGroupTaskV2Request())
 
@@ -58,11 +61,26 @@ class CceClientTest(unittest.TestCase):
     def test_create_node_group_v2(self):
         self.client.create_node_group_v2(cce_models.CreateNodeGroupV2Request())
 
+    def test_delete_cluster(self):
+        self.client.delete_cluster(cce_models.DeleteClusterRequest())
+
     def test_delete_node_group_v2(self):
         self.client.delete_node_group_v2(cce_models.DeleteNodeGroupV2Request())
 
     def test_delete_nodes_cluster_scaling_v2(self):
         self.client.delete_nodes_cluster_scaling_v2(cce_models.DeleteNodesClusterScalingV2Request())
+
+    def test_get_admin_kubeconfig(self):
+        self.client.get_admin_kubeconfig(cce_models.GetAdminKubeconfigRequest())
+
+    def test_get_cluster(self):
+        self.client.get_cluster(cce_models.GetClusterRequest())
+
+    def test_get_cluster_event_steps(self):
+        self.client.get_cluster_event_steps(cce_models.GetClusterEventStepsRequest())
+
+    def test_get_component_status_v2(self):
+        self.client.get_component_status_v2(cce_models.GetComponentStatusV2Request())
 
     def test_get_diagnosis_report_detail(self):
         self.client.get_diagnosis_report_detail(cce_models.GetDiagnosisReportDetailRequest())
@@ -106,6 +124,12 @@ class CceClientTest(unittest.TestCase):
     def test_has_inspecting_task(self):
         self.client.has_inspecting_task(cce_models.HasInspectingTaskRequest())
 
+    def test_install_addon(self):
+        self.client.install_addon(cce_models.InstallAddonRequest())
+
+    def test_list_clusters(self):
+        self.client.list_clusters(cce_models.ListClustersRequest())
+
     def test_list_diagnosis_reports(self):
         self.client.list_diagnosis_reports(cce_models.ListDiagnosisReportsRequest())
 
@@ -143,8 +167,23 @@ class CceClientTest(unittest.TestCase):
     def test_synchronize_node_metadata_v2(self):
         self.client.synchronize_node_metadata_v2(cce_models.SynchronizeNodeMetadataV2Request())
 
+    def test_un_install_addon(self):
+        self.client.un_install_addon(cce_models.UnInstallAddonRequest())
+
+    def test_update_addon(self):
+        self.client.update_addon(cce_models.UpdateAddonRequest())
+
     def test_update_autoscaler_configuration_v2(self):
         self.client.update_autoscaler_configuration_v2(cce_models.UpdateAutoscalerConfigurationV2Request())
+
+    def test_update_cluster_cert(self):
+        self.client.update_cluster_cert(cce_models.UpdateClusterCertRequest())
+
+    def test_update_cluster_delete_protec(self):
+        self.client.update_cluster_delete_protec(cce_models.UpdateClusterDeleteProtecRequest())
+
+    def test_update_cluster_disk_encryp(self):
+        self.client.update_cluster_disk_encryp(cce_models.UpdateClusterDiskEncrypRequest())
 
     def test_update_inspection_items(self):
         self.client.update_inspection_items(cce_models.UpdateInspectionItemsRequest())
@@ -154,6 +193,9 @@ class CceClientTest(unittest.TestCase):
 
     def test_update_node_attributes_v2(self):
         self.client.update_node_attributes_v2(cce_models.UpdateNodeAttributesV2Request())
+
+    def test_upgrade_addon(self):
+        self.client.upgrade_addon(cce_models.UpgradeAddonRequest())
 
     def test_view_task_details_v2(self):
         self.client.view_task_details_v2(cce_models.ViewTaskDetailsV2Request())
@@ -165,14 +207,20 @@ if __name__ == '__main__':
     suite.addTest(CceClientTest("test_check_auxiliary_ipcidr"))
     suite.addTest(CceClientTest("test_check_cluster_ipcidr"))
     suite.addTest(CceClientTest("test_check_container_network_cidr"))
+    suite.addTest(CceClientTest("test_create_a_cluster_v2"))
     suite.addTest(CceClientTest("test_create_a_shrinking_node_group_task_v2"))
     suite.addTest(CceClientTest("test_create_an_autoscaler_v2"))
     suite.addTest(CceClientTest("test_create_diagnosis_task"))
     suite.addTest(CceClientTest("test_create_expansion_node_group_task_v2"))
     suite.addTest(CceClientTest("test_create_inspection"))
     suite.addTest(CceClientTest("test_create_node_group_v2"))
+    suite.addTest(CceClientTest("test_delete_cluster"))
     suite.addTest(CceClientTest("test_delete_node_group_v2"))
     suite.addTest(CceClientTest("test_delete_nodes_cluster_scaling_v2"))
+    suite.addTest(CceClientTest("test_get_admin_kubeconfig"))
+    suite.addTest(CceClientTest("test_get_cluster"))
+    suite.addTest(CceClientTest("test_get_cluster_event_steps"))
+    suite.addTest(CceClientTest("test_get_component_status_v2"))
     suite.addTest(CceClientTest("test_get_diagnosis_report_detail"))
     suite.addTest(CceClientTest("test_get_inspection_items"))
     suite.addTest(CceClientTest("test_get_inspection_subscription_config"))
@@ -187,6 +235,8 @@ if __name__ == '__main__':
     suite.addTest(CceClientTest("test_get_the_list_of_cluster_node_groups_v2"))
     suite.addTest(CceClientTest("test_get_the_list_of_cluster_nodes_v2"))
     suite.addTest(CceClientTest("test_has_inspecting_task"))
+    suite.addTest(CceClientTest("test_install_addon"))
+    suite.addTest(CceClientTest("test_list_clusters"))
     suite.addTest(CceClientTest("test_list_diagnosis_reports"))
     suite.addTest(CceClientTest("test_modify_ig_auto_scaler"))
     suite.addTest(CceClientTest("test_modify_node_group_node_shrink_protection_status_v2"))
@@ -198,10 +248,16 @@ if __name__ == '__main__':
     suite.addTest(CceClientTest("test_retrieve_the_node_group_node_list_v2"))
     suite.addTest(CceClientTest("test_steps_to_obtain_node_events_v2"))
     suite.addTest(CceClientTest("test_synchronize_node_metadata_v2"))
+    suite.addTest(CceClientTest("test_un_install_addon"))
+    suite.addTest(CceClientTest("test_update_addon"))
     suite.addTest(CceClientTest("test_update_autoscaler_configuration_v2"))
+    suite.addTest(CceClientTest("test_update_cluster_cert"))
+    suite.addTest(CceClientTest("test_update_cluster_delete_protec"))
+    suite.addTest(CceClientTest("test_update_cluster_disk_encryp"))
     suite.addTest(CceClientTest("test_update_inspection_items"))
     suite.addTest(CceClientTest("test_update_inspection_subscription_config"))
     suite.addTest(CceClientTest("test_update_node_attributes_v2"))
+    suite.addTest(CceClientTest("test_upgrade_addon"))
     suite.addTest(CceClientTest("test_view_task_details_v2"))
     runner = unittest.TextTestRunner()
     runner.run(suite)
