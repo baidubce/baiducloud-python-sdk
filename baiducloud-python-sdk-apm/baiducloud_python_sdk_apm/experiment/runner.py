@@ -7,9 +7,11 @@ import os
 import subprocess
 import time
 import uuid
+from calendar import timegm
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 from copy import deepcopy
 from dataclasses import asdict
+from datetime import datetime
 from itertools import islice
 from pathlib import Path
 
@@ -46,6 +48,17 @@ async def _await_solution(result):
     return await result
 
 
+def _dataset_timestamp_ms(timestamp):
+    """Convert the record's UTC creation time to Unix milliseconds, or zero when unavailable."""
+    if not timestamp:
+        return 0
+    try:
+        created = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except ValueError:
+        return 0
+    return timegm(created.utctimetuple()) * 1000 + created.microsecond // 1000
+
+
 def _execute(row, solution, run_id, config, dataset_id):
     # Keep the dataset columns intact even if a solution mutates nested values.
     task = Task(row.id, deepcopy(row.data))
@@ -54,6 +67,7 @@ def _execute(row, solution, run_id, config, dataset_id):
     result = {"experimentResultId": result_id, "experimentRunId": run_id,
               "experimentStrategyId": config.experiment_strategy_id, "datasetId": dataset_id,
               "experimentRunName": config.experiment_name, "datasetRecordId": task.id,
+              "datasetRecordCreatedTimestamp": _dataset_timestamp_ms(row.timestamp),
               "beginTimestamp": time.time_ns() // 1000000}
     result.update({f"dataset.{key}": row.data.get(key) for key in DATASET_FIELDS})
     meta = task.local_meta

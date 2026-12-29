@@ -41,6 +41,19 @@ class ExperimentTest(unittest.TestCase):
         apm.iter_dataset_records.return_value = [DatasetRecord(str(i), {"input": "question"}) for i in range(count)]
         return apm
 
+    def test_dataset_record_creation_time_in_results(self):
+        """Keep the source timestamp on successful and failed calls, including milliseconds."""
+        apm, writer = self._apm(3), Mock()
+        rows = apm.iter_dataset_records.return_value
+        rows[0].timestamp = "2026-09-10T03:33:17Z"
+        rows[1].timestamp = "2026-09-10T03:33:17.713Z"
+        solution = Mock(side_effect=["answer", RuntimeError("agent failed"), "answer"])
+        with TemporaryDirectory() as folder:
+            config = ExperimentConfig("strategy", "bj", BceCredentials("ak", "sk"), result_dir=folder)
+            run_experiment(config, solution, apm_client=apm, bls_writer=writer)
+        timestamps = [call.args[0]["datasetRecordCreatedTimestamp"] for call in writer.write.call_args_list]
+        self.assertEqual(timestamps, [1789011197000, 1789011197713, 0])
+
     def test_bls_failure_warns_and_continues(self):
         for run in (run_experiment, run_experiment_parallel):
             with self.subTest(run=run.__name__), TemporaryDirectory() as folder:
